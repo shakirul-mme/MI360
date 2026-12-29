@@ -1,0 +1,43 @@
+MI 360 v86 - TESTING REPORT
+Date: 23 December 2026
+Baseline: MI360-v84-Engineering-Impact-Page(1).zip
+Overall static verification: PASS
+
+ARCHITECTURE
+- Homepage Method Family cards: 8 (expected 8).
+- Research Problem mapping rows: 12 (preserved 12).
+- Academy Learning Pathway cards: 12 (preserved 12).
+- Dedicated Method Academy pages: 8 (expected 8).
+- DFT primary learning cards: 5 (expected 5, order and destinations checked).
+- Removed homepage sections checked absent: Field Explorer, Software Directory, Hands-on Lessons, Workbench, Scientific Integrity and Stage 1 promotional block.
+
+CONTENT / ROUTES
+- Existing v84 project files: 318; missing from working project: 0.
+- Existing v84 files intentionally modified: 4 - sw.js, computational.html, css/style.css, css/computational-hub.css.
+- New project files: 9 (eight Method pages and one shared stylesheet).
+- Computational software registry: 65 software entries across 10 categories.
+- Local page links, Method page routes, software profile IDs and image references in the Homepage and all eight Method pages: PASS.
+- Duplicate/missing doctype check across all new Method pages: PASS.
+
+PRESERVATION
+- QE Academy HTML byte-identical to v84: PASS.
+- QE simulation/study JS and CSS dependencies byte-identical to v84: PASS.
+- All original v84 files retained: PASS.
+
+CODE / ASSET CHECKS
+- JavaScript syntax: 121 JavaScript files checked with `node --check`; PASS (zero syntax errors).
+- CSS syntax: 25 stylesheets parsed; parser errors: 0.
+- Service-worker JavaScript syntax: PASS.
+- Updated service-worker cache: v88-computational-method-architecture-20261223.
+- Offline worker simulation using updated cache expectation: PASS. 164 precache paths existed and were unique; new Method routes and shared CSS were added to the checks; activation, cache cleanup, query navigation and bypass rules passed.
+
+VISUAL / BILINGUAL REVIEW
+- Static desktop rendering reviewed for Computational Hub and DFT Method Academy.
+- Static Bengali rendering reviewed for Computational Hub and DFT Method Academy. English/Bengali text visibility and Method Academy card artwork were inspected.
+- Responsive grid breakpoints are present in the CSS for desktop, tablet and mobile layouts.
+
+LIMITATION
+A full interactive Chromium/browser run was attempted, but Chromium did not complete startup in this container (zygote/DBus startup hang). Therefore, this report does not claim a live browser click-through, real-device mobile test, or hosted/offline-device acceptance. Static route, code, CSS, asset, service-worker simulation and rendered-page checks were completed instead.
+
+ISSUES FOUND
+None in the completed static checks.

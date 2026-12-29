@@ -1,0 +1,29 @@
+[data-mi-lab]{display:grid;grid-template-columns:minmax(220px,.94fr) minmax(300px,1.35fr);gap:clamp(22px,4vw,58px);align-items:center;margin:24px auto 34px;padding:clamp(20px,3.5vw,48px);background:linear-gradient(127deg,#311323,#210d18 68%);border:1px solid #77503f;color:#f7e9d5;max-width:1280px;box-sizing:border-box}
+[data-mi-lab] .mil-graph,[data-mi-lab] .mil-notes{margin:0;min-width:0}
+[data-mi-lab] .mil-graph{max-width:420px;width:100%;justify-self:center}
+.mil-drawing{line-height:0;border:1px solid #855940;border-radius:8px;overflow:hidden;aspect-ratio:1}
+.mil-drawing svg{display:block;width:100%;height:auto}
+.mil-drawing text{font-family:"DejaVu Sans",Arial,"Noto Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
+.mil-graph figcaption{margin-top:10px;font-size:14px;line-height:1.55;text-align:center;color:#ddc1b7}
+.mil-tag{color:#86ded0;font:600 .86rem/1.6 Arial,sans-serif;letter-spacing:.12em}
+[data-mi-lab] .mil-notes h2{color:#ffefd9;font:500 clamp(24px,2.65vw,37px)/1.22 Georgia,serif;letter-spacing:-.018em;margin:8px 0 14px;overflow-wrap:anywhere}
+[data-mi-lab] .mil-why{color:#eed7d0;font-size:16px;line-height:1.75;max-width:60ch;margin:0 0 16px}
+[data-mi-lab] .mil-formula{color:#ffdc9c;padding:13px 16px;line-height:1.5;background:#190a14;border-left:2px solid #daa960;font:18px/1.5 'DejaVu Sans',sans-serif;overflow-wrap:anywhere}
+.mil-control,.mil-result{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mil-control{margin-top:20px;font-size:16px;line-height:1.45}
+.mil-control b{color:#f4ca84;font-variant-numeric:tabular-nums}
+#miVariable{display:block;width:100%;cursor:pointer;min-height:40px;accent-color:#71dfce;margin:0}
+.mil-result{margin:2px 0 14px;align-items:center}
+.mil-result output{color:#8ae1d5;font:500 clamp(16px,1.65vw,21px)/1.5 'DejaVu Sans',sans-serif;overflow-wrap:anywhere}
+.mil-result button{border:1px solid #997044;border-radius:22px;color:#ffdda3;padding:8px 17px;min-height:42px;background:#38182a;cursor:pointer;font:inherit}
+.mil-notes a{font-size:15px;color:#f6cf90;text-decoration:underline;text-underline-offset:4px;line-height:1.8}
+.mil-notes :is(a,button):hover{color:#fff}
+.mil-notes :is(a,button,input):focus-visible{outline:2px solid #87eadc;outline-offset:3px}
+html[lang=bn] [data-mi-lab] :is(.mil-tag,h2){letter-spacing:0;line-height:1.5;font-family:'Noto Serif Bengali',sans-serif}
+html[lang=bn] .mil-why{line-height:1.95}
+.mil-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 0}
+.mil-links a{color:#ffda9e;border:1px solid #94673d;border-radius:8px;font-size:15px;line-height:1.5;min-height:44px;display:inline-flex;align-items:center;padding:9px 15px}
+.mil-links a:hover,.mil-links a:focus-visible{background:#512536}
+.mil-links .mil-primary{background:#e5b97a;color:#270c19}
+.mil-links .mil-primary:hover,.mil-links .mil-primary:focus-visible{background:#ffdc9c}
+@media(max-width:760px){[data-mi-lab]{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px;margin-block:18px}.mil-graph{width:min(100%,340px)}.mil-notes .mil-formula{font-size:16px;padding:10px}.mil-graph figcaption{font-size:13.6px}.mil-graph .mil-drawing{max-width:345px;margin:auto}.mil-control{font-size:15px}}

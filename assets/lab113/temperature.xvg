@@ -1,0 +1,22 @@
+@    title "GROMACS Energies"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "(K)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Temperature"
+    0.000000  302.856812
+    0.200000  299.834381
+    0.400000  298.324615
+    0.600000  297.813019
+    0.800000  297.270874
+    1.000000  300.520172
+    1.200000  286.223938
+    1.400000  308.156738
+    1.600000  293.944885
+    1.800000  289.256012
+    2.000000  301.318329

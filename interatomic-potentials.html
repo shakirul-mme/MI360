@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+  <script>try{if(localStorage.getItem("mi360-language")==="bn"){document.documentElement.lang="bn";const fontLink112=document.createElement("link");Object.assign(fontLink112,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"assets/fonts/noto-serif-bengali.woff2"});document.head.append(fontLink112)}}catch{}</script><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#210810" name="theme-color"/>
+<meta content="Beginner guide to interatomic potential families and validation for materials molecular dynamics." name="description"/>
+<title>Interatomic Potentials Guide | MI 360 Computational Hub</title>
+<link href="assets/mi360-icon.svg" rel="icon" type="image/svg+xml"/><link href="manifest.json" rel="manifest"/>
+
+
+<link href="css/style.css" rel="stylesheet"/><link href="css/computational-hub.css" rel="stylesheet"/><link href="css/computational-stage2.css" rel="stylesheet"/><link href="css/computational-stage3.css" rel="stylesheet"/><link href="css/computational-stage4.css" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/study.css"><script defer src="js/study.js"></script><script defer src="js/controls.js"></script>
+<link rel="stylesheet" href="css/figure-lab.css">
+  <link rel="stylesheet" href="css/site-amendments.css">
+<link rel="stylesheet" href="css/visuals97.css">
+<script defer src="js/font111.js"></script></head>
+<body class="ch-detail-body stage2-body stage3-body">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  
+<div aria-hidden="true" class="grain"></div><div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
+<header class="site-header" id="top" data-no-font-floor>
+  <nav class="nav-shell" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="MATERIALS infinity home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
+            <defs><linearGradient id="infinityGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
+            <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#infinityGold)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle class="infinity-electron" r="4.2" fill="#f4d8a5"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#infinityMotion"/></animateMotion></circle>
+            <path id="infinityMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>MI 360</strong><small>MATERIALS INFINITY</small></span>
+      </a>
+    <div class="nav-group"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+<a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
+<a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
+<a class="nav-link" href="computational.html" aria-current="location"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
+<a class="nav-link" href="apparatus.html"><svg data-lucide="flask-conical" aria-hidden="true" focusable="false" class="lucide lucide-flask-conical" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg><span class="mi-caption"><span class="mi-en">Apparatus &amp; Lab Decoder</span><span class="mi-bn" lang="bn">যন্ত্রপাতি ও ল্যাব ডিকোডার</span></span></a>
+<a class="nav-link" href="infinity.html"><svg data-lucide="orbit" aria-hidden="true" focusable="false" class="lucide lucide-orbit" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /> <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /> </svg><span class="mi-caption"><span class="mi-en">Miscellaneous</span><span class="mi-bn" lang="bn">বিবিধ</span></span></a>
+<a class="nav-link" href="creator.html"><svg data-lucide="user-round" aria-hidden="true" focusable="false" class="lucide lucide-user-round" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg><span class="mi-caption"><span class="mi-en">Creator</span><span class="mi-bn" lang="bn">নির্মাতা</span></span></a>
+</div>
+    <div class="nav-actions">
+      <div class="text-size-control" role="group" data-text-scale-control>
+        <button type="button" data-text-smaller aria-label="Decrease body text size"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M15.3 15.3 21 21M6.8 10h6.4"/></svg></button>
+        <span aria-live="polite" data-text-size-value>100%</span>
+        <button type="button" data-text-larger aria-label="Increase body text size"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M15.3 15.3 21 21M6.8 10h6.4M10 6.8v6.4"/></svg></button>
+      </div>
+      <button class="language-toggle" id="stage3Language" aria-label="বাংলা" role="switch" aria-checked="false" type="button"><span class="lang-en active" lang="en">EN</span><span class="lang-bn" lang="bn">বাং</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+<a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
+<a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
+<a class="nav-link" href="computational.html" aria-current="location"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
+<a class="nav-link" href="apparatus.html"><svg data-lucide="flask-conical" aria-hidden="true" focusable="false" class="lucide lucide-flask-conical" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg><span class="mi-caption"><span class="mi-en">Apparatus &amp; Lab Decoder</span><span class="mi-bn" lang="bn">যন্ত্রপাতি ও ল্যাব ডিকোডার</span></span></a>
+<a class="nav-link" href="infinity.html"><svg data-lucide="orbit" aria-hidden="true" focusable="false" class="lucide lucide-orbit" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /> <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /> </svg><span class="mi-caption"><span class="mi-en">Miscellaneous</span><span class="mi-bn" lang="bn">বিবিধ</span></span></a>
+<a class="nav-link" href="creator.html"><svg data-lucide="user-round" aria-hidden="true" focusable="false" class="lucide lucide-user-round" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg><span class="mi-caption"><span class="mi-en">Creator</span><span class="mi-bn" lang="bn">নির্মাতা</span></span></a>
+</nav>
+</header>
+<main class="stage2-main stage3-main" id="mainContent">
+<div class="stage2-back"><a href="computational.html">← <span class="en">Computational Hub</span><span class="bn">কম্পিউটেশনাল হাবে ফিরুন</span></a><span>/</span><a href="md-academy.html">MD Foundations</a></div>
+<section class="stage2-hero">
+<div class="stage2-hero-copy">
+<div class="section-kicker">STAGE 3 / MODEL SELECTION</div>
+<p class="stage2-overline">INTERATOMIC POTENTIALS · FORCE FIELDS · VALIDATION</p>
+<h1><span class="en">Interatomic <em>Potentials</em></span><span class="bn">Interatomic <em>Potential</em></span></h1>
+<p class="stage2-lead en">An MD simulation needs a rule for how atoms interact. Learn the main potential families and how to choose a model that matches your material and research question.</p>
+<p class="stage2-lead bn">MD Simulation-এ Atom কীভাবে Interaction করবে তার একটি Model প্রয়োজন। প্রধান Potential Family এবং Material ও Research Question অনুযায়ী Model বেছে নেওয়া শেখো।</p>
+<div class="stage2-pills"><span>MODEL SELECTION</span><span>MATERIALS FOCUS</span><span data-mi-label="আগে ফল যাচাই করুন">VALIDATION FIRST</span></div>
+<div class="stage2-actions"><a class="button button-primary" href="#families">Explore potential types</a><a class="button button-ghost" href="lammps-academy.html">Go to LAMMPS ↗</a></div>
+</div>
+
+</section>
+<section id="miModel" data-mi-lab="Interatomic-Potentials"></section>
+
+<section class="stage2-callout"><strong class="en">One key rule</strong><strong class="bn">একটি মূল নিয়ম</strong><p class="en">There is no single best potential for every material. A potential is useful only within the chemical compositions, structures, temperatures and properties for which it is suitable and validated.</p><p class="bn">সব Material-এর জন্য একটি সেরা Potential নেই। যে Composition, Structure, Temperature ও Property-এর জন্য Model উপযুক্ত ও যাচাই করা হয়েছে, মূলত সেখানেই সেটি ব্যবহারযোগ্য।</p></section>
+<nav class="stage2-toc"><div><span class="section-kicker">QUICK GUIDE</span><strong class="en">Five short sections</strong><strong class="bn">পাঁচটি সংক্ষিপ্ত Section</strong></div><div class="stage2-toc-links"><a href="#meaning">01 Meaning</a><a href="#families">02 Families</a><a href="#choose">03 Choose</a><a href="#validate">04 Validate</a><a href="#mistakes">05 Mistakes</a></div></nav>
+<section class="stage2-section" id="meaning"><div class="section-kicker">01 / WHAT IS A POTENTIAL?</div><h2><span class="en">The rule behind every <em>atomic force</em></span><span class="bn">প্রতিটি Atomic Force-এর পেছনের <em>Model</em></span></h2>
+<p class="en">An interatomic potential is a mathematical model for the potential energy of atoms. LAMMPS calculates forces from this model and uses them to move atoms through time.</p><p class="bn">Interatomic Potential হলো Atom-এর Potential Energy বর্ণনার Mathematical Model। LAMMPS এই Model থেকে Force বের করে এবং সময়ের সঙ্গে Atom-এর Motion গণনা করে।</p>
+<div class="stage2-equation"><small>FORCE FROM POTENTIAL ENERGY</small><div>Fᵢ = −∇ᵢ U</div><p class="en">The force points downhill on the potential-energy landscape.</p><p class="bn">Force Potential-energy Landscape-এর নিচের দিকে নির্দেশ করে।</p></div>
+</section>
+<section class="stage2-section" id="families"><div class="section-kicker">02 / COMMON MODEL FAMILIES</div><h2><span class="en">Which models are used for <em>what?</em></span><span class="bn">কোন Model কোথায় <em>ব্যবহার হয়?</em></span></h2>
+<div class="stage2-grid stage2-grid-2">
+<article class="stage2-card"><span class="stage2-number">01 / SIMPLE MODEL</span><h3>Lennard-Jones (LJ)</h3><p class="en">A simple pair potential often used for noble-gas-like systems, fluids and teaching examples. It is useful for learning MD, but it is not a general model for metallic bonding.</p><p class="bn">সহজ Pair Potential। Noble-gas-like System, Fluid ও Learning Example-এ ব্যবহৃত হয়। MD শেখার জন্য ভালো, কিন্তু Metallic Bonding-এর General Model নয়।</p></article>
+<article class="stage2-card"><span class="stage2-number">02 / METALS</span><h3>Embedded Atom Method (EAM)</h3><p class="en">A many-body model widely used for elemental metals and some alloys. It accounts for the local electron-density contribution through an embedding term.</p><p class="bn">Elemental Metal ও কিছু Alloy-এর জন্য বহুল ব্যবহৃত Many-body Model। Embedding Term-এর মাধ্যমে Local Electron Density-এর প্রভাব ধরে।</p></article>
+<article class="stage2-card"><span class="stage2-number">03 / METALS &amp; ALLOYS</span><h3>MEAM</h3><p class="en">An extension of EAM that can represent additional angular and local-environment effects. Suitability still depends on the fitted parameter set.</p><p class="bn">EAM-এর Extended Form, যা অতিরিক্ত Angular ও Local-environment Effect ধরতে পারে। Parameter Set উপযুক্ত কি না যাচাই জরুরি।</p></article>
+<article class="stage2-card"><span class="stage2-number">04 / COVALENT SOLIDS</span><h3>Tersoff / Stillinger-Weber</h3><p class="en">Bond-order or angular-dependent models commonly used for selected covalent materials such as silicon and carbon systems. Check the exact element and phase coverage.</p><p class="bn">Bond-order বা Angular-dependent Model। Silicon ও Carbon-এর মতো কিছু Covalent Material-এ ব্যবহৃত হয়। নির্দিষ্ট Element ও Phase Coverage যাচাই করো।</p></article>
+<article class="stage2-card"><span class="stage2-number">05 / REACTIVE SYSTEMS</span><h3>ReaxFF</h3><p class="en">A reactive force-field family designed to allow bond formation and breaking. It is parameter-set dependent and can be computationally more demanding.</p><p class="bn">Bond Formation ও Breaking অনুমোদন করে এমন Reactive Force-field Family। Parameter Set-নির্ভর এবং তুলনামূলক বেশি Computational Cost হতে পারে।</p></article>
+<article class="stage2-card"><span class="stage2-number">06 / DATA-DRIVEN</span><h3>Machine-learning potentials</h3><p class="en">Models such as GAP, SNAP, MACE or other ML potentials learn energy and force relationships from reference data, often including quantum calculations. They must be tested for extrapolation and the target domain.</p><p class="bn">GAP, SNAP, MACE-এর মতো ML Potential Reference Data, অনেক ক্ষেত্রে Quantum Calculation থেকে Energy ও Force-এর সম্পর্ক শেখে। Training Domain-এর বাইরে Extrapolation সতর্কভাবে যাচাই করতে হয়।</p></article>
+</div>
+<p class="en">These are broad families, not a ranking. A specific potential file may be good for one property and poor for another.</p><p class="bn">এগুলো Model Family, Ranking নয়। একটি নির্দিষ্ট Potential এক Property-এর জন্য ভালো হলেও অন্য Property-এর জন্য দুর্বল হতে পারে।</p>
+</section>
+<section class="stage2-section" id="choose"><div class="section-kicker">03 / CHOOSE FOR YOUR QUESTION</div><h2><span class="en">Start with the <em>material and property</em></span><span class="bn">Material ও <em>Property</em> দিয়ে শুরু করো</span></h2>
+<div class="stage2-workflow">
+<article><span>01</span><div><strong>Name the system</strong><p class="en">List every element, composition, phase, defect and environment you need to model.</p><p class="bn">সব Element, Composition, Phase, Defect ও Environment-এর তালিকা করো।</p></div></article>
+<article><span>02</span><div><strong>Define the target property</strong><p class="en">Lattice constant, elastic response, defect energy, diffusion, melting or reaction chemistry require different validation evidence.</p><p class="bn">Lattice Constant, Elastic Response, Defect Energy, Diffusion, Melting বা Reaction Chemistry-এর জন্য আলাদা Validation দরকার।</p></div></article>
+<article><span>03</span><div><strong>Check the potential's domain</strong><p class="en">Read its publication and documentation. Confirm elements, phases, temperature range and known limitations.</p><p class="bn">Publication ও Documentation পড়ো। Element, Phase, Temperature Range ও Limitation যাচাই করো।</p></div></article>
+<article><span>04</span><div><strong>Test before production</strong><p class="en">Reproduce relevant reference structures and properties before running a large simulation.</p><p class="bn">বড় Simulation-এর আগে প্রাসঙ্গিক Reference Structure ও Property পুনরায় যাচাই করো।</p></div></article>
+</div>
+</section>
+<section class="stage2-section" id="validate"><div class="section-kicker">04 / VALIDATE THE MODEL</div><h2><span class="en">A potential must pass a <em>property-specific check</em></span><span class="bn">Potential-কে Property অনুযায়ী <em>যাচাই</em> করতে হবে</span></h2>
+<div class="stage2-grid stage2-grid-2">
+<article class="stage2-card"><h3>Structure and stability</h3><p class="en">Lattice parameters, relative phase stability, cohesive energy and defect structures where relevant.</p><p class="bn">Lattice Parameter, Relative Phase Stability, Cohesive Energy ও প্রয়োজনীয় Defect Structure।</p></article>
+<article class="stage2-card"><h3>Mechanical properties</h3><p class="en">Elastic constants, stress response, dislocation behaviour and deformation mechanisms.</p><p class="bn">Elastic Constant, Stress Response, Dislocation Behaviour ও Deformation Mechanism।</p></article>
+<article class="stage2-card"><h3>Thermal and dynamic properties</h3><p class="en">Thermal expansion, phonon behaviour, diffusion and phase-transition trends.</p><p class="bn">Thermal Expansion, Phonon Behaviour, Diffusion ও Phase-transition Trend।</p></article>
+<article class="stage2-card"><h3>Forces and energy</h3><p class="en">Compare predicted energies and forces with independent reference data, not only the training set.</p><p class="bn">শুধু Training Set নয়, Independent Reference Data-এর সঙ্গে Energy ও Force তুলনা করো।</p></article>
+</div>
+<div class="stage2-note"><strong class="en">Do not confuse convergence with accuracy</strong><strong class="bn">Convergence ও Accuracy এক নয়</strong><p class="en">A simulation can be numerically stable and still use a poor potential. Numerical checks and physical validation are separate tasks.</p><p class="bn">Simulation Numerically Stable হলেও Potential ভুল হতে পারে। Numerical Check ও Physical Validation আলাদা বিষয়।</p></div>
+</section>
+<section class="stage2-section" id="mistakes"><div class="section-kicker">05 / COMMON BEGINNER MISTAKES</div><h2><span class="en">Avoid these shortcuts</span><span class="bn">এই ভুলগুলো এড়িয়ে চলো</span></h2>
+<ul class="stage2-list">
+<li>Choosing a potential only because its file name contains the element symbol.</li>
+<li>Using an LJ potential as if it were a general metallic potential.</li>
+<li>Mixing parameters from unrelated potential files without a validated mixing rule.</li>
+<li>Ignoring the publication, citation, units, element order or parameterization range.</li>
+<li>Assuming a model trained on bulk crystals is automatically reliable for surfaces, defects, liquids or reactions.</li>
+</ul>
+<p class="bn">শুধু Element Name দেখে Potential বেছে নিও না; LJ-কে Metallic Model ধরে নিও না; যাচাই ছাড়া Parameter Mix করো না; Publication, Citation, Unit ও Parameterization Range উপেক্ষা করো না; Bulk Model সব Surface বা Defect-এ নির্ভুল হবে ধরে নিও না।</p>
+<div class="stage2-resource-list">
+<a href="https://docs.lammps.org/pair_style.html" rel="noopener" target="_blank"><strong>LAMMPS pair styles</strong><span>See which interaction models are implemented</span>↗</a>
+<a href="https://docs.lammps.org/pair_eam.html" rel="noopener" target="_blank"><strong>EAM documentation</strong><span>Metal and alloy potential styles</span>↗</a>
+<a href="https://docs.lammps.org/pair_tersoff.html" rel="noopener" target="_blank"><strong>Tersoff documentation</strong><span>Bond-order model reference</span>↗</a>
+<a href="https://www.ctcms.nist.gov/potentials/" rel="noopener" target="_blank"><strong>NIST Interatomic Potentials Repository</strong><span>Potential files, descriptions and references; check each entry's terms and citation</span>↗</a>
+</div>
+</section>
+\n<section class="stage2-next"><div><span class="section-kicker">NEXT / STAGE 4 ENGINEERING SIMULATION</span><h2 class="en">Extend materials modelling into <em>engineering simulation</em></h2><h2 class="bn">Materials Modelling থেকে <em>Engineering Simulation</em>-এ এগিয়ে যাও</h2><p class="en">Explore structural FEA, CFD and multiphysics workflows in the Engineering Simulation Academy.</p><p class="bn">Engineering Simulation Academy-তে Structural FEA, CFD ও Multiphysics Workflow শেখো।</p></div><a class="button button-primary" href="engineering-simulation-academy.html" data-mi-label="Engineering Simulation একাডেমি খুলুন ↗">Open Engineering Simulation Academy ↗</a></section>
+</main>
+<footer class="site-footer">
+  <a class="footer-brand" href="index.html">MI 360<span> / MATERIALS INFINITY</span></a>
+  <small class="footer-right">© <span id="currentYear">2026</span> MD. SHAKIRUL ISLAM. All rights reserved.</small>
+</footer>
+<script defer="" src="js/computational-stage2.js"></script>
+  <script src="js/text-scale.js" defer></script>
+  <script src="js/accessibility-baseline.js" defer></script>
+<script defer src="js/figure-lab.js"></script>
+<script defer src="js/visuals97.js"></script>
+</body></html>

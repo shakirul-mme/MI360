@@ -1,0 +1,72 @@
+MATERIALS infinity (MI 360)
+V79 RESEARCH ARENA RESTORATION REPORT
+Date: 21 December 2026
+
+BASELINES
+- Site shell and visual baseline: MI360-v78-GitHub-Pages.zip
+- Find Your Interest interaction/data baseline: MI360-Research-Arena-Quality-Refinement-v53.zip
+
+WHAT WAS ACTUALLY REPLACED
+The previous v79 attempt did not replace the active Find Your Interest engine. This restoration replaces the active v78 question engine with the complete v53 engine and its supporting data stack.
+
+Restored from v53 and loaded by the v78 research.html page:
+- data/research-arena-data.js
+- js/research-arena-journey-data.js
+- js/research-arena-niche-guides-batch2.js
+- js/research-arena-batch1-routes.js
+- js/research-arena-batch2-routes.js
+- js/research-arena-adaptive-batch2.js
+- js/research-arena-niche-recommendations.js
+- js/research-arena-pilot-batch3b.js
+- js/research-arena-niche-mapping-batch3c.js
+- js/research-arena-niche-guides-batch3d.js
+- js/research-arena-niche-guides-batch3d-group2.js through group10.js
+- js/research-arena-experience.js
+
+The active v53 engine is research-arena-experience.js. The older research-arena.js file in v53 is not loaded by the v53 page and was not substituted as the active engine.
+
+V78 VISUAL DESIGN PRESERVED
+- Kept the v78 research.html page layout and its 10 tabs, including My Workspace.
+- Kept the v78 Research Arena stylesheets and main page styles.
+- Kept the v78 theme, cards, typography, progress/sidebar layout, header and navigation.
+- Removed crown decoration from the Research Arena.
+- Preserved the slower heading morph and welcome transition timings.
+- Kept existing non-Research-Arena website pages and course content.
+
+ADDITIONAL DEFECT FOUND AND FIXED
+The v53 Ethical AI renderer attempted to place a parent details element inside a descendant before moving the descendant into that details element. This produced a DOM HierarchyRequestError during page initialization. The insertion order was corrected without changing the visual design.
+
+VALIDATION RESULTS
+1. JavaScript syntax: all JavaScript files in js/ and data/ passed Node syntax checking; sw.js and validators also passed syntax checks.
+2. Research route coverage: 82/82 canonical interests mapped; 82/82 route definitions found; 0 unmapped interests.
+3. Answer-conditioned mapping: 44 answer-conditioned routes, 33 generic-adaptive routes, and 5 pilot routes.
+4. Mapping data: 132 answer-conditioned candidates, 99 generic-adaptive candidates, 25 pilot profiles, and 1,319 exact answer-rule edges.
+5. Batch 3B exhaustive test: 84,035 terminal paths; no failures, no out-of-profile candidates and no over-limit results.
+6. Batch 3D niche guides: all 10 group validators passed; 256/256 niche guides and 82/82 canonical interests validated; bilingual content and reference checks passed.
+7. Integration validators: all 14 Research Arena validators passed after updating stale v53 assertions to match the v78 ten-tab shell and v79 cache namespace.
+8. Chromium DOM interaction checks using the actual HTML, CSS and JavaScript source:
+   - Multi-interest selection -> priority selection -> follow-up questions -> research methods -> readiness -> Passport.
+   - Single-interest selection -> interest-specific follow-up questions -> methods/readiness -> Passport.
+   - Unsure/broad-discovery path -> follow-up questions -> Passport.
+   - Bengali language toggle updates the currently displayed question.
+   - All 10 v78 tabs activate their corresponding panels.
+   - No JavaScript page errors in the tested flows.
+9. Mobile layout: at a 390px viewport, document and body scroll width both remained 390px; the question panel stayed within its 308px content width. No horizontal page overflow was detected.
+10. HTML/SW asset integrity: 49 HTML pages parsed; no duplicate IDs; no missing local Research Arena references; all 272 Service Worker precache paths exist.
+11. Crown check: no crown emoji or mi-crown element remains in Research Arena HTML.
+
+SERVICE WORKER
+Cache namespace bumped to:
+  v79-v53-discovery-20261221
+All restored route and guide scripts are registered in the precache file set.
+
+TEST LIMITATIONS
+The browser environment blocks direct navigation to local and loopback URLs. Functional UI tests were therefore run in headless Chromium by inlining the project's own HTML, CSS and deferred JavaScript into a browser DOM. This exercises real browser DOM events, rendering and question progression, but is not the same as testing the deployed GitHub Pages URL or a real Service Worker install/update. Actual hosted-site acceptance should still be checked after deployment.
+
+DEPLOYMENT
+1. Keep the previous v78 ZIP as a backup.
+2. Extract this cumulative v79 ZIP into a fresh folder.
+3. Replace the GitHub Pages repository contents with the extracted project contents (retain the repository root structure).
+4. Open the site and hard-refresh with Ctrl+Shift+R. If an old page remains, clear the site's stored data and Service Worker, then reload.
+
+This report records the tests actually run. It does not claim an unconditional 100% guarantee across every browser, device or hosting configuration.

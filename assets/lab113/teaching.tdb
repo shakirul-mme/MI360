@@ -1,0 +1,8 @@
+$ MI 360 ideal substitutional solution. Zero reference energies.
+ELEMENT AL FCC_A1 26.98 0 0 !
+ELEMENT NI FCC_A1 58.69 0 0 !
+TYPE_DEFINITION % SEQ * !
+PHASE MIX % 1 1 !
+CONSTITUENT MIX :AL,NI: !
+PARAMETER G(MIX,AL;0) 298.15 0; 3000 N !
+PARAMETER G(MIX,NI;0) 298.15 0; 3000 N !

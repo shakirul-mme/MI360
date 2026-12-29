@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+  <script>try{if(localStorage.getItem("mi360-language")==="bn"){document.documentElement.lang="bn";const fontLink112=document.createElement("link");Object.assign(fontLink112,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"assets/fonts/noto-serif-bengali.woff2"});document.head.append(fontLink112)}}catch{}</script><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#210810" name="theme-color"/>
+<meta content="Beginner guide to RDF, MSD, diffusion, stress-strain and OVITO analysis." name="description"/>
+<title>Molecular Dynamics Analysis | MI 360 Computational Hub</title>
+<link href="assets/mi360-icon.svg" rel="icon" type="image/svg+xml"/><link href="manifest.json" rel="manifest"/>
+
+
+<link href="css/style.css" rel="stylesheet"/><link href="css/computational-hub.css" rel="stylesheet"/><link href="css/computational-stage2.css" rel="stylesheet"/><link href="css/computational-stage3.css" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/study.css"><script defer src="js/study.js"></script><script defer src="js/controls.js"></script>
+<link rel="stylesheet" href="css/figure-lab.css">
+  <link rel="stylesheet" href="css/site-amendments.css">
+<link rel="stylesheet" href="css/visuals97.css">
+<script defer src="js/font111.js"></script></head>
+<body class="ch-detail-body stage2-body stage3-body">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  
+<div aria-hidden="true" class="grain"></div><div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
+<header class="site-header" id="top" data-no-font-floor>
+  <nav class="nav-shell" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="MATERIALS infinity home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
+            <defs><linearGradient id="infinityGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
+            <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#infinityGold)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle class="infinity-electron" r="4.2" fill="#f4d8a5"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#infinityMotion"/></animateMotion></circle>
+            <path id="infinityMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>MI 360</strong><small>MATERIALS INFINITY</small></span>
+      </a>
+    <div class="nav-group"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+<a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
+<a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
+<a class="nav-link" href="computational.html" aria-current="location"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
+<a class="nav-link" href="apparatus.html"><svg data-lucide="flask-conical" aria-hidden="true" focusable="false" class="lucide lucide-flask-conical" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg><span class="mi-caption"><span class="mi-en">Apparatus &amp; Lab Decoder</span><span class="mi-bn" lang="bn">যন্ত্রপাতি ও ল্যাব ডিকোডার</span></span></a>
+<a class="nav-link" href="infinity.html"><svg data-lucide="orbit" aria-hidden="true" focusable="false" class="lucide lucide-orbit" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /> <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /> </svg><span class="mi-caption"><span class="mi-en">Miscellaneous</span><span class="mi-bn" lang="bn">বিবিধ</span></span></a>
+<a class="nav-link" href="creator.html"><svg data-lucide="user-round" aria-hidden="true" focusable="false" class="lucide lucide-user-round" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg><span class="mi-caption"><span class="mi-en">Creator</span><span class="mi-bn" lang="bn">নির্মাতা</span></span></a>
+</div>
+    <div class="nav-actions">
+      <div class="text-size-control" role="group" data-text-scale-control>
+        <button type="button" data-text-smaller aria-label="Decrease body text size"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M15.3 15.3 21 21M6.8 10h6.4"/></svg></button>
+        <span aria-live="polite" data-text-size-value>100%</span>
+        <button type="button" data-text-larger aria-label="Increase body text size"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M15.3 15.3 21 21M6.8 10h6.4M10 6.8v6.4"/></svg></button>
+      </div>
+      <button class="language-toggle" id="stage3Language" aria-label="বাংলা" role="switch" aria-checked="false" type="button"><span class="lang-en active" lang="en">EN</span><span class="lang-bn" lang="bn">বাং</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+<a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
+<a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
+<a class="nav-link" href="computational.html" aria-current="location"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
+<a class="nav-link" href="apparatus.html"><svg data-lucide="flask-conical" aria-hidden="true" focusable="false" class="lucide lucide-flask-conical" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg><span class="mi-caption"><span class="mi-en">Apparatus &amp; Lab Decoder</span><span class="mi-bn" lang="bn">যন্ত্রপাতি ও ল্যাব ডিকোডার</span></span></a>
+<a class="nav-link" href="infinity.html"><svg data-lucide="orbit" aria-hidden="true" focusable="false" class="lucide lucide-orbit" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /> <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /> </svg><span class="mi-caption"><span class="mi-en">Miscellaneous</span><span class="mi-bn" lang="bn">বিবিধ</span></span></a>
+<a class="nav-link" href="creator.html"><svg data-lucide="user-round" aria-hidden="true" focusable="false" class="lucide lucide-user-round" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg><span class="mi-caption"><span class="mi-en">Creator</span><span class="mi-bn" lang="bn">নির্মাতা</span></span></a>
+</nav>
+</header>
+<main class="stage2-main stage3-main" id="mainContent">
+<div class="stage2-back"><a href="computational.html">← <span class="en">Computational Hub</span><span class="bn">কম্পিউটেশনাল হাবে ফিরুন</span></a><span>/</span><a href="lammps-academy.html">LAMMPS Academy</a></div>
+<section class="stage2-hero">
+<div class="stage2-hero-copy">
+<div class="section-kicker">STAGE 3 / TRAJECTORY ANALYSIS</div>
+<p class="stage2-overline">RDF · MSD · DIFFUSION · STRESS · OVITO</p>
+<h1>MD <em>Analysis</em></h1>
+<p class="stage2-lead en">A trajectory is only the beginning. Learn how to turn atomic positions and simulation output into interpretable materials properties.</p>
+<p class="stage2-lead bn">Trajectory কেবল শুরু। Atomic Position ও Simulation Output থেকে কীভাবে Materials Property বের করতে হয় তা শেখো।</p>
+<div class="stage2-pills"><span>DATA INTERPRETATION</span><span>STRUCTURE + DYNAMICS</span><span>OVITO</span></div>
+<div class="stage2-actions"><a class="button button-primary" href="#rdf">Explore key analyses</a><a class="button button-ghost" href="lammps-academy.html">Open first LAMMPS run ↗</a></div>
+</div>
+
+</section>
+<section id="miModel" data-mi-lab="MD-Analysis"></section>
+
+<nav class="stage2-toc"><div><span class="section-kicker">ANALYSIS MAP</span><strong class="en">Five useful tools</strong><strong class="bn">পাঁচটি গুরুত্বপূর্ণ Tool</strong></div><div class="stage2-toc-links"><a href="#rdf">01 RDF</a><a href="#msd">02 MSD</a><a href="#diffusion">03 Diffusion</a><a href="#mechanics">04 Mechanics</a><a href="#ovito">05 OVITO</a></div></nav>
+<section class="stage2-section" id="rdf"><div class="section-kicker">01 / LOCAL STRUCTURE</div><h2><span class="en">Radial Distribution Function <em>g(r)</em></span><span class="bn">Radial Distribution Function <em>g(r)</em></span></h2>
+<p class="en">RDF describes how particle density varies with distance from a reference atom compared with an ideal uniform distribution. Peaks indicate preferred neighbour distances; the peak pattern can help distinguish liquids, crystals and structural changes.</p><p class="bn">RDF একটি Reference Atom থেকে দূরত্ব অনুযায়ী আশেপাশের Atom-এর Density কীভাবে বদলায় তা দেখায়। Peak থেকে Preferred Neighbour Distance বোঝা যায় এবং Liquid, Crystal বা Structural Change বিশ্লেষণে সাহায্য করে।</p>
+<div class="stage2-note"><strong class="en">Read it carefully</strong><strong class="bn">সতর্কভাবে বুঝবে</strong><p class="en">The first peak often relates to nearest-neighbour distance. The coordination number is obtained by integrating the RDF appropriately. Check system homogeneity, normalisation, cutoff and finite-size effects before interpreting it.</p><p class="bn">প্রথম Peak সাধারণত Nearest-neighbour Distance-এর ধারণা দেয়। RDF যথাযথভাবে Integrate করলে Coordination Number পাওয়া যায়। Interpretation-এর আগে Homogeneity, Normalisation, Cutoff ও Finite-size Effect যাচাই করো।</p></div>
+</section>
+<section class="stage2-section" id="msd"><div class="section-kicker">02 / ATOMIC MOTION</div><h2><span class="en">Mean-Squared Displacement <em>MSD</em></span><span class="bn">Mean-Squared Displacement <em>MSD</em></span></h2>
+<div class="stage2-equation"><small>MEAN-SQUARED DISPLACEMENT</small><div>MSD(t) = ⟨ |rᵢ(t) − rᵢ(0)|² ⟩</div><p class="en">Average squared displacement of atoms from their reference positions.</p><p class="bn">Reference Position থেকে Atom-গুলোর Squared Displacement-এর Average।</p></div>
+<p class="en">A nearly linear long-time MSD regime is a sign of diffusive motion. A flat or slowly changing MSD may indicate that atoms remain trapped or vibrate around stable sites over the observed interval.</p><p class="bn">Long-time MSD প্রায় Linear হলে Diffusive Motion-এর ইঙ্গিত পাওয়া যায়। MSD প্রায় স্থির থাকলে Atom নির্দিষ্ট Site-এর আশেপাশে Vibrate করতে পারে।</p>
+</section>
+<section class="stage2-section" id="diffusion"><div class="section-kicker">03 / DIFFUSION COEFFICIENT</div><h2><span class="en">From MSD slope to <em>diffusion</em></span><span class="bn">MSD Slope থেকে <em>Diffusion</em></span></h2>
+<div class="stage2-equation"><small>3D EINSTEIN RELATION</small><div>D = (1/6) d(MSD)/dt</div><p class="en">Use the slope from the long-time diffusive regime in an isotropic 3D system.</p><p class="bn">Isotropic 3D System-এর Long-time Diffusive Region-এর Slope ব্যবহার করো।</p></div>
+<div class="stage2-note"><strong class="en">Do not fit the whole curve blindly</strong><strong class="bn">পুরো Curve-এ অন্ধভাবে Fit করো না</strong><p class="en">Early-time ballistic motion and intermediate-time caging can distort the slope. Identify a suitable linear regime, use adequate sampling and report uncertainty. Convert reduced units to physical units only when the model's parameters justify it.</p><p class="bn">প্রথম দিকের Ballistic Motion ও মাঝের Caging Slope বদলে দিতে পারে। উপযুক্ত Linear Region বেছে নাও, পর্যাপ্ত Sampling করো এবং Uncertainty Report করো। Model-এর Parameter সঠিক হলে তবেই Reduced Unit থেকে Physical Unit-এ Convert করো।</p></div>
+</section>
+<section class="stage2-section" id="mechanics"><div class="section-kicker">04 / MECHANICAL RESPONSE</div><h2><span class="en">Stress-Strain and <em>deformation</em></span><span class="bn">Stress-Strain ও <em>Deformation</em></span></h2>
+<p class="en">A mechanical MD study applies a controlled deformation or load, records the stress response and examines atomic mechanisms such as dislocation motion, defect nucleation or local rearrangement.</p><p class="bn">Mechanical MD Study-তে Controlled Deformation বা Load প্রয়োগ করে Stress Response এবং Dislocation Motion, Defect Nucleation বা Local Rearrangement-এর মতো Atomic Mechanism দেখা হয়।</p>
+<div class="stage2-grid stage2-grid-2">
+<article class="stage2-card"><h3>Before interpreting</h3><p class="en">Define the strain measure, loading direction, strain rate, temperature, boundary conditions and stress sign convention.</p><p class="bn">Strain Measure, Loading Direction, Strain Rate, Temperature, Boundary Condition ও Stress Sign Convention নির্ধারণ করো।</p></article>
+<article class="stage2-card"><h3>Check size and rate effects</h3><p class="en">MD cells and accessible strain rates may differ greatly from experiments. Test sensitivity to cell size, loading rate and potential.</p><p class="bn">MD Cell ও Strain Rate Experiment থেকে অনেক আলাদা হতে পারে। Cell Size, Loading Rate ও Potential-এর প্রভাব Test করো।</p></article>
+</div>
+</section>
+<section class="stage2-section" id="ovito"><div class="section-kicker">05 / VISUAL STRUCTURE ANALYSIS</div><h2><span class="en">Use <em>OVITO</em> to inspect atoms</span><span class="bn">Atom বিশ্লেষণে <em>OVITO</em> ব্যবহার করো</span></h2>
+<div class="stage2-grid stage2-grid-2">
+<article class="stage2-card"><h3>Visualise</h3><p class="en">Load LAMMPS trajectories, play frames, colour atoms by properties and inspect defects or interfaces.</p><p class="bn">LAMMPS Trajectory Load করো, Frame চালাও, Property অনুযায়ী Atom Colour করো এবং Defect বা Interface দেখো।</p></article>
+<article class="stage2-card"><h3>Analyse</h3><p class="en">Try coordination analysis, common-neighbour analysis, polyhedral template matching and trajectory modifiers when appropriate.</p><p class="bn">প্রয়োজন অনুযায়ী Coordination Analysis, Common-neighbour Analysis, Polyhedral Template Matching ও Trajectory Modifier ব্যবহার করো।</p></article>
+</div>
+<div class="stage2-resource-list">
+<a href="https://www.ovito.org/manual/" rel="noopener" target="_blank"><strong>OVITO User Manual</strong><span>Import, visualisation and analysis pipelines</span>↗</a>
+<a href="https://www.ovito.org/manual/reference/pipelines/modifiers/index.html" rel="noopener" target="_blank"><strong>OVITO modifiers</strong><span>Structure identification, coordination and more</span>↗</a>
+<a href="https://docs.lammps.org/compute_msd.html" rel="noopener" target="_blank"><strong>LAMMPS MSD compute</strong><span>Displacement output reference</span>↗</a>
+<a href="https://docs.lammps.org/compute_rdf.html" rel="noopener" target="_blank"><strong>LAMMPS RDF compute</strong><span>Radial distribution function reference</span>↗</a>
+</div>
+</section>
+<section class="stage2-next"><div><span class="section-kicker">NEXT / TOOL LANDSCAPE</span><h2 class="en">Choose the right <em>MD software</em></h2><h2 class="bn">উপযুক্ত <em>MD Software</em> বেছে নাও</h2><p class="en">Compare LAMMPS, GROMACS and OpenMM by system type and workflow.</p><p class="bn">System Type ও Workflow অনুযায়ী LAMMPS, GROMACS ও OpenMM তুলনা করো।</p></div><a class="button button-primary" href="md-software-comparison.html">Compare MD tools ↗</a></section>
+</main>
+<footer class="site-footer">
+  <a class="footer-brand" href="index.html">MI 360<span> / MATERIALS INFINITY</span></a>
+  <small class="footer-right">© <span id="currentYear">2026</span> MD. SHAKIRUL ISLAM. All rights reserved.</small>
+</footer>
+<script defer="" src="js/computational-stage2.js"></script>
+  <script src="js/text-scale.js" defer></script>
+  <script src="js/accessibility-baseline.js" defer></script>
+<script defer src="js/figure-lab.js"></script>
+<script defer src="js/visuals97.js"></script>
+</body></html>

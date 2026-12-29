@@ -1,0 +1,191 @@
+#ih[data-module="3"] {
+  max-width: 1530px;
+  padding-inline: 4%;
+}
+#ih[data-module="3"] #ihTop h1 {
+  font-size: clamp(36px, 4vw, 60px);
+  margin-bottom: 4px;
+}
+#ih .labNav button {
+  min-height: 41px;
+  font-size: 15px;
+  padding: 8px 13px;
+}
+#ih .labGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  grid-template-areas: "bench out" "bench controls";
+  gap: 16px;
+  align-items: start;
+}
+#ih .labGrid .panel {
+  margin: 0;
+  padding: 20px;
+  min-width: 0;
+}
+#ih .labGrid .bench {
+  grid-area: bench;
+  position: sticky;
+  top: 90px;
+}
+#ih .labGrid .settings {
+  grid-area: controls;
+}
+#ih .labGrid #labOut {
+  grid-area: out;
+}
+#ih .labGrid #labOut .result {
+  margin-bottom: 0;
+}
+#ih .labGrid #labOut .result p {
+  font-size: 15px;
+  line-height: 1.52;
+  margin: 9px 0;
+}
+#ih .labGrid #labOut svg {
+  max-height: 250px;
+  margin: 0 auto;
+}
+#ih .labGrid h2 {
+  font-size: clamp(23px, 2.2vw, 34px);
+  margin: 2px 0 16px;
+}
+#ih .labGrid h3 {
+  color: #a1ece0;
+  margin: 0 0 12px;
+}
+#ih .labGrid .viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(
+    ellipse at 48% 42%,
+    #424454,
+    #222331 65%,
+    #0c0c15
+  );
+  border: 1px solid #ffdebd36;
+  isolation: isolate;
+}
+#ih .labGrid .viewport:before {
+  content: "";
+  position: absolute;
+  inset: 80% 7% 2%;
+  background: radial-gradient(ellipse, #03030b99, transparent 66%);
+  pointer-events: none;
+}
+#ih .labView {
+  position: relative;
+  height: clamp(365px, min(40vw, 53vh), 630px);
+}
+#ih .labView canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#ih .labView canvas:active {
+  cursor: grabbing;
+}
+#ih .labTools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 5px 12px;
+}
+#ih .labTools button {
+  background: #181624bd;
+  border: 1px solid #ffecda44;
+  color: #fff2ca;
+  min-width: 42px;
+  min-height: 40px;
+  padding: 5px 12px;
+}
+#ih .labTools button:hover {
+  background: #f0cb91;
+  color: #321027;
+}
+#ih .bench .note {
+  text-align: center;
+  margin: 9px 0;
+}
+#ih .labPlay {
+  justify-content: center;
+  margin: 12px auto 0;
+}
+#ih .labPlay button:first-child {
+  background: #9de0d2;
+  color: #191421;
+}
+#ih .settings label {
+  margin: 0 0 12px;
+}
+#ih .settings label:last-child {
+  margin-bottom: 0;
+}
+#ih .settings output {
+  float: right;
+  color: #9ce1d6;
+  font-variant-numeric: tabular-nums;
+}
+#ih .settings select {
+  margin-top: 5px;
+}
+@media (max-width: 860px) {
+  #ih .labGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bench" "controls" "out";
+  }
+  #ih .labGrid .bench {
+    position: static;
+  }
+  #ih .labGrid .panel {
+    padding: 13px;
+  }
+  #ih .labView {
+    height: clamp(290px, 80vw, 465px);
+  }
+  #ih .labNav {
+    gap: 5px;
+  }
+  #ih .labNav button {
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+  #ih .labPlay button {
+    padding: 7px;
+    font-size: 14px;
+  }
+  #ih .labTools button {
+    padding: 4px 8px;
+  }
+}
+@media (min-width: 1160px) {
+  #ih .labGrid {
+    grid-template-columns: minmax(0, 1.37fr) minmax(245px, 0.74fr) minmax(
+        0,
+        1.04fr
+      );
+    grid-template-areas: "bench controls out";
+    gap: 12px;
+  }
+  #ih .labGrid .panel {
+    padding: 16px;
+  }
+  #ih .labGrid .settings label {
+    font-size: 15px;
+  }
+  #ih .labGrid .settings select {
+    padding-inline: 8px;
+  }
+  #ih .labGrid .labView {
+    height: clamp(365px, min(36vw, 50vh), 580px);
+  }
+  #ih .labGrid .settings label:first-child {
+    margin-top: 0;
+  }
+  #ih .labGrid #labOut {
+    font-size: 15px;
+  }
+}

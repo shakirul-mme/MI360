@@ -1,0 +1,264 @@
+#ih[data-module="1"] {
+  max-width: 1560px;
+  padding-inline: 4%;
+}
+#ih[data-module="1"] #ihTop h1 {
+  font-size: clamp(32px, 4vw, 59px);
+  margin-bottom: 6px;
+}
+#ih .mvBar,
+#ih .mvStep,
+#ih .mvTools {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#ih .mvBar {
+  margin: 20px 0 15px;
+  flex-wrap: wrap;
+}
+#ih .mvBar label {
+  font-size: 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#ih .mvBar select {
+  font-size: 16px;
+  height: 48px;
+  padding-right: 12px;
+  color: #ffe5bd;
+}
+#ih .mvBar > button,
+#ih .mvStep button,
+#ih .mvTools button {
+  font-size: 23px;
+  line-height: 1;
+  padding: 0;
+  min-width: 43px;
+}
+#ih .mvModes {
+  margin-left: auto;
+}
+#ih .mvModes .rowI {
+  margin: 0 0 0 15px;
+}
+#ih .mvModes button {
+  font-size: 15px;
+}
+#ih .mvGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(295px, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+#ih .mvPanel {
+  border: 1px solid var(--lineI);
+  border-radius: 19px;
+  overflow: hidden;
+  background: #26111be0;
+}
+#ih #mvStudio {
+  height: clamp(415px, 39vw, 620px);
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 46% 45%,
+    #434552 0%,
+    #27252f 45%,
+    #110e19 90%
+  );
+  overflow: hidden;
+}
+#ih #mvStudio:before {
+  content: "";
+  position: absolute;
+  inset: 86% 15% 2%;
+  background: radial-gradient(ellipse, #08061488, transparent 65%);
+  pointer-events: none;
+}
+#ih #mvStudio canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+#ih #mvStudio canvas:active {
+  cursor: grabbing;
+}
+#ih .mvTools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+#ih .mvTools button {
+  background: #130c17bd;
+  border-color: #ffffff36;
+}
+#ih .mvTools button:hover {
+  background: #edc48b;
+}
+#ih .mvCaption,
+#ih #mvTip {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  font-size: 14px;
+  color: #d9d9e1;
+  pointer-events: none;
+  background: #161322ac;
+  padding: 6px 13px;
+  border-radius: 9px;
+  max-width: 90%;
+}
+#ih #mvTip {
+  z-index: 4;
+  color: #abfff0;
+  background: #071920f7;
+  border: 1px solid #83dacc94;
+  box-shadow: 0 10px 32px #0008;
+  font-size: 15px;
+  animation: mvAppear 0.17s ease-out;
+}
+@keyframes mvAppear {
+  from {
+    opacity: 0.1;
+    transform: translateY(5px);
+  }
+}
+#ih .mvNote {
+  padding: 12px 16px;
+  text-align: center;
+  color: #cebcba;
+  font-size: 14px;
+  border-bottom: 1px solid var(--lineI);
+}
+#ih .mvParts {
+  padding: 14px 18px 3px;
+}
+#ih .mvStep {
+  justify-content: space-between;
+  text-align: center;
+  color: var(--goldI);
+}
+#ih .mvParts .rowI button {
+  font-size: 14px;
+  padding: 7px 12px;
+}
+#ih .mvGrid #mvDetail {
+  padding: clamp(17px, 2vw, 30px);
+  margin: 0;
+}
+#ih #mvDetail h3 {
+  color: var(--aqua);
+  font-size: 21px;
+}
+@media (max-width: 1100px) {
+  #ih .mvModes {
+    width: 100%;
+  }
+  #ih .mvModes .rowI {
+    margin: 4px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  #ih .mvGrid {
+    grid-template-columns: 100%;
+  }
+  #ih #mvStudio {
+    height: clamp(360px, 85vw, 500px);
+  }
+}
+@media (max-width: 570px) {
+  #ih .mvModes .rowI {
+    grid-template-columns: 1fr 1fr;
+  }
+  #ih .mvBar select {
+    font-size: 15px;
+    padding-inline: 6px;
+  }
+  #ih .mvCaption {
+    top: 6px;
+    left: 6px;
+    font-size: 13px;
+  }
+  #ih .mvParts {
+    padding-inline: 10px;
+  }
+  #ih .mvModes button {
+    padding: 7px 4px;
+  }
+  #ih .mvTools {
+    right: 6px;
+    bottom: 6px;
+  }
+}
+
+#ih #mvStudio .mvModes {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: auto;
+  z-index: 2;
+}
+#ih #mvStudio .mvModes .rowI {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+}
+#ih #mvStudio .mvModes button {
+  font-size: 12px;
+  padding: 6px 9px;
+  min-height: 31px;
+  line-height: 1.25;
+  border-radius: 7px;
+  backdrop-filter: blur(10px);
+}
+#ih #mvStudio .mvModes button:not(:hover):not([aria-pressed="true"]) {
+  background: #230e19c9;
+}
+#ih #mvStudio .mvCaption {
+  max-width: calc(100% - 145px);
+}
+#ih #mvStudio .mvTools,
+#ih #mvStudio .mvCaption {
+  z-index: 1;
+}
+@media (max-width: 540px) {
+  #ih #mvStudio .mvModes {
+    right: 5px;
+    top: 5px;
+  }
+  #ih #mvStudio .mvModes button {
+    font-size: 11px;
+    min-height: 28px;
+    padding: 5px;
+  }
+  #ih #mvStudio .mvCaption {
+    max-width: calc(100% - 108px);
+  }
+}
+
+#ih #mvStudio canvas {
+  width: calc(100% - 115px);
+}
+#ih #mvStudio .mvModes {
+  max-width: 110px;
+}
+@media (max-width: 560px) {
+  #ih #mvStudio canvas {
+    width: calc(100% - 86px);
+  }
+  #ih #mvStudio .mvModes {
+    max-width: 87px;
+  }
+  #ih #mvStudio .mvModes button {
+    padding: 4px 2px;
+    font-size: 10.5px;
+  }
+}

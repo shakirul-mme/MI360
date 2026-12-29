@@ -1,0 +1,38 @@
+MI 360 v81 - TRANSITION, RESEARCH PLATFORM AND WORKSPACE REVIEW
+
+Changes
+- Added Elicit, Consensus and SciSpace to the bilingual Research Arena resource registry.
+- Added cautious descriptions reminding users to verify AI-generated synthesis against original papers.
+- Removed Research Arena tab-wide animation and advanced-content descendant animation.
+- Added a shared one-time morph observer for selected page/subsection titles and structural cards.
+- Morph is triggered only when an element first enters during downward scrolling. Upward scrolling does not start a morph.
+- Body paragraphs are not animation targets.
+- Find Your Interest question prompt, option controls, progress area and answer workspace are excluded; the entire discover panel is protected from animation.
+- Phenomena cards now remain visible by default and use the shared one-way morph observer.
+- Creator reveal now triggers on downward scrolling only; on the dedicated Creator page it displays immediately if its content is already in the opening viewport.
+- Bumped Service Worker cache key to v81.
+
+Workspace source review (no cloud backend added)
+- Modular local-first store and UI: js/workspace-store.js, js/workspace.js, js/workspace-recommendations.js.
+- IndexedDB primary storage, localStorage fallback, in-memory last fallback.
+- Project CRUD, overview, notes, literature, experiments, data/code references, milestones, recommendations.
+- Research Passport -> Workspace project bridge and Computational Hub context entry.
+- Per-project and full JSON backup export; JSON import/merge support.
+- No account authentication, server-side database, automatic cloud sync, collaboration, role/permission system or hosted file storage.
+- Data/code records are project metadata/references/content fields, not a dedicated versioned file/object-storage service.
+
+Validation performed
+- JavaScript syntax check across all .js files.
+- Resource registry duplicate-ID and required bilingual-field checks.
+- Static check confirming the Research Interest question and option selectors are not registered as morph targets.
+- Static check confirming the discover panel has animation disabled and question option hover no longer translates.
+- Static checks for scroll direction state, one-time observer, dynamic node scan and reduced-motion support.
+- Em dash scan on modified source files.
+- HTML parse and local asset reference checks.
+- Service Worker cache key and precache list integrity check.
+- ZIP integrity check.
+
+Limitations
+- The hosted GitHub Pages deployment was not updated by this archive build.
+- A full manual real-device check on the user's own browser is still recommended, especially the scroll-up/down behaviour and mobile rendering.
+- The scroll direction logic uses IntersectionObserver plus recent scroll direction and is designed to reveal once only on downward entry.

@@ -1,0 +1,33 @@
+** MI 360 C3 Batch 3 - CalculiX teaching input
+** One C3D8 element patch-style illustration; NOT a design model.
+** Units: mm, N, MPa. Use a matching CCX release and inspect the manual.
+*HEADING
+MI360 CalculiX one-element linear elasticity starter
+*NODE
+1, 0., 0., 0.
+2, 1., 0., 0.
+3, 1., 1., 0.
+4, 0., 1., 0.
+5, 0., 0., 1.
+6, 1., 0., 1.
+7, 1., 1., 1.
+8, 0., 1., 1.
+*ELEMENT, TYPE=C3D8, ELSET=EALL
+1, 1,2,3,4,5,6,7,8
+*NSET, NSET=FIXED
+1,4,5,8
+*MATERIAL, NAME=STEEL_LINEAR
+*ELASTIC
+210000., 0.30
+*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL_LINEAR
+*STEP
+*STATIC
+*BOUNDARY
+FIXED, 1, 3, 0.
+*CLOAD
+2, 2, -1.
+*NODE FILE
+U, RF
+*EL FILE
+S, E
+*END STEP

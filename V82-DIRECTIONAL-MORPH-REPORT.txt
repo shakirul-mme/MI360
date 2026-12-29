@@ -1,0 +1,47 @@
+MI 360 v82 - DIRECTIONAL MORPH, RESEARCH PLATFORMS AND WORKSPACE REVIEW
+
+Changes
+- Added Elicit, Consensus and SciSpace to the bilingual "Useful research platforms and documentation" resources list.
+- Added cautious descriptions encouraging source-paper verification of AI-assisted summaries.
+- Replaced the old controls.js observer that animated nearly every main-content element, including text, forms and question blocks.
+- Added a fallback observer for pages that do not load app.js. It targets semantic headings, course/topic titles and selected structural cards only.
+- Expanded the shared app.js target list for section headings, course topics, MME 111 visuals and cards.
+- Both controllers only animate when an element first enters while scrolling down. An element first encountered while scrolling up or during initial load remains static and is unobserved.
+- Find Your Interest discover panel, question prompts, choices, progress area and answer controls are explicitly excluded.
+- Removed the MME 111 legacy observer that previously animated headings regardless of scroll direction.
+- Disabled whole-document View Transition navigation animations so body text no longer morphs during page navigation.
+- Dedicated Creator page shows its profile statically on open. Homepage Creator reveal remains downward-scroll-only.
+- Preserved hover lift on Phenomena cards.
+- Bumped Service Worker cache to v82-directional-morph-research-tools-20261222.
+
+Workspace assessment (no backend change)
+- Workspace is a modular local-first MVP: IndexedDB primary, localStorage fallback, in-memory fallback.
+- Includes project CRUD, notes, literature, experiments, data/code references, milestones, recommendations and Research Passport integration.
+- Includes JSON import/export and backup.
+- It is not yet a cloud account service: no authentication, remote database, sync, team collaboration, permissions or hosted file storage.
+
+Validation performed
+- All JavaScript files pass node --check.
+- 82/82 research-interest route mappings remain present.
+- 25 research families and 10 methodology categories retained.
+- 84,035 exhaustive Batch 3B terminal paths pass.
+- Batch 3C route/niche mapping and Batch 3D guide-group validators pass.
+- New motion validator confirms question-panel exclusion, scroll-down gating, one-time observation and no whole-page view transition.
+- Service Worker simulation: 153 unique precache assets exist; activation, offline navigation and Research Arena local asset requests pass.
+- Three new research platforms have unique IDs, HTTPS links and bilingual descriptions.
+
+Limitations
+- This is source and static/runtime-harness validation. A final manual test on the user's own phone and laptop is still recommended.
+- GitHub Pages deployment is not performed by this ZIP.
+
+Final regression audit (2026-12-22)
+- JavaScript syntax: all project JavaScript files passed node --check.
+- HTML audit: 50 pages parsed; 810 local script/style/image/source references checked; 0 missing references; 0 duplicate IDs.
+- Em dash audit: 0 occurrences in HTML, CSS, JavaScript and JSON files.
+- Research Arena route audit: 82/82 interests mapped; 25 research families and 10 methodology categories retained.
+- Exhaustive Batch 3B validation: 84,035 terminal paths, 0 failures.
+- Batch 3C: 1,319 answer-conditioned rule edges and all mapped route definitions passed.
+- Batch 3D: all 10 guide groups passed, with 256/256 niche guides.
+- Service Worker QA: 153 unique precache assets exist; offline/navigation/cache cleanup and request-bypass checks passed.
+- Morph implementation review: only selected semantic headings/topic titles/structural cards are targets; body paragraphs are not independent targets; initial/upward encounters remain still; each observed target is handled once; Find Your Interest discovery/questions/options are excluded.
+- Browser limitation: local HTTP source was reachable, but automated Chromium navigation to the local origin was blocked by the environment (ERR_BLOCKED_BY_ADMINISTRATOR). No final visual sign-off is claimed; user-side laptop/mobile review remains recommended.

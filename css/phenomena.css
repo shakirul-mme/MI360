@@ -1,0 +1,158 @@
+/* MI 360 Fun Phenomena - scope-led animation, title-only collections and detail morphs */
+ .phenomena-library-section{background:#1a0710;min-height:65vh}
+.phenomena-library-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4px 0 24px}
+.phenomena-library-intro p{margin:0;color:#b9a7a5;font-size:15px;line-height:1.75;max-width:760px}
+.phenomena-count{color:var(--gold);font-weight:800;white-space:nowrap}
+.phenomena-scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.phenomena-scope-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(232,189,120,.16);background:linear-gradient(145deg,rgba(74,35,48,.68),rgba(30,9,18,.96));color:var(--ink);box-shadow:0 12px 30px rgba(7,1,5,.16);opacity:0;filter:blur(7px);transform:translateY(22px) scale(.985);clip-path:inset(0 0 7% 0);transition:opacity .65s ease,filter .7s ease,transform .75s cubic-bezier(.2,.75,.2,1),clip-path .75s ease,border-color .25s,box-shadow .25s,background .25s}
+.phenomena-scope-card.is-visible{opacity:1;filter:none;transform:none;clip-path:inset(0)}
+.phenomena-scope-card:hover{transform:translateY(-5px) scale(1.004);border-color:rgba(232,189,120,.52);background:linear-gradient(145deg,rgba(86,43,57,.82),rgba(37,12,23,.99));box-shadow:0 20px 42px rgba(7,1,5,.3)}
+.scope-card-visual{height:178px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(144,91,91,.22),rgba(25,7,15,.18) 72%);border-bottom:1px solid rgba(232,189,120,.12)}
+.scope-card-index{position:absolute;top:13px;right:16px;color:#c59c6e;font:12px var(--mono);letter-spacing:.13em}
+.scope-visual{width:min(92%,420px);height:154px;overflow:visible}
+.scope-card-copy{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px 21px}
+.scope-card-copy h3{margin:0 0 10px;color:#f3e6d9;font:600 clamp(21px,2.2vw,27px)/1.25 Cambria,Georgia,serif;letter-spacing:-.02em}
+.scope-card-copy p{margin:0 0 18px;color:#b9a6a8;font-size:14px;line-height:1.75;max-width:640px}
+.scope-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:13px;border-top:1px solid rgba(232,189,120,.12)}
+.scope-card-foot span{color:#b99668;font:11px var(--mono);letter-spacing:.06em}
+.scope-card-foot b{color:var(--gold-soft);font-size:13px;font-weight:800}.scope-card-foot i{font-style:normal;color:var(--gold);margin-left:5px;transition:transform .2s}.phenomena-scope-card:hover .scope-card-foot i{display:inline-block;transform:translate(3px,-3px)}
+/* Eight scope-defining animations: each visual communicates its own field. */
+.mech-arrow{animation:mechLoad 2.8s ease-in-out infinite alternate}.mech-right{animation-delay:.12s}.mech-specimen{transform-origin:center;animation:mechStretch 3.2s ease-in-out infinite alternate}
+.phase-front{animation:phaseAdvance 5s ease-in-out infinite alternate}.phase-lattice{animation:phaseFade 5s ease-in-out infinite alternate}.phase-heat{animation:heatLift 2.4s ease-in-out infinite}
+.quantum-wave{stroke-dasharray:9 7;animation:quantumTravel 3.6s linear infinite}.quantum-packet{animation:packetMove 3.6s ease-in-out infinite}
+.magnetic-lines{transform-origin:center;animation:magneticBreathe 4s ease-in-out infinite}
+.light-pulse{animation:lightTravel 2.8s ease-in-out infinite}.light-out{stroke-dasharray:7 5;animation:lightFlow 2.8s linear infinite}.light-blue{animation-delay:.15s}.light-violet{animation-delay:.3s}
+.surface-drop{transform-origin:center;animation:surfaceHover 3.2s ease-in-out infinite}.surface-ripple{animation:rippleFlow 3s linear infinite}
+.diffusion-ions circle{animation:ionDrift 3.8s ease-in-out infinite alternate}.diffusion-ions circle:nth-child(2n){animation-delay:.4s}.diffusion-ions circle:nth-child(3n){animation-delay:.8s}.diffusion-front{animation:frontMove 4.5s ease-in-out infinite alternate}.diffusion-flow{stroke-dasharray:6 6;animation:quantumTravel 2.6s linear infinite}
+.energy-charge{transform-origin:left center;animation:chargeFill 3.8s ease-in-out infinite alternate}.energy-flow{stroke-dasharray:6 6;animation:quantumTravel 2s linear infinite}.energy-pulse{transform-origin:250px 86px;animation:energyPulse 2.6s ease-in-out infinite}
+@keyframes mechLoad{to{transform:translateX(9px);opacity:.65}}@keyframes mechStretch{to{transform:scaleX(1.08)}}
+@keyframes phaseAdvance{to{transform:translateX(82px)}}@keyframes phaseFade{to{opacity:.35}}@keyframes heatLift{50%{transform:translateY(-7px);opacity:.45}}
+@keyframes quantumTravel{to{stroke-dashoffset:-64}}@keyframes packetMove{0%{transform:translateX(0);opacity:.9}50%{transform:translateX(115px);opacity:.45}100%{transform:translateX(244px);opacity:.9}}
+@keyframes magneticBreathe{50%{transform:scale(1.04);opacity:.58}}
+@keyframes lightTravel{0%{transform:translateX(0);opacity:.35}60%,100%{transform:translateX(65px);opacity:1}}@keyframes lightFlow{to{stroke-dashoffset:-48}}
+@keyframes surfaceHover{50%{transform:translateY(-8px) scale(.97)}}@keyframes rippleFlow{to{stroke-dashoffset:-48;opacity:.35}}
+@keyframes ionDrift{to{transform:translate(16px,-5px);opacity:.45}}@keyframes frontMove{to{transform:translateX(48px)}}
+@keyframes chargeFill{to{transform:scaleX(.28);opacity:.45}}@keyframes energyPulse{50%{transform:scale(1.25);opacity:.45}}
+.phenomena-empty{padding:28px;border:1px solid rgba(232,189,120,.16);color:var(--muted);background:rgba(255,255,255,.025)}
+/* Scope collection page: simple title-only cards, deliberately no card illustrations or animation. */
+body[data-page="phenomenon-group"] #phenomenonGroup{display:block!important;background:#1a0710}
+.phenomenon-group-shell{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,68px) clamp(20px,5vw,48px) 90px}
+.phenomenon-group-intro{max-width:850px;margin:0 0 26px}.phenomenon-group-intro h1{margin:8px 0 12px;color:#f3e6d9;font:600 clamp(32px,4.8vw,54px)/1.12 Cambria,Georgia,serif;letter-spacing:-.035em}.phenomenon-group-intro p{margin:0;color:#c1aeb0;font-size:16px;line-height:1.8}
+.group-search{max-width:620px;margin:0 0 24px}.phenomena-search{display:flex;align-items:center;gap:11px;min-height:49px;padding:0 15px;border:1px solid rgba(232,189,120,.2);background:linear-gradient(145deg,rgba(69,34,48,.72),rgba(32,10,19,.82));color:var(--gold-soft);transition:border-color .25s,box-shadow .25s,background .25s}.phenomena-search span{font-size:22px;color:var(--gold)}.phenomena-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 14px/1.4 var(--sans)}.phenomena-search input::placeholder{color:#a58d92;opacity:1}.phenomena-search:focus-within{border-color:rgba(232,189,120,.68);box-shadow:0 0 0 3px rgba(232,189,120,.09)}
+.phenomenon-title-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phenomenon-title-card{display:flex;align-items:center;min-height:84px;padding:18px 20px;border:1px solid rgba(232,189,120,.16);background:linear-gradient(145deg,rgba(74,35,48,.62),rgba(30,9,18,.94));color:#f3e6d9;opacity:0;filter:blur(5px);transform:translateY(14px) scale(.99);transition:opacity .5s,filter .55s,transform .6s cubic-bezier(.2,.75,.2,1),border-color .22s,background .22s}
+.phenomenon-title-card.is-visible{opacity:1;filter:none;transform:none}.phenomenon-title-card:hover{border-color:rgba(232,189,120,.5);background:linear-gradient(145deg,rgba(86,43,57,.8),rgba(37,12,23,.98));transform:translateY(-3px)}.phenomenon-title-card h3{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;color:#f3e6d9;font:600 18px/1.35 Cambria,Georgia,serif}.phenomenon-title-card h3 span{flex:0 0 auto;color:var(--gold);font:600 16px var(--sans)}.phenomenon-title-card[hidden]{display:none!important}
+
+/* Collection cards stay title-only and static. No scientific or card animation inside a scope. */
+.phenomenon-title-card,
+.phenomenon-title-card.is-visible{
+  opacity:1;
+  filter:none;
+  transform:none;
+  transition:none;
+}
+.phenomenon-title-card:hover{
+  transform:none;
+  border-color:rgba(232,189,120,.5);
+  background:linear-gradient(145deg,rgba(86,43,57,.8),rgba(37,12,23,.98));
+}
+
+/* Detail page */
+body[data-page="phenomenon-detail"] #phenomenonDetail{display:block!important;background:#1a0710}
+.phenomenon-detail-shell{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,68px) clamp(20px,5vw,48px) 90px}
+.phenomenon-detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;padding-bottom:14px;border-bottom:1px solid rgba(232,189,120,.16)}
+.phenomenon-back{color:var(--gold-soft);font-size:14px;font-weight:700;transition:color .2s,transform .2s}.phenomenon-back:hover{color:#fff;transform:translateX(-3px)}
+.phenomenon-detail-index{color:#b99668;font:12px var(--mono);letter-spacing:.14em}
+.phenomenon-detail-heading{max-width:850px;margin-bottom:28px}
+.phenomenon-detail-title{margin:8px 0 13px;color:#f3e6d9;font:600 clamp(34px,5vw,62px)/1.1 Cambria,Georgia,serif;letter-spacing:-.04em;opacity:0;filter:blur(9px);transform:translateY(22px) scale(.985);transition:opacity .8s,filter .9s,transform .9s cubic-bezier(.2,.75,.2,1)}
+.phenomenon-detail-title.is-visible{opacity:1;filter:none;transform:none}
+.phenomenon-detail-lead{margin:0;color:#c1aeb0;font-size:clamp(15px,1.6vw,18px);line-height:1.85;max-width:780px}
+.phenomenon-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.phenomenon-explain-card{position:relative;min-width:0;min-height:220px;padding:22px 21px;background:linear-gradient(145deg,rgba(74,35,48,.65),rgba(30,9,18,.92));border:1px solid rgba(232,189,120,.14);opacity:0;filter:blur(7px);transform:translateY(22px) scale(.985);transition:opacity .7s,filter .7s,transform .75s cubic-bezier(.2,.75,.2,1),border-color .2s,background .2s}
+.phenomenon-explain-card.is-visible{opacity:1;filter:none;transform:none}.phenomenon-explain-card:hover{border-color:rgba(232,189,120,.42);background:linear-gradient(145deg,rgba(82,42,54,.76),rgba(35,11,21,.96))}
+.phenomenon-explain-number{position:absolute;right:17px;top:14px;color:rgba(232,189,120,.32);font:13px var(--mono)}
+.phenomenon-explain-label{color:#d0a76f;font:500 10px var(--mono);letter-spacing:.12em}
+.phenomenon-explain-card h2{margin:12px 0 10px;color:#f3e6d9;font:600 22px/1.25 Cambria,Georgia,serif}
+.phenomenon-explain-card p{margin:0;color:#b9a6a8;font-size:14px;line-height:1.8}
+.phenomenon-research-link{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:26px 0 30px;padding:18px 21px;border:1px solid rgba(232,189,120,.22);background:linear-gradient(110deg,rgba(232,189,120,.075),rgba(255,255,255,.018));transition:border-color .25s,transform .25s,background .25s;opacity:0;filter:blur(6px);transform:translateY(16px)}
+.phenomenon-research-link.is-visible{opacity:1;filter:none;transform:none}.phenomenon-research-link:hover{border-color:rgba(232,189,120,.58);transform:translateY(-3px);background:rgba(232,189,120,.09)}.research-link-copy{display:grid;gap:4px}.research-link-copy small{color:#c59c6e;font:10px var(--mono);letter-spacing:.14em}.research-link-copy strong{color:#f3e6d9;font:600 19px Cambria,Georgia,serif}.research-link-copy em{color:#b9a6a8;font-size:13px;font-style:normal}.phenomenon-research-link>b{color:var(--gold);font-size:22px}
+.phenomenon-next-prev{display:grid;grid-template-columns:1fr 1fr;gap:12px}.phenomenon-next-prev a{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px 19px;border:1px solid rgba(232,189,120,.16);background:rgba(255,255,255,.025);transition:border-color .2s,transform .2s}.phenomenon-next-prev a:hover{border-color:rgba(232,189,120,.48);transform:translateY(-3px)}.phenomenon-next-prev a:last-child{text-align:right;align-items:flex-end}.phenomenon-next-prev small{color:#c59c6e;font:10px var(--mono);letter-spacing:.12em}.phenomenon-next-prev strong{color:#f1e3d1;font:600 16px Cambria,Georgia,serif;overflow-wrap:anywhere}
+.phenomenon-not-found{padding:50px 0}.phenomenon-not-found h2{color:#f3e6d9;font:600 36px Cambria,Georgia,serif}.phenomenon-not-found p{color:var(--muted)}
+@media(max-width:900px){.phenomenon-title-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phenomenon-detail-grid{grid-template-columns:1fr}.phenomenon-explain-card{min-height:0}}
+
+@media(max-width:620px){
+  .phenomena-library-intro{align-items:flex-start;flex-direction:column;gap:7px}
+  .phenomena-scope-grid{grid-template-columns:1fr}
+  .phenomenon-title-grid{grid-template-columns:1fr}
+  .phenomenon-title-card{min-height:72px}
+  .phenomenon-next-prev{grid-template-columns:1fr}
+  .phenomenon-next-prev a:last-child{text-align:left;align-items:flex-start}
+  .phenomenon-detail-shell,.phenomenon-group-shell{padding-bottom:55px}
+  .phenomenon-research-link{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.scope-visual *{animation:none!important;}.phenomena-scope-card,.phenomenon-title-card,.phenomenon-detail-title,.phenomenon-explain-card,.phenomenon-research-link{opacity:1;filter:none;transform:none;transition:none;clip-path:none}.phenomena-scope-card:hover,.phenomenon-title-card:hover,.phenomenon-next-prev a:hover{transform:none}}
+
+/* Fun Phenomena typography: Cambria first, Times New Roman fallback. */
+body[data-page="phenomena"],
+body[data-page^="phenomenon-"],
+body[data-page="phenomena"] :where(*),
+body[data-page^="phenomenon-"] :where(*) {
+  font-family: Cambria, "Times New Roman", serif !important;
+}
+.scope-card-index-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px 0}
+.scope-card-index{color:#c59c6e;font-size:13px;letter-spacing:.14em}
+.scope-card-index-label{color:#b99668;font-size:12px;letter-spacing:.1em}
+
+/* Phase C4: individual evidence, limitations and reference panels */
+.phenomenon-evidence-section,.phenomenon-related-section{margin:30px 0 0;padding:25px 0;border-top:1px solid rgba(232,189,120,.15)}
+.phenomenon-section-kicker{color:#d7b982;font:9px var(--mono);letter-spacing:.13em}
+.phenomenon-evidence-section>h2,.phenomenon-related-section>h2{margin:9px 0 18px;color:#f2e5d9;font:600 clamp(23px,3vw,32px)/1.2 Cambria,Georgia,serif}
+.phenomenon-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phenomenon-evidence-card{padding:18px;border:1px solid rgba(232,189,120,.14);background:rgba(255,255,255,.025);min-width:0}
+.phenomenon-evidence-card>span,.phenomenon-equation>span{color:#d7b982;font:9px var(--mono);letter-spacing:.08em}
+.phenomenon-evidence-card h3{margin:9px 0;color:#f1e4d8;font:600 16px Cambria,Georgia,serif}
+.phenomenon-evidence-card p{margin:0;color:#c1adae;font-size:13px;line-height:1.85}
+.phenomenon-equation{margin:0 0 13px;padding:15px 18px;border-left:2px solid #d7b982;background:rgba(232,189,120,.055)}
+.phenomenon-equation code{display:block;margin-top:8px;color:#f5e8d8;font:13px/1.7 "DM Mono",monospace;white-space:normal}
+.phenomenon-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.phenomenon-reference-card{padding:18px;border:1px solid rgba(143,196,203,.18);background:rgba(143,196,203,.035);min-width:0}
+.phenomenon-reference-card>span{color:#a6d0d2;font:9px var(--mono);letter-spacing:.06em}
+.phenomenon-reference-card h3{margin:9px 0 7px;font:600 17px/1.4 Cambria,Georgia,serif}
+.phenomenon-reference-card h3 a{color:#f2e5d9;text-decoration:none}
+.phenomenon-reference-card h3 a:hover{text-decoration:underline;color:#f3d59e}
+.phenomenon-reference-card p{margin:6px 0;color:#c1adae;font-size:12px;line-height:1.75}
+.phenomenon-reference-card .phenomenon-reference-authors{color:#d6c6bd;font-size:11px}
+.phenomenon-reference-card small{display:block;margin-top:7px;color:#a9959a;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.phenomenon-reference-card .phenomenon-reference-status{color:#9bc4c5}
+.phenomenon-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.phenomenon-related-grid a{position:relative;display:flex;flex-direction:column;gap:8px;padding:15px 36px 15px 16px;border:1px solid rgba(232,189,120,.14);background:rgba(255,255,255,.025);text-decoration:none;min-width:0}
+.phenomenon-related-grid a>span{color:#d7b982;font:9px var(--mono)}
+.phenomenon-related-grid a>strong{color:#f1e4d8;font:600 15px/1.35 Cambria,Georgia,serif}
+.phenomenon-related-grid a>b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#d7b982}
+.phenomenon-related-grid a:hover{border-color:rgba(232,189,120,.55)}
+@media(max-width:760px){.phenomenon-evidence-grid,.phenomenon-reference-grid,.phenomenon-related-grid{grid-template-columns:1fr}.phenomenon-evidence-section,.phenomenon-related-section{padding-top:20px}}
+
+.phenomenon-reference-card .phenomenon-reference-citation{color:#a6c6c7;font-size:10px;line-height:1.6}
+
+
+/* v81: content remains visible in both scroll directions. The shared morph class
+   animates only selected cards/titles once, when first entering during downward scroll. */
+.phenomena-scope-card,
+.phenomenon-title-card,
+.phenomenon-detail-title,
+.phenomenon-explain-card,
+.phenomenon-research-link {
+  opacity: 1;
+  filter: none;
+  clip-path: none;
+}
+.phenomena-scope-card,
+.phenomenon-title-card,
+.phenomenon-detail-title,
+.phenomenon-explain-card,
+.phenomenon-research-link { transform: none; }
+
+/* Preserve the original hover lift; scroll morph is controlled separately. */
+.phenomena-scope-card:hover { transform: translateY(-5px) scale(1.004); }
+.phenomenon-title-card:hover { transform: translateY(-3px); }
+.phenomenon-research-link:hover { transform: translateY(-3px); }

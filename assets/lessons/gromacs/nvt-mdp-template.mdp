@@ -1,0 +1,36 @@
+; MI 360 C3 Batch 2 - illustrative NVT template
+; Units: time in ps, distance in nm, temperature in K.
+; Requires a compatible topology and force field.
+; Values below are examples only: validate for the target model/property.
+
+integrator              = md
+dt                      = 0.002
+nsteps                  = 50000
+
+; Constraints and neighbour searching
+constraint_algorithm    = lincs
+constraints             = h-bonds
+cutoff-scheme           = Verlet
+nstlist                 = 20
+rlist                   = 1.0
+
+; Non-bonded interactions - confirm against the selected force field
+coulombtype             = PME
+rcoulomb                = 1.0
+vdwtype                 = Cut-off
+rvdw                    = 1.0
+
+; NVT temperature control - choose groups and coupling for the system
+tcoupl                  = V-rescale
+tc-grps                 = System
+tau_t                   = 1.0
+ref_t                   = 300
+
+; No pressure coupling in this NVT example
+pcoupl                  = no
+pbc                     = xyz
+
+; Output
+nstenergy               = 1000
+nstlog                  = 1000
+nstxout-compressed      = 1000

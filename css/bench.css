@@ -1,0 +1,62 @@
+.bench77{--mint:#70e1cf;--gold:#f3bf77;--line:#f4b67438;scroll-margin-top:100px;background:linear-gradient(135deg,#351322,#21101c 76%);border:1px solid var(--line);padding:clamp(14px,3vw,32px);border-radius:22px;color:#f9ece1;margin:26px 0;min-width:0;max-width:100%;line-height:1.55;font-weight:400;letter-spacing:0;text-align:left}
+.bench77 *{min-width:0;box-sizing:border-box}
+.top77,.cap77,.legend77,.choices77,.sliders77{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top77,.cap77{justify-content:space-between}
+.top77 span,.foot77,.legend77,.cap77{font-size:.82rem;color:#e2c8bb}
+.top77 span{color:var(--gold);letter-spacing:.04em}
+.bench77 button,.jump77{border:1px solid #f3bf774d;border-radius:11px;background:#240f1d;color:#fce7d7;padding:9px 15px;font:inherit;font-size:.94rem;line-height:1.5;min-height:43px;cursor:pointer;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.bench77 button:focus-visible,.bench77 input:focus-visible,.jump77:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bench77 button:hover,.jump77:hover{border-color:#f3bf77}
+.bench77 .reset77{color:var(--gold);padding:6px 9px;border-color:transparent;background:none;font-size:.88rem}
+.bench77 button[aria-pressed=true]{color:#2c1020;background:var(--gold)}
+.bench77 .run77,.jump77{border-color:#70e1cf66;color:#70e1cf;background:#70e1cf0a}
+.bench77 .run77{text-align:center;min-width:115px}
+.choices77{margin:12px 0}
+.bench77 p.hint77{color:#f5ded5;font-size:1rem;line-height:1.7;max-width:75ch;margin:14px 0 20px;text-align:left;font-weight:400}
+.panes77{display:grid;grid-template-columns:1.04fr 1fr;gap:12px}
+.panes77>div{padding:14px;border-radius:15px;border:1px solid #efd8ae20;background:radial-gradient(ellipse at center,#2a1223,#170a13);display:flex;flex-direction:column;justify-content:space-between}
+.bench77 svg{display:block;width:100%;height:auto;margin:auto;overflow:visible;font-family:system-ui,sans-serif}
+.bench77 .cap77 output{font-size:1.1rem;color:var(--mint);font-variant-numeric:tabular-nums}
+.legend77{justify-content:center;gap:5px 14px;font-size:.79rem}
+.legend77 span:before{content:"";display:inline-block;vertical-align:middle;width:18px;margin-right:6px;border-top:2px solid var(--mint)}
+.legend77 span+span:before{border-top:2px dashed var(--gold)}
+.eq77{font-family:Georgia,serif;color:var(--gold);text-align:center;font-size:1.04rem;overflow-wrap:anywhere}
+.sliders77{margin:20px 0 8px;gap:14px 24px}
+.sliders77 label{display:flex;flex-wrap:wrap;flex:1 1 210px;justify-content:space-between;column-gap:10px;color:#f4e2d4;font-size:.94rem}
+.sliders77 output{color:var(--mint);font-variant-numeric:tabular-nums}
+.bench77 input[type=range]{width:100%;display:block;accent-color:var(--mint);height:34px;cursor:pointer;padding:0;margin:0;direction:ltr}
+.sliders77 label:first-child input{accent-color:var(--gold)}
+.sliders77 label:first-child output{color:var(--gold)}
+.bench77 .foot77{color:#d4b8b6}
+.course-main .topic-body p,.course-main .topic-body p strong,.course-overview-card p,.mi111-lesson p b,.mi111-lesson p strong{font-weight:400;line-height:1.8}
+.course-main .topic-title,.mi111-lesson h3,.course-main h3,.course-main .mini-label{font-weight:500}
+.course-main .topic-body p{font-size:1rem;text-align:start}
+.jump77{grid-column:1/-1;justify-self:start}
+@media(max-width:750px){.panes77{grid-template-columns:100%}.panes77>div{padding:10px}.bench77{padding:13px}.choices77 button{flex:auto}.sliders77{gap:6px}.sliders77 label{flex-basis:100%}.bench77 .run77{width:100%}.bench77 .cap77 output{font-size:1rem}.bench77 svg{max-width:385px}.bench77 p.hint77{font-size:.95rem;margin:10px 0}.sliders77{margin:12px 0}.bench77 .scene77{max-height:150px}}
+@media(max-width:400px){.bench77{margin:18px -6px;max-width:none;padding:10px}.legend77,.foot77{font-size:.76rem}.top77{gap:0}.top77 span{font-size:.75rem}.bench77 .reset77{padding:4px}.panes77>div{padding:8px}.bench77 button{font-size:.88rem}}
+.bench77 .back77{margin-left:auto;font-size:.84rem;color:var(--mint);background:none;border:none;padding:4px}
+.bench77 .choices77 button{font-weight:500}
+.bench77 .plot77 text{font-family:system-ui,sans-serif}
+.bench77 input[type=range]{cursor:ew-resize}
+.bench77 .sliders77 label:first-child input{accent-color:#bfaaed}
+.bench77 .sliders77 label:first-child output{color:#d6c4ff}
+@media(max-width:500px){.bench77 .top77 span{font-size:.76rem;letter-spacing:0}.bench77 .top77{gap:3px}.bench77 .back77{font-size:.78rem}.bench77 .choices77{gap:6px}.bench77 .choices77 button{padding:7px 9px}.bench77 .scene77{max-height:124px}.bench77 .plot77{max-height:179px}.sliders77 input[type=range]{height:30px}}
+@media(max-width:600px){.bench77 .plot77 text{font-size:12.5px}.bench77 .plot77 text:last-child{font-size:13px}.bench77 .cap77{font-size:.86rem}.bench77 .legend77{font-size:.81rem}.bench77 .scene77{max-height:136px}}
+.bench77 .process98{border:1px solid #efbb882e;border-radius:16px;background:radial-gradient(ellipse,#47223755,transparent 74%),linear-gradient(90deg,#e8bd7808 1px,transparent 1px),linear-gradient(#e8bd7808 1px,transparent 1px),#190e19;background-size:auto,24px 24px,24px 24px,auto;padding:clamp(4px,1.2vw,16px)}
+.bench77 .process98 svg{max-width:660px;overflow:visible}
+.bench77 .process98 text{font-family:system-ui,"Noto Serif Bengali",sans-serif}
+.modes99,.courseNav99,.key99{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px auto}
+.modes99 button[aria-pressed=true]{background:#84dbce;color:#230d19}
+.courseNav99{width:min(1080px,90%);margin:18px auto 35px}
+body nav.courseNav99 a{font:500 10pt/1.5 system-ui!important;color:#f0ca94;border:1px solid #e2b47955;border-radius:7px;padding:7px 12px;text-decoration:none}
+.courseNav99 a:is(:hover,:focus-visible){background:#e2b47922}
+#micro99{display:block;width:100%;border-radius:8px}
+.key99{color:#ecd2bd;font-size:12px;justify-content:center}
+.key99:before{content:attr(data-caption)}
+.key99 span:before{content:"";display:inline-block;margin-right:4px;width:10px;height:10px;background:#e4b071;border-radius:50%}
+.key99 span:nth-child(2):before{background:#63c8c5}
+.key99 span:nth-child(3):before{background:#502843;outline:1px solid #edc7b2}
+
+.process98:has(canvas){padding:0;overflow:hidden}
+.process98 canvas,#compositeMatrix canvas{display:block;width:100%;height:auto;aspect-ratio:2}
+#compositeMatrix{padding:0;display:block;overflow:hidden;border-radius:12px;box-shadow:0 12px 26px #15081140}

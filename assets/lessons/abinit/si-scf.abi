@@ -1,0 +1,20 @@
+# Educational periodic silicon ground-state starter for ABINIT
+# Based on the official crystalline-silicon tutorial.
+# Requires a compatible Si.psp8 pseudopotential in the run directory.
+# ecut=12 Ha is a tutorial starting value for a particular pseudopotential,
+# not a universal converged value. Converge ecut and ngkpt for your target property.
+
+acell 3*10.18       # Bohr; official tutorial starting cell, not a relaxed lattice parameter
+rprim 0.0 0.5 0.5  0.5 0.0 0.5  0.5 0.5 0.0
+natom 2
+ntypat 1
+znucl 14
+typat 1 1
+xred 0.0 0.0 0.0  0.25 0.25 0.25
+ecut 12.0
+ngkpt 4 4 4
+nshiftk 1
+shiftk 0.0 0.0 0.0
+pseudos "Si.psp8"
+tolvrs 1.0d-10
+nstep 80

@@ -1,0 +1,20 @@
+.bench77 .stage114{isolation:isolate;position:relative;width:100%;display:block;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#442335,#210e1d 72%,#160912);border-radius:14px}
+.bench77 .stage114 canvas{display:block;width:100%;height:clamp(250px,32vw,395px);aspect-ratio:auto;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+.bench77 .stage114 canvas:active{cursor:grabbing}
+.bench77 .stage114 canvas:focus-visible{outline:2px solid var(--mint)}
+.bench77 .stage114 .hud114{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;margin:0}
+.bench77 .stage114[hidden],.bench77 .hide114,.bench77 .hide114+ .legend77{display:none!important}
+.bench77 .bar114{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bench77 .bar114 button{font-size:14px;min-height:34px;padding:4px 11px;border-radius:20px;line-height:1.4}
+.bench77 .bar114 .first114{margin-right:auto}
+.bench77 .bar114 button[aria-pressed=true]{color:#25121a;background:var(--gold)}
+.bench77 .panes77.solo114{display:flex;flex-direction:column}
+.bench77 .solo114>div:first-child{padding:6px 15px}
+.bench77 .process98:has(.stage114){padding:7px 10px}
+.bench77 .cap114{color:#efd7b6;font:500 14px/1.5 var(--sans);text-align:center;padding-top:5px;min-height:1em}
+.bench77 .cap114:empty{display:none}
+.bench77 .panes77:not(.solo114) .stage114 canvas{height:clamp(215px,22vw,296px)}
+.bench77 .process98 .ref114{max-width:100%;width:100%;max-height:none}
+.bench77 .process98 .pair114{display:grid;grid-template-columns:1fr 1.04fr;align-items:center}
+@media(max-width:740px){.bench77 .process98 .pair114{grid-template-columns:1fr}.bench77 .process98 .pair114 svg{max-height:none;width: min(100%,195px)}.bench77 .process98 .pair114:has(.stage114[hidden]) svg{width:100%}.bench77 .stage114 canvas{height:clamp(194px,58vw,290px)}.bench77 .bar114 button{padding:5px 9px}.bench77 .process98:has(.stage114){padding:4px}}
+@media(prefers-reduced-motion:no-preference){.stage114{animation:appear114 .32s ease-out}@keyframes appear114{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}

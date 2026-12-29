@@ -1,0 +1,36 @@
+MI 360 v87 - Site-wide Refinements
+==================================
+
+Baseline
+--------
+MI360-v86-Computational-Method-Architecture.zip
+
+Scope
+-----
+Applied the requested global and page-specific amendments without changing the approved v86 Computational Hub architecture or rewriting existing Academy content.
+
+Changes
+-------
+1. Replaced the old motivational footer slogan on all 58 public root-level HTML pages.
+2. Standardised the footer markup and visible wording across all 58 public pages:
+   Left:  MI 360 / MATERIALS INFINITY
+   Right: © 2026 MD. SHAKIRUL ISLAM. All rights reserved.
+   On narrow screens the two items stack while retaining left/right alignment.
+3. Added css/site-amendments.css as a shared, final-loaded override on all 58 public pages. Major navigation links now use the same gold-gradient background and dark-maroon text palette as the Research Arena discovery CTA, with slightly enlarged text and a subtle hover/focus state.
+4. Changed the Roadmap section heading to “Semester Outline” in English and “সেমিস্টার আউটলাইন” in Bengali. The main page title remains “8-Term Roadmap”.
+5. Removed “Built to make the depth, beauty and possibilities of materials science easier to discover.” from the Creator page and its translation strings.
+6. Removed the Creator portrait orbit and decorative index. Both portraits now use matching clean square frames. Md. Saif Hasan’s portrait frame and name text are slightly larger.
+7. Kept “There is no Engineering without Materials” on one line with responsive title sizing. Standardised the Bengali navigation label for Materials Impact to “ম্যাটেরিয়ালস প্রভাব”.
+8. Removed the visible “Recommendations” tab from Personal Research Workspace. Kept the “Created in Personal Research Workspace” source label, recommendation engine, project data model and underlying logic intact.
+9. Updated the service-worker cache identity and added the shared amendment stylesheet to the offline precache list.
+
+Files added/updated
+-------------------
+- Added: css/site-amendments.css
+- Updated: 58 root-level public HTML pages
+- Updated: js/app.js
+- Updated: js/controls.js (Bengali Materials Impact label)
+- Updated: js/workspace.js (removed obsolete footer tagline translation entries)
+- Updated: sw.js
+
+The internal QA runner at tools/qa/browser.html remains a testing utility and is not a public site page; it was not given the public footer/navigation treatment.

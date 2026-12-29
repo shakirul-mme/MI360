@@ -1,0 +1,100 @@
+/* MI 360 Stage 4: Engineering Simulation Academy
+   Image policy: square placeholders only, no embedded or remote imagery. */
+.eng-main{max-width:1180px;margin:0 auto;padding:0 28px 90px}
+.eng-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);gap:42px;align-items:center}
+.eng-hero-media{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.eng-image-placeholder{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(232,189,120,.10),rgba(255,255,255,.025));border:1px solid rgba(232,189,120,.26);border-radius:0;display:grid;place-items:center}
+.eng-image-placeholder img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eng-placeholder-fallback[hidden]{display:none}
+.eng-placeholder-fallback{width:100%;height:100%;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:var(--muted,#b9aeb0)}
+.eng-placeholder-fallback span{font-size:30px;line-height:1;color:#e8bd78}
+.eng-placeholder-fallback strong{font-size:13px;color:var(--text,#f2e9e6);letter-spacing:.04em}
+.eng-placeholder-fallback code{font-size:9px;line-height:1.5;overflow-wrap:anywhere;color:#c7a77b}
+.eng-placeholder-fallback small{font:9px "DM Mono",monospace;letter-spacing:.08em}
+.eng-caption,.eng-small-note{font-size:12px;color:var(--muted,#b9aeb0);line-height:1.7}
+.eng-access{margin-top:18px;padding:12px 14px;border-left:2px solid #d6aa6c;background:rgba(255,255,255,.035);display:flex;gap:12px;align-items:flex-start;font-size:12px;line-height:1.6}
+.eng-access strong{font:10px "DM Mono",monospace;letter-spacing:.12em;color:#e8bd78;white-space:nowrap}
+.eng-toc{position:sticky;top:72px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:12px 0 26px;background:rgba(25,10,17,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,189,120,.18)}
+.eng-toc a{white-space:nowrap;padding:7px 11px;border:1px solid rgba(255,255,255,.12);color:var(--muted,#b9aeb0);font-size:11px;text-decoration:none}
+.eng-toc a:hover{border-color:#d6aa6c;color:#f4dfbf}
+.eng-section{padding:38px 0;border-top:1px solid rgba(232,189,120,.17);scroll-margin-top:140px}
+.eng-section-head{margin-bottom:22px}
+.eng-section-head h2{font-size:clamp(25px,3vw,38px);line-height:1.15;margin:8px 0 12px}
+.eng-section-head h2 em{color:#e8bd78;font-style:normal}
+.eng-section p,.eng-section li{line-height:1.78}
+.eng-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+.eng-note{padding:18px;border:1px solid rgba(232,189,120,.2);background:rgba(255,255,255,.025)}
+.eng-note strong{display:block;color:#e8bd78;margin-bottom:7px}
+.eng-note p{margin:0;font-size:13px;color:var(--muted,#c2b6b8)}
+.eng-topic-grid>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eng-topic{display:flex;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.022);min-height:130px}
+.eng-index{font:12px "DM Mono",monospace;color:#e8bd78;padding-top:3px}
+.eng-topic h3{margin:0 0 7px;font-size:15px}
+.eng-topic p{font-size:12px;color:var(--muted,#c2b6b8);margin:0}
+.eng-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.eng-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.eng-level-grid article,.eng-project{padding:18px;border:1px solid rgba(232,189,120,.2);background:rgba(255,255,255,.025)}
+.eng-level-grid article>span,.eng-level,.eng-track-card-copy>span{font:10px "DM Mono",monospace;letter-spacing:.1em;color:#e8bd78}
+.eng-level-grid h3,.eng-project h3{font-size:18px;margin:10px 0}
+.eng-level-grid p,.eng-project p{font-size:12px;color:var(--muted,#c2b6b8);margin:0;line-height:1.75}
+.eng-path-list>div ol{display:grid;gap:10px;padding-left:24px}
+.eng-path-list li{padding-left:5px;font-size:13px}
+.eng-workflow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:20px 0}
+.eng-workflow>div{padding:14px 11px;border-top:2px solid #d6aa6c;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:7px}
+.eng-workflow b{font:11px "DM Mono",monospace;color:#e8bd78}
+.eng-workflow strong{font-size:13px}
+.eng-workflow span{font-size:11px;color:var(--muted,#c2b6b8);line-height:1.5}
+.eng-project-grid>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.eng-apps ul,.eng-validation ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 26px;padding-left:20px}
+.eng-validation>div ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 25px;padding-left:20px}
+.eng-warning{margin-top:20px;padding:16px 18px;border:1px solid rgba(232,189,120,.32);background:rgba(232,189,120,.055)}
+.eng-warning strong{color:#e8bd78}
+.eng-warning p{font-size:13px;margin:7px 0 0;line-height:1.7}
+.eng-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding-left:20px}
+.eng-source-list a{color:#e8bd78;text-decoration:none;font-size:13px;line-height:1.6}
+.eng-source-list a:hover{text-decoration:underline}
+.eng-next{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-top:1px solid rgba(232,189,120,.2)}
+.eng-next h2{font-size:26px;margin:8px 0}
+.eng-next p{max-width:650px;color:var(--muted,#c2b6b8);font-size:13px;line-height:1.7}
+.eng-track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.eng-track-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(232,189,120,.2);background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s}
+.eng-track-card:hover{transform:translateY(-3px);border-color:#d6aa6c}
+.eng-track-card .eng-image-placeholder{border:0;border-bottom:1px solid rgba(232,189,120,.2)}
+.eng-track-card-copy{padding:16px}
+.eng-track-card-copy h3{font-size:18px;margin:8px 0}
+.eng-track-card-copy p{font-size:12px;color:var(--muted,#c2b6b8);line-height:1.7;min-height:62px}
+.eng-track-card-copy strong{font-size:11px;color:#e8bd78}
+.eng-table-wrap{overflow-x:auto}
+.eng-compare{width:100%;border-collapse:collapse;min-width:690px;font-size:12px;line-height:1.65}
+.eng-compare th,.eng-compare td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top}
+.eng-compare th{font:10px "DM Mono",monospace;letter-spacing:.08em;color:#e8bd78}
+.eng-app-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.eng-app-card-grid article{padding:17px;border:1px solid rgba(255,255,255,.11)}
+.eng-app-card-grid h3{margin:0 0 8px;font-size:15px}
+.eng-app-card-grid p{margin:0;font-size:12px;color:var(--muted,#c2b6b8)}
+.eng-overview-hero .eng-hero-media{max-width:360px;margin-left:auto;width:100%}
+.eng-academy-body .bn{display:none}
+.eng-academy-body.lang-bn .en{display:none!important}
+.eng-academy-body.lang-bn .bn{display:block}
+.eng-academy-body .stage2-back .bn,.eng-academy-body .stage2-actions .bn{display:none}
+.eng-academy-body.lang-bn .stage2-back .bn,.eng-academy-body.lang-bn .stage2-actions .bn{display:inline}
+.eng-academy-body .stage2-back .en{display:inline}
+.eng-academy-body.lang-bn .stage2-back .en,.eng-academy-body.lang-bn .stage2-actions .en{display:none!important}
+@media(max-width:850px){
+ .eng-hero{grid-template-columns:1fr;gap:24px}
+ .eng-hero-media{max-width:360px}
+ .eng-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eng-topic-grid>div{grid-template-columns:1fr}
+ .eng-workflow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .eng-app-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .eng-main{padding:0 17px 60px}
+ .eng-grid-2,.eng-level-grid,.eng-project-grid>div,.eng-app-card-grid,.eng-track-grid{grid-template-columns:1fr}
+ .eng-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eng-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eng-apps ul,.eng-validation ul,.eng-validation>div ul,.eng-source-list{grid-template-columns:1fr}
+ .eng-next{align-items:flex-start;flex-direction:column}
+ .eng-toc{top:58px}
+ .eng-track-card-copy p{min-height:0}
+}

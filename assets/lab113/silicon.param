@@ -1,0 +1,3 @@
+task : SinglePoint
+xc_functional : PBE
+cut_off_energy : 500 eV

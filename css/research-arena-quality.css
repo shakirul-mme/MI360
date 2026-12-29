@@ -1,0 +1,104 @@
+/* MI 360 Research Arena  -  readability, beginner-first disclosure, motion and accessibility polish.
+   All rules are scoped to the Research Arena. No schematics or other page sections are changed. */
+#research .rax-app .rax-advanced-learning {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 14px 0;
+  border: 1px solid rgba(232,189,120,.28);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(232,189,120,.055), rgba(255,255,255,.018));
+  overflow: clip;
+}
+#research .rax-app .rax-advanced-learning > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 17px;
+  color: #f0d8b8;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  cursor: pointer;
+  list-style: none;
+}
+#research .rax-app .rax-advanced-learning > summary::-webkit-details-marker { display: none; }
+#research .rax-app .rax-advanced-learning > summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(232,189,120,.42);
+  border-radius: 50%;
+  color: #e8bd78;
+  font-size: 18px;
+  line-height: 1;
+}
+#research .rax-app .rax-advanced-learning[open] > summary::before { content: "−"; }
+#research .rax-app .rax-advanced-content { padding: 0 16px 17px; }
+#research .rax-app .rax-guide-advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px;
+}
+#research .rax-app .rax-guide-advanced-grid > .rax-guide-block { min-width: 0; }
+#research .rax-app .rax-guide-advanced-grid > .rax-guide-wide { grid-column: 1 / -1; }
+#research .rax-app .rax-launchpad-advanced { margin-top: 24px; }
+#research .rax-app .rax-launchpad-advanced-content > div { margin-top: 18px; }
+#research .rax-app .rax-ai-advanced-content { display: grid; gap: 16px; }
+#research .rax-app .rax-ai-advanced-content .rax-ai-section-grid { margin: 0; }
+#research .rax-app .rax-guide-beginner { border-color: rgba(232,189,120,.23); }
+#research .rax-app .rax-advanced-learning > summary:focus-visible {
+  outline: 2px solid #e8bd78;
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+/* Minimum readable text: 14 CSS px (about 10.5 pt). The text-scale controller
+   enforces this floor on every visible text node in the Research Arena. */
+/* Find Your Interest is intentionally motion-free. Research Arena headings and cards
+   use the shared downward-scroll-only morph system from app.js. */
+#research .rax-app [data-rax-panel="discover"],
+#research .rax-app [data-rax-panel="discover"] * { animation: none !important; }
+#research .rax-app .rax-panel { animation: none; }
+#research .rax-app .rax-advanced-content > * { animation: none; }
+
+@media (max-width: 760px) {
+  #research .rax-app .rax-guide-advanced-grid { grid-template-columns: minmax(0,1fr); }
+  #research .rax-app .rax-guide-advanced-grid > .rax-guide-wide { grid-column: auto; }
+  #research .rax-app .rax-advanced-content { padding: 0 12px 13px; }
+  #research .rax-app .rax-advanced-learning > summary { padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #research .rax-app .rax-panel,
+  #research .rax-app #raxNicheGuide > *,
+  #research .rax-app .rax-advanced-content > * { animation: none !important; }
+}
+
+
+
+/* MI 360 Phase B: Workspace is a Research Arena destination, not a global top-level tab. */
+.rax-workspace-panel { padding-bottom: clamp(28px,5vw,64px); }
+.rax-workspace-launch-card {
+  display:grid; grid-template-columns:88px minmax(0,1fr); gap:22px; align-items:center;
+  margin:24px 0 14px; padding:clamp(20px,3vw,34px);
+  border:1px solid rgba(232,189,120,.24); border-radius:20px;
+  background:linear-gradient(135deg,rgba(67,25,42,.94),rgba(34,12,23,.98));
+  box-shadow:0 18px 48px rgba(0,0,0,.18);
+}
+.rax-workspace-launch-mark {
+  width:76px; height:76px; display:grid; place-items:center; border-radius:18px;
+  color:#e8bd78; font:42px/1 Cambria,serif;
+  border:1px solid rgba(232,189,120,.35); background:rgba(232,189,120,.07);
+}
+.rax-workspace-launch-copy h4 { margin:8px 0; color:#f7eadf; font:600 clamp(22px,3vw,30px)/1.2 Cambria,"Times New Roman",serif; }
+.rax-workspace-launch-copy p { max-width:760px; color:#cbb9b8; }
+.rax-workspace-launch-copy .button { display:inline-flex; margin-top:10px; }
+.rax-workspace-privacy { color:#b49fa3; font-size:14px; }
+body.lang-bn .rax-workspace-launch-copy h4 { font-family:"Noto Serif Bengali","Noto Serif Bengali",serif; }
+@media(max-width:640px) {
+  .rax-workspace-launch-card { grid-template-columns:1fr; gap:14px; }
+  .rax-workspace-launch-mark { width:58px; height:58px; font-size:32px; }
+}

@@ -1,0 +1,121 @@
+#ih .stage103 {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dcb77c45;
+  border-radius: 17px;
+  margin: 14px 0;
+  background: radial-gradient(
+    ellipse at 43% 35%,
+    #3d424f,
+    #20202d 65%,
+    #110c19
+  );
+}
+#ih .render103 {
+  height: clamp(275px, 27vw, 425px);
+  position: relative;
+}
+#ih .render103 canvas,
+#ih .render103 img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  touch-action: none;
+  cursor: grab;
+}
+#ih .heroI .stage103 {
+  background: transparent;
+  border: 0;
+  margin: 0;
+}
+#ih .heroI .render103 {
+  height: clamp(230px, 24vw, 355px);
+}
+#ih .heroI .tip103:empty {
+  display: none;
+}
+#ih .tip103 {
+  position: absolute;
+  background: #131a28ef;
+  color: #a8efe2;
+  border-radius: 6px;
+  padding: 4px 8px;
+  pointer-events: none;
+}
+#ih .tools103 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+  background: #181522;
+}
+#ih .tools103 span {
+  font-size: 14px;
+  color: #c4d8d8;
+  flex: 1 1 140px;
+}
+#ih .tools103 button {
+  min-width: 35px;
+  padding: 5px 9px;
+}
+#ih[data-module="6"] .split {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+}
+#ih[data-module="6"] .split > .panel:first-child {
+  background: linear-gradient(155deg, #30252e, #27141f);
+}
+#ih[data-module="6"] .split > .panel:last-child {
+  border-top: 3px solid #c19a62;
+}
+#ih .evidence103 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#ih .evidence103 progress {
+  flex: 1;
+  accent-color: #98dbc9;
+  height: 8px;
+}
+@media (max-width: 760px) {
+  #ih[data-module="6"] .split {
+    grid-template-columns: 100%;
+  }
+}
+
+#ih .clue103 {
+  position: relative;
+  padding: 10px 12px 5px 21px;
+  border-left: 2px solid #76caba70;
+  margin-inline-start: 5px;
+}
+#ih .clue103:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94dbcc;
+  left: -5.5px;
+  top: 17px;
+}
+#ih .clue103 p {
+  margin: 6px 0 7px;
+}
+#ih .caseStatus {
+  color: #f5c789;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+#ih[data-module="6"] .split > .panel:last-child {
+  position: sticky;
+  top: 86px;
+}
+@media (max-width: 760px) {
+  #ih[data-module="6"] .split > .panel:last-child {
+    position: static;
+  }
+}

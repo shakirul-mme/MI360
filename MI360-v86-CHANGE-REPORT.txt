@@ -1,0 +1,43 @@
+MI 360 v86 - CHANGE REPORT
+Date: 23 December 2026
+Baseline: MI360-v84-Engineering-Impact-Page(1).zip
+
+SCOPE
+The Computational Hub has been reorganised around eight modelling method families. The rest of the site remains on the v84 baseline, apart from the requested global navigation/brand sizing refinement and the service-worker cache update.
+
+HOMEPAGE
+- Retained the existing Computational Hub hero.
+- Reordered the learning experience to: Method Families → Start with the Research Problem → A consistent Learning Pathway.
+- Replaced the eight Method Family controls with direct links to eight dedicated method pages.
+- Removed the homepage Field Explorer, Software Directory, Hands-on Lessons subsection, Computational Workbench, Scientific Integrity block, and Stage 1 promotion block.
+- Preserved the 12 research-problem mapping rows and 12 learning-pathway cards.
+- Added explicit bilingual visibility rules for the new static homepage content.
+
+NEW PAGES
+- dft-method-academy.html
+- md-method-academy.html
+- fea-method-academy.html
+- cfd-method-academy.html
+- calphad-method-academy.html
+- multiphysics-method-academy.html
+- tcad-method-academy.html
+- ml-method-academy.html
+
+DFT ROUTING
+The DFT landing page contains exactly five primary learning cards in the approved order: DFT Foundations → Quantum ESPRESSO → VASP → CASTEP → Compare DFT Tools. These cards point to the existing Academy and comparison pages rather than duplicate copies.
+
+CONTENT PRESERVATION
+- Existing Academy detail pages and software profiles remain in the project and are linked from the relevant Method pages.
+- The 65-entry Computational software registry is unchanged.
+- The complete v84 asset, lesson, data and JavaScript directories remain present.
+- qe-academy.html, js/figure-lab.js, js/study.js, css/figure-lab.css and css/study.css are byte-for-byte identical to v84.
+- All other pre-existing files are unchanged except the four approved existing-file edits listed below.
+
+EXISTING FILES MODIFIED
+1. computational.html - homepage content and route architecture.
+2. css/computational-hub.css - static homepage bilingual visibility and hero label refinements.
+3. css/computational-method-academy.css - shared layout for the eight new Method pages (new file).
+4. css/style.css - requested global navigation text and MI 360 mark size increase.
+5. sw.js - new cache revision and precache entries for the eight Method pages and their CSS.
+
+Note: The new stylesheet is an added file, so the count of modified original files is four: computational.html, css/computational-hub.css, css/style.css and sw.js. The CSS above lists it separately as a new shared asset.

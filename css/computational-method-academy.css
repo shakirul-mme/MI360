@@ -1,0 +1,39 @@
+/* MI 360 v86: method-first Computational Hub architecture */
+body.method-academy-body{background:#10090d}
+.method-academy-main{padding-bottom:72px}
+.method-academy-hero{grid-template-columns:minmax(0,1fr);padding:36px 0 42px}
+.method-academy-hero .stage2-hero-copy{max-width:980px}
+.method-academy-hero h1{max-width:1000px;font-size:clamp(2.25rem,4.9vw,4.4rem);line-height:1.08;letter-spacing:-.04em}
+.method-academy-hero .stage2-lead{max-width:920px}
+.method-academy-section{padding-top:42px}
+.method-academy-section h2,.method-profile-section h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.2;color:#f5ece3;margin:12px 0 14px}
+.method-academy-section>p,.method-profile-section>p{max-width:900px;color:#c8bdb4;line-height:1.8;font-size:.94rem;margin:0 0 24px}
+.method-academy-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.method-academy-cards .ch-entry-copy{min-height:176px}
+.method-academy-cards .ch-entry-copy strong{font-size:19px}
+.method-academy-cards .ch-entry-copy p{font-size:12px;line-height:1.75}
+.method-academy-body .en{display:inline}
+.method-academy-body .bn{display:none}
+.method-academy-body.lang-bn .en{display:none!important}
+.method-academy-body.lang-bn .bn{display:inline}
+.method-academy-body .method-academy-hero .bn,.method-academy-body .method-academy-section .bn,.method-academy-body .method-profile-section .bn,.method-academy-body .method-support-section .bn{display:none}
+.method-academy-body.lang-bn .method-academy-hero .bn,.method-academy-body.lang-bn .method-academy-section .bn,.method-academy-body.lang-bn .method-profile-section .bn,.method-academy-body.lang-bn .method-support-section .bn{display:revert}
+.method-profile-section,.method-support-section{padding:30px 0;border-top:1px solid rgba(226,197,157,.14);margin-top:16px}
+.method-profile-section>p{margin-bottom:16px}
+.method-profile-links,.method-support-links{display:flex;flex-wrap:wrap;gap:9px}
+.method-profile-links a,.method-support-links a{padding:10px 13px;border:1px solid rgba(226,197,157,.2);background:rgba(255,255,255,.025);color:#ddc69f;text-decoration:none;font-size:.82rem;line-height:1.5}
+.method-profile-links a:hover,.method-support-links a:hover{border-color:rgba(232,189,120,.65);color:#f5d9a5}
+.method-support-links a{color:#c9d9d8}
+@media(max-width:900px){.method-academy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.method-academy-main{width:min(100% - 28px,1160px)}.method-academy-hero{padding:26px 0 32px}.method-academy-hero h1{font-size:2.25rem}.method-academy-cards{grid-template-columns:1fr}.method-academy-cards .ch-entry-card{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:128px}.method-academy-cards .ch-entry-image{height:100%;aspect-ratio:1/1;border-bottom:0;border-right:1px solid rgba(232,189,120,.18)}.method-academy-cards .ch-entry-copy{min-height:0;padding:11px}.method-academy-cards .ch-entry-copy strong{font-size:15px}.method-academy-cards .ch-entry-copy p{font-size:10px}.method-academy-cards .ch-entry-cta{font-size:9px}}
+
+/* Keep the original academy artwork visible in the method landing cards. */
+.method-academy-cards .ch-entry-image{height:170px;aspect-ratio:auto;overflow:hidden}
+@media(max-width:620px){.method-academy-cards .ch-entry-card{grid-template-columns:112px minmax(0,1fr)}.method-academy-cards .ch-entry-image{height:112px;min-height:112px;aspect-ratio:auto}}
+
+/* Explicit Bengali display values avoid relying on `display: revert` for authored spans. */
+body.method-academy-body.lang-bn .method-academy-hero span.bn,
+body.method-academy-body.lang-bn .method-academy-section span.bn,
+body.method-academy-body.lang-bn .method-profile-section span.bn,
+body.method-academy-body.lang-bn .method-support-section span.bn{display:inline!important}
+body.method-academy-body.lang-bn .method-academy-hero p.bn{display:block!important}

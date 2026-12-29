@@ -1,0 +1,55 @@
+#atlas{max-width:1160px;margin:auto;padding:22px 4% 65px;color:#ffefe0;font:16px/1.55 system-ui,sans-serif;--line:#efbe872e;--gold:#f1c48e;--mint:#9de8d9}
+#atlas *{box-sizing:border-box;min-width:0}
+#atlas :is(h1,h2,h3,p){margin:0;letter-spacing:normal;color:inherit}
+#atlas :is(h1,h2,h3){font:500 clamp(35px,5vw,66px)/1.12 Georgia,serif;text-wrap:balance}
+#atlas h2{font-size:32px;margin:28px 0 14px}
+#atlas h3{font-size:25px}
+#atlas p{font:inherit;color:#e1ccc4;font-size:15px}
+#atlas small{color:var(--gold);font:600 13px/1.45 system-ui;letter-spacing:.04em}
+#atlas a{color:var(--mint);text-decoration:none;transition:.28s}
+#atlas a:hover{color:white}
+#atlas .aback{display:inline-block;margin-bottom:16px}
+#atlas :is(.ah,.band,.route,article){border:1px solid var(--line);border-radius:21px;background:linear-gradient(128deg,#411623,#210a14);overflow:hidden}
+#atlas .ah{display:grid;grid-template-columns:55% 45%;align-items:center;padding-left:5%;background:radial-gradient(ellipse at 76% 68%,#58212c,transparent 53%),linear-gradient(110deg,#40131d,#17070d);margin-bottom:18px}
+#atlas h1{margin:10px 0 16px}
+#atlas .ah [data-geo]{height:clamp(270px,30vw,350px);cursor:grab;touch-action:none}
+#atlas .ah canvas{width:100%;height:100%;display:block}
+#atlas .ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-rows:1fr}
+#atlas .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#atlas :is(.route,.band){background:linear-gradient(90deg,#280912fa,#350d1bd6 48%,#23091073),var(--pic) center 42%/cover;padding:clamp(22px,3vw,36px);color:#fff2de}
+#atlas .study{--pic:url(../assets/atlas/degree.jpg)}
+#atlas .jobs{--pic:url(../assets/atlas/industry.jpg)}
+#atlas .band h1{font-size:44px;margin:6px 0 0}
+#atlas :is(.route,header) h2{margin:0 0 5px}
+#atlas .route p{color:white}
+#atlas .hint{margin:12px 0 19px}
+#atlas article{display:flex;flex-direction:column;gap:10px;padding:22px;transition:.3s}
+#atlas .campus{margin-top:18px}
+#atlas :is(article,.route):hover{transform:translateY(-3px);border-color:#eac38a9c;box-shadow:0 12px 28px #09020640}
+#atlas :is(header,footer,.links){display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:static;background:none;border:0;padding:0;text-align:left;justify-content:flex-start}
+#atlas header{gap:14px;margin:0 0 6px}
+#atlas .crest{width:66px;height:66px;object-fit:contain;padding:5px;background:white;border-radius:13px}
+#atlas .crest.r{object-fit:cover;object-position:left}
+#atlas footer{margin: auto 0 0;padding-top:5px}
+#atlas .out{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.35 system-ui;border:1px solid #99ebd62b;border-radius:10px;padding:8px 10px;background:#95f7e508}
+#atlas .out:hover{background:#95f7e51e;border-color:var(--mint)}
+#atlas .out img{width:22px;height:22px;background:white;padding:2px;object-fit:contain;border-radius:5px}
+#atlas .next{display:block;text-align:right;margin-top:24px}
+@media(max-width:940px){#atlas .ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#atlas .ag,#atlas .ah{grid-template-columns:100%}#atlas .ah{text-align:center;padding:22px 4% 0}#atlas .ah [data-geo]{height:220px}#atlas article{padding:17px}#atlas .ag{grid-auto-rows:auto}#atlas .route{min-height:140px}}
+@media(prefers-reduced-motion:reduce){#atlas *{transition:none!important}}
+#atlas .crest.c{transform:scale(1.38);clip-path:inset(13.77% round 9px)}
+#atlas .campus header{gap:14px!important}
+@media(min-width:681px){#atlas .campus article>p:first-of-type{min-height:3.1em}}
+#atlas .countries article{position:relative;isolation:isolate;background:#250b16}
+#atlas .countryFlag{position:absolute;inset:0;pointer-events:none;z-index:-2;background-size:cover;background-position:center;opacity:.49;transform:scale(1.08) rotate(-4deg);transition:transform .8s ease}
+#atlas .countries article:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(106deg,#210712f5 2%,#2509138a 62%,#25091326),linear-gradient(0deg,#19040fff,transparent 92%)}
+#atlas .countries article:hover .countryFlag{transform:scale(1.14) rotate(-1deg)}
+#atlas .countries p{color:#faeadd}
+#atlas .countries .out{background:#280f1ce6}
+#atlas .countries .out:hover{background:#3d222e}
+#atlas .example{color:#faeadd}
+#atlas .example b{color:var(--gold)}
+#atlas .example+.links{margin-top:auto}
+#atlas .campus strong{line-height:1.42}
+@media(prefers-reduced-motion:reduce){#atlas .countries article:hover .countryFlag{transform:scale(1.08) rotate(-4deg)}}

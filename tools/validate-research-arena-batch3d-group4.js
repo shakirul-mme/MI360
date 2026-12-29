@@ -1,0 +1,84 @@
+'use strict';
+const fs=require('fs');
+const path=require('path');
+const root=path.resolve(__dirname,'..');
+const assert=(condition,message)=>{if(!condition)throw new Error(message);};
+global.window={};
+require(path.join(root,'data/research-arena-data.js'));
+require(path.join(root,'js/research-arena-niche-mapping-batch3c.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d-group2.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d-group3.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d-group4.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d-group5.js'));
+require(path.join(root,'js/research-arena-niche-guides-batch3d-group6.js'));
+const BASE=window.MI360_RESEARCH_DATA;
+const MAP=window.MI360_RA_NICHE_MAPPING_BATCH3C;
+const G1=window.MI360_RA_NICHE_GUIDES_BATCH3D;
+const G2=window.MI360_RA_NICHE_GUIDES_BATCH3D_GROUP2;
+const G3=window.MI360_RA_NICHE_GUIDES_BATCH3D_GROUP3;
+const G4=window.MI360_RA_NICHE_GUIDES_BATCH3D_GROUP4;
+const expected=['marine-corrosion','plastic-pollution','clean-water','air-pollution','green-materials','waste-to-material','natural-fibres','soil-water-materials'];
+const validMethods=new Set(BASE.methods.map(x=>x.id));
+assert(G4.version==='3D-environmental-sustainable-water-materials-group-4','Unexpected Group 4 version');
+assert(JSON.stringify(G4.scope.interestIds)===JSON.stringify(expected),'Group 4 interest order or IDs changed');
+assert(G4.scope.interestCount===8,'Expected eight Group 4 interests');
+assert(G4.scope.nicheGuideCount===24,'Expected 24 Group 4 guides');
+let guides=0,referenceEntries=0,questions=0,extensions=0,gaps=0;
+const uniqueSources=new Set();
+for(const routeId of expected){
+  const route=MAP.routes[routeId];
+  assert(route,`${routeId}: missing canonical Batch 3C route`);
+  assert(route.candidates.length===3,`${routeId}: expected exactly three mapped niche candidates`);
+  for(const candidate of route.candidates){
+    const g=G4.profiles[candidate.id];
+    assert(g,`${candidate.id}: missing Group 4 detailed guide`);
+    assert(g.id===candidate.id && g.routeId===routeId,`${candidate.id}: incorrect profile/route identity`);
+    assert(g.title.en===candidate.title.en && g.title.bn===candidate.title.bn,`${candidate.id}: title differs from Batch 3C`);
+    assert(g.family===candidate.family,`${candidate.id}: family differs from Batch 3C`);
+    assert(g.mappingRelationship===candidate.relationship,`${candidate.id}: relationship differs from Batch 3C`);
+    assert(JSON.stringify(g.mappingMethods)===JSON.stringify(candidate.methods),`${candidate.id}: method mapping differs from Batch 3C`);
+    for(const field of ['definition','currentResearch','variables','limits','starter','feasibility','safety','evidencePolicy'])
+      assert(g[field]?.en?.trim() && g[field]?.bn?.trim(),`${candidate.id}: missing bilingual ${field}`);
+    assert(g.materials.length>=3,`${candidate.id}: fewer than three material systems`);
+    for(const m of g.materials) assert(m.name.en&&m.name.bn&&m.role.en&&m.role.bn,`${candidate.id}: incomplete bilingual material system`);
+    assert(g.questions.length>=3,`${candidate.id}: fewer than three research questions`);
+    assert(g.researchDirections.some(x=>x.status==='Established')&&g.researchDirections.some(x=>x.status==='Active'),`${candidate.id}: Established/Active distinction missing`);
+    assert(g.possibleExtensions.length>=2,`${candidate.id}: fewer than two extensions`);
+    assert(g.gapCandidates.length>=2,`${candidate.id}: fewer than two gap candidates`);
+    assert(g.foundations.length>=4&&g.foundationsBn.length===g.foundations.length,`${candidate.id}: foundations mismatch`);
+    assert(g.tools.length>=2&&g.toolsBn.length===g.tools.length,`${candidate.id}: tools mismatch`);
+    assert(g.methods.length>=1,`${candidate.id}: no mapped methods`);
+    for(const method of g.methods) assert(validMethods.has(method),`${candidate.id}: unsupported method ${method}`);
+    assert(g.keywords.length>=3,`${candidate.id}: insufficient search keywords`);
+    assert(g.sources.length===3,`${candidate.id}: expected exactly three starting references`);
+    const localUrls=new Set();
+    for(const s of g.sources){
+      assert(s.title?.en&&s.title?.bn,`${candidate.id}: source title not bilingual`);
+      assert(s.note?.en&&s.note?.bn,`${candidate.id}: source note not bilingual`);
+      assert(s.url&&/^https?:\/\//.test(s.url),`${candidate.id}: invalid source URL`);
+      assert(s.type&&Number.isInteger(s.year),`${candidate.id}: source missing type/year`);
+      assert(!localUrls.has(s.url),`${candidate.id}: duplicate reference within niche`);
+      localUrls.add(s.url);
+      if(s.doi) assert(s.url.includes(s.doi)||s.url.includes('doi.org'),`${candidate.id}: DOI/URL mismatch`);
+      uniqueSources.add(s.url); referenceEntries++;
+    }
+    guides++; questions+=g.questions.length; extensions+=g.possibleExtensions.length; gaps+=g.gapCandidates.length;
+  }
+}
+assert(Object.keys(G4.profiles).length===24,'Group 4 contains extra or missing profiles');
+assert(uniqueSources.size===G4.scope.sourceCount,`Unique-source count mismatch ${uniqueSources.size}/${G4.scope.sourceCount}`);
+assert(referenceEntries===G4.scope.referenceEntries,`Reference-entry mismatch ${referenceEntries}/${G4.scope.referenceEntries}`);
+assert(Object.keys(G1.profiles).length===24,'Group 1 was not preserved');
+assert(Object.keys(G2.profiles).length===24,'Group 2 was not preserved');
+assert(Object.keys(G3.profiles).length===24,'Group 3 was not preserved');
+const html=fs.readFileSync(path.join(root,'research.html'),'utf8');
+const order=['js/research-arena-niche-mapping-batch3c.js','js/research-arena-niche-guides-batch3d.js','js/research-arena-niche-guides-batch3d-group2.js','js/research-arena-niche-guides-batch3d-group3.js','js/research-arena-niche-guides-batch3d-group4.js','js/research-arena-niche-guides-batch3d-group5.js','js/research-arena-niche-guides-batch3d-group6.js','js/research-arena-experience.js'];
+const pos=order.map(x=>html.indexOf(x));
+assert(pos.every(x=>x>=0)&&pos.every((x,i)=>i===0||pos[i-1]<x),'Research page script order incorrect');
+const exp=fs.readFileSync(path.join(root,'js/research-arena-experience.js'),'utf8');
+for(const token of ['NICHE_GUIDES_BATCH3D_GROUP1.profiles','NICHE_GUIDES_BATCH3D_GROUP2.profiles','NICHE_GUIDES_BATCH3D_GROUP3.profiles','NICHE_GUIDES_BATCH3D_GROUP4.profiles','NICHE_GUIDES_BATCH3D_GROUP5.profiles','NICHE_GUIDES_BATCH3D_GROUP6.profiles','NICHE_GUIDES_BATCH3D.profiles?.[item.id]']) assert(exp.includes(token),`Passport merge missing ${token}`);
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+assert(sw.includes('v82-directional-morph-research-tools-20261222'),'Service worker cache not bumped to Group 4');
+for(const f of ['research-arena-niche-guides-batch3d.js','research-arena-niche-guides-batch3d-group2.js','research-arena-niche-guides-batch3d-group3.js','research-arena-niche-guides-batch3d-group4.js','research-arena-niche-guides-batch3d-group5.js','research-arena-niche-guides-batch3d-group6.js']) assert(sw.includes(f),`Service-worker precache missing ${f}`);
+console.log(JSON.stringify({batch:'3D Group 4 - Environmental, Sustainable & Water Materials',interests:expected.length,nicheGuides:guides,researchQuestions:questions,possibleExtensions:extensions,gapCandidates:gaps,referenceEntries,uniqueStartingReferences:uniqueSources.size,allGuidesBilingual:true,allMethodsSupported:true,exactBatch3CMapping:true,groups1to3Preserved:true,scriptOrder:'PASS',passportMerge:'PASS',serviceWorkerPrecache:'PASS',failures:0},null,2));

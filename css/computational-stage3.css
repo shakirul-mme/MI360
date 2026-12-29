@@ -1,0 +1,24 @@
+/* MI 360 Computational Hub Stage 3 additions */
+.stage3-body{background:#10090d}
+.stage3-main{scroll-margin-top:90px}
+.ch-stage3-feature{margin-top:24px;border-color:rgba(126,166,156,.34);background:linear-gradient(120deg,rgba(69,119,110,.14),rgba(255,255,255,.02))}
+.ch-stage3-feature .ch-stage2-feature-meta span{border-color:rgba(126,166,156,.3);color:#b9d8cc}
+.stage3-route-note{color:#b9d8cc;font-size:.82rem;line-height:1.7}
+.stage3-body .stage2-overline{color:#9bc5b4}
+.stage3-body .stage2-hero h1 em,.stage3-body .stage2-section h2 em,.stage3-body .stage2-next h2 em{color:#a7d1bf}
+.stage3-body .stage2-section>.section-kicker,.stage3-body .stage2-next .section-kicker{color:#9bc5b4}
+.stage3-body .stage2-number{color:#a7d1bf}
+.stage3-body .stage2-equation small{color:#9bc5b4}
+.stage3-body .stage2-equation{border-color:rgba(126,166,156,.26)}
+.stage3-body .stage2-card{border-color:rgba(126,166,156,.18)}
+.stage3-body .stage2-toc-links a:hover,.stage3-body .stage2-resource-list a:hover{border-color:#9bc5b4}
+.stage3-body .stage2-callout,.stage3-body .stage2-note{border-color:rgba(126,166,156,.3);background:rgba(69,119,110,.09)}
+.stage3-body .stage2-callout strong,.stage3-body .stage2-note strong{color:#c7e1d4}
+@media(max-width:680px){.ch-stage3-feature{margin-top:18px}}
+
+/* The Computational Hub uses its own language controller; keep this block bilingual. */
+.ch-stage3-feature .bn{display:none}
+body.lang-bn .ch-stage3-feature .en{display:none!important}
+body.lang-bn .ch-stage3-feature .bn{display:inline}
+.ch-stage3-feature p .bn{display:none}
+body.lang-bn .ch-stage3-feature p .bn{display:inline}

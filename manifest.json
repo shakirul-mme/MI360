@@ -1,0 +1,43 @@
+{
+  "name": "MATERIALS infinity",
+  "short_name": "MI 360",
+  "description": "Explore Materials and Metallurgical Engineering through interactive learning, research discovery and computational tools. Organise projects in the Personal Research Workspace inside Research Arena.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#210810",
+  "theme_color": "#210810",
+  "icons": [
+    {
+      "src": "assets/mi360-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/mi360-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/mi360-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Research Arena",
+      "short_name": "Research",
+      "url": "./research.html"
+    },
+    {
+      "name": "Computational Hub",
+      "short_name": "Computational",
+      "url": "./computational.html"
+    }
+  ]
+}

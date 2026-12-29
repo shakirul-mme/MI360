@@ -1,0 +1,9 @@
+Industrial interior and graduation photography, Unsplash
+https://images.unsplash.com/photo-1513828583688-c52646db42da
+https://images.unsplash.com/photo-1523580846011-d3a5bc25702b
+Globe texture https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg
+Bangladesh boundary Natural Earth 1:10m Admin 0 countries, naturalearthdata.com. Employer icons from their websites via Google favicon service.
+Campus marks from the university sites, KUET site icon via Google favicon service.
+Profiles combine university pages with supplied reference notes. Session-specific admission and staff details need confirmation.
+Bangladesh regional texture cropped from Solar System Scope Earth Day Map, https://www.solarsystemscope.com/textures/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+Flag shapes adapted for cloth effect from flag-icons 7.2.3 by Panayiotis Lipiridis, see flags/LICENSE.txt.

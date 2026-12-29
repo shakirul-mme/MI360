@@ -1,0 +1,7 @@
+/* Stage 7 integration: a direct bridge from software discovery to project planning. */
+.ch-software-card { display:flex; flex-direction:column; }
+.ch-card-main { height:auto; flex:1 1 auto; }
+.ch-card-actions { padding:0 15px 15px; }
+.ch-card-actions a { display:flex; align-items:center; justify-content:center; min-height:36px; padding:8px 10px; border:1px solid rgba(232,189,120,.3); color:#e9c994; background:rgba(232,189,120,.045); font:9px/1.4 "DM Mono",monospace; text-align:center; text-decoration:none; }
+.ch-card-actions a:hover,.ch-card-actions a:focus-visible { border-color:#e8bd78; background:rgba(232,189,120,.12); color:#fff0d7; outline-offset:3px; }
+@media(max-width:720px) { .ch-card-actions { padding:0 10px 11px; } .ch-card-actions a { min-height:40px; font-size:8px; } }

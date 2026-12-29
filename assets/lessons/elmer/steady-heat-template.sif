@@ -1,0 +1,24 @@
+! MI 360 Elmer SIF teaching skeleton; mesh IDs and solver syntax must match the installed release.
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "mesh"
+  Include Path ""
+  Results Directory "results"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 2D
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+End
+
+Constants
+  Permittivity of Vacuum = 8.8542e-12
+End
+
+! Add Body, Material, Equation, Solver and Boundary Condition sections
+! after importing a mesh with documented body and boundary IDs.
+! For heat conduction, verify the Heat Equation solver keywords against
+! the Elmer manual and a matching official tutorial before execution.

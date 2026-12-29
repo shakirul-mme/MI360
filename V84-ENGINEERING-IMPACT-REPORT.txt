@@ -1,0 +1,48 @@
+MI 360 v84 - ENGINEERING IMPACT PAGE
+
+New primary navigation destination: Materials Impact (Bangla: প্রকৌশলে ম্যাটেরিয়ালস)
+New page title: There is no Engineering without Materials
+New page path: materials-impact.html
+Original author byline: intentionally omitted from this page.
+
+Discipline cards: 22
+Original disciplines preserved from supplied PDF: 8
+Additional engineering disciplines added: 14
+Card interaction: static, always-expanded article cards; no accordion, details, collapse control or JS toggler.
+Languages: English and Bengali content is paired in the same card; site language toggle controls visibility.
+
+New page references:
+- MIT Department of Materials Science and Engineering
+- U.S. National Science Foundation
+- University of Washington Materials Science and Engineering
+- NIH NIBIB biomaterials fact sheet
+- U.S. Department of Energy critical materials and energy applications
+- Oak Ridge National Laboratory lightweight materials
+
+Engineering scope note: the page presents MME/materials engineering as a cross-disciplinary contributor. It does not imply that every engineering material is exclusively created by MME graduates.
+
+Navigation updated in all existing HTML files, desktop and mobile header variants.
+Homepage destination grid updated from 6 to 7 cards and Bengali portal-card translations aligned.
+App.js language page label and exact page title behaviour updated.
+Scroll morph system updated to include the impact principle strip, section heading, 22 static cards, perspective panel and further-reading link cards. Ordinary paragraphs are not added as targets.
+New-page navigation now marks only Materials Impact as the current page.
+Desktop header typography is compacted after the shared navigation stylesheet so the seven destinations fit without wrapping.
+CSS desktop navigation compacted to fit the new destination; mobile navigation remains menu-based.
+Service worker cache updated to v87 and the new page/CSS precached.
+
+FINAL VALIDATION (2026-12-22)
+- HTML pages parsed: 50
+- JavaScript files syntax-checked: 147 plus service worker
+- Desktop and mobile navigation links to the new page: 100 total (2 per HTML page)
+- Active navigation state on the new page: exactly 1 desktop + 1 mobile link
+- Fully populated discipline cards: 22
+- English/Bengali paired spans inside feature: 190 / 190
+- Interactive controls inside the 22-card feature: 0
+- Duplicate IDs: 0
+- Missing local HTML/CSS/JS/image references: 0
+- Em dash across checked HTML/CSS/JS/JSON/TXT source: 0
+- New page CSS and all required local references verified
+- New page and stylesheet included in Service Worker precache; cache version: v87-engineering-impact-morph-20261222
+- Scroll-morph targets include the structural cards/boxes only; descriptive body paragraphs are not morph targets
+- Page-entry morph uses the shared navigation controller on same-site page navigation
+- Browser screenshot attempt: Chromium timed out in this environment; no visual screenshot sign-off is claimed

@@ -1,0 +1,33 @@
+MI 360 v87 - Testing Report
+===========================
+
+Baseline
+--------
+MI360-v86-Computational-Method-Architecture.zip
+
+Static verification
+-------------------
+PASS - 58 public root-level HTML pages parsed.
+PASS - All 58 pages contain the same footer wording; one unique normalized footer variant found.
+PASS - All 58 pages load css/site-amendments.css from the document head, after other page-level stylesheets.
+PASS - All 58 pages contain the same seven major navigation links.
+PASS - Old footer slogan is absent from all public HTML pages and the related translation strings.
+PASS - Footer visible year is fixed at 2026.
+PASS - Roadmap heading translations exist: “Semester Outline” and “সেমিস্টার আউটলাইন”; the main page title remains “8-Term Roadmap”.
+PASS - Bengali Materials Impact label is “ম্যাটেরিয়ালস প্রভাব”.
+PASS - Creator description line, portrait orbit and decorative portrait index are removed.
+PASS - Creator page retains two portrait images, both with square frame treatment.
+PASS - Personal Research Workspace no longer exposes a Recommendations tab; “Created in Personal Research Workspace” remains.
+PASS - All local HTML-linked scripts, stylesheets and image references checked: 0 broken local references.
+PASS - 147 JavaScript files passed `node --check` with 0 syntax failures.
+PASS - 26 CSS stylesheets parsed with tinycss2 with 0 parse errors.
+PASS - Service-worker cache identity updated to v89-site-amendments-20261223.
+PASS - css/site-amendments.css is included in the service-worker precache list.
+
+Browser-level verification limitation
+-------------------------------------
+A headless Chromium session was attempted for live page rendering, but the browser process did not complete in this environment. Therefore live browser click-through, visual review at real viewport sizes, keyboard/touch interaction and offline-device acceptance are NOT claimed as passed. The checks above are static source, syntax, local-reference and service-worker configuration checks.
+
+Scope note
+----------
+The 58 pages counted are the public root-level site pages/subpages. tools/qa/browser.html is an internal QA runner, not a public content page, and was intentionally left as a testing utility.

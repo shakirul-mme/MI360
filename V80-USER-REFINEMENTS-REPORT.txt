@@ -1,0 +1,36 @@
+MI 360 V80 USER REFINEMENTS - VALIDATION REPORT
+Date: 2026-12-21
+Working base: MI360-v79-Research-Arena-v53-Engine-Restored.zip
+Output: MI360-v80-Research-Arena-User-Refinements.zip
+
+REQUESTED CHANGES
+1. The detailed topic-specific guide in the generated Research Passport now has the HTML open attribute, so it starts expanded and remains collapsible through its summary.
+2. The beginner research playbook also starts expanded and can be collapsed. The word "Optional" / "ঐচ্ছিক" has been removed from its title in both languages.
+3. The extra Passport summary paragraph showing "Workspace · 30 / 60 / 90 day plan · Starting references · N" has been removed. The actual Create project in Workspace button and Passport-to-Workspace integration remain in place.
+4. The Creator page Special Thanks To heading is now smaller and acts as a label; Md. Saif Hasan is now visually larger and more prominent.
+5. Text/title morph timing has been increased. The .morph-title transition now uses 1.85-2.00 second durations. Research Arena panel/text block reveals have also been lengthened. Reduced-motion preferences remain respected.
+6. Actual em dash characters were replaced with ordinary hyphens throughout 38 text/source files. Total replacements: 927. Entity/escaped forms were also searched; none remain.
+7. Service Worker cache namespace bumped to v80-passport-creator-text-refine-20261221.
+
+MY WORKSPACE - VERIFIED IMPLEMENTATION
+- Per-visitor, browser-local storage, not a server-side account or cloud database.
+- IndexedDB is primary storage.
+- localStorage is used as a fallback when IndexedDB is unavailable.
+- In-memory storage is the last fallback and may not survive closing the tab/session.
+- Passport can be converted into a Workspace project. Project data includes research context, question, notes, references/literature, experiments, materials/data records and milestones.
+- Project edits and record actions are saved through the workspace store; individual and full JSON backups can be exported and imported.
+- No automatic cross-device sync, server backup, or shared multi-user account is implemented.
+
+VALIDATION
+- All JavaScript files passed Node syntax checks.
+- All 14 existing Research Arena validators passed.
+- The validators cover 82 interests, 256 niche guides, route/data integration, bilingual content, question engine wiring, the 10 Research Arena tabs, reduced-motion support and service worker references.
+- Targeted static checks confirm both Passport detail sections start expanded, their native summary controls remain collapsible, the optional label is absent, the extra Workspace summary is absent, and the project-creation action remains.
+- All 50 HTML files parsed successfully; no duplicate IDs were found.
+- All local HTML src/href file references checked in static markup resolve.
+- CSS braces balanced and stylesheet syntax checked.
+- No em dash or common HTML entity/escape form of em dash remains in website text/source files.
+- ZIP integrity passed after packaging.
+
+LIMITATIONS
+- A headless Chromium DOM-render attempt timed out in this execution environment. Therefore no final live-browser visual sign-off is claimed for this refinement. Static checks and the project validator suite passed.

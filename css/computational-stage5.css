@@ -1,0 +1,38 @@
+/* MI 360 Stage 5: Materials Thermodynamics & Devices */
+.stage5-main{max-width:1180px}
+.stage5-version-note{margin-top:10px;padding:12px 14px;border:1px solid rgba(232,189,120,.18);background:rgba(255,255,255,.025)}
+.stage5-version-note strong{font:10px "DM Mono",monospace;letter-spacing:.1em;color:#e8bd78}
+.stage5-version-note p{font-size:11px;line-height:1.65;color:var(--muted,#c2b6b8);margin:7px 0 0}
+.stage5-main .eng-track-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage5-main .eng-track-card-copy p{min-height:58px}
+.stage5-main .eng-track-card .eng-image-placeholder{aspect-ratio:1/1}
+.stage5-main .eng-track-card-copy{min-height:165px}
+.stage5-main .eng-warning{border-color:rgba(232,189,120,.35)}
+.stage5-main .eng-warning p{line-height:1.8}
+.stage5-main .eng-note ul,.stage5-main .eng-note ol{padding-left:20px;margin:8px 0 0}
+.stage5-main .eng-note li{font-size:12px;line-height:1.7;color:var(--muted,#c2b6b8)}
+.stage5-main .eng-section .eng-topic-grid{margin-bottom:10px}
+.stage5-main .eng-path-list ol{display:grid;gap:9px}
+.stage5-main .eng-path-list li{line-height:1.75}
+.stage5-main .eng-hero-media .eng-image-placeholder{max-width:360px;margin-left:auto}
+.stage5-main .eng-visual-grid .eng-image-placeholder{min-width:0}
+.stage5-main .eng-source-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stage5-main .eng-compare{min-width:780px}
+.stage5-main .eng-workflow>div{min-height:140px}
+.stage5-main .eng-workflow>div strong{font-size:12px}
+.stage5-main .eng-warning .en,.stage5-main .eng-warning .bn{margin-top:8px}
+.stage5-academy-body .stage5-version-note .bn{display:none}
+.stage5-academy-body.lang-bn .stage5-version-note .bn{display:block}
+@media(max-width:980px){
+ .stage5-main .eng-track-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .stage5-main .eng-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage5-main .eng-workflow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .stage5-main .eng-track-grid{grid-template-columns:1fr}
+ .stage5-main .eng-track-card-copy{min-height:0}
+ .stage5-main .eng-source-list{grid-template-columns:1fr}
+ .stage5-main .eng-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

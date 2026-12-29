@@ -1,0 +1,394 @@
+(()=>{
+'use strict';
+const {sqrt,exp,cos,sin,PI,log10,abs,asin,pow,round,min,max}=Math;
+const catalog={};
+function add(code,topic,name,art,param,xaxis,yaxis,equation,fn,hint){
+ (catalog[code]??=[]).push({topic,name,art,param,xaxis,yaxis,equation,fn,hint})
+}
+const time=(n,u='s')=>['Time|সময়',u,0,n,n/100],length=['Length|দৈর্ঘ্য','m',0,2,.02],temp=['Temperature|তাপমাত্রা','K',300,1200,10],diam=['Diameter|ব্যাস','nm',10,100,1],mass=['Feed|কাঁচামাল','kg',0,100,1],current=['Current|কারেন্ট','A',0,10,.1],area=['Area|ক্ষেত্রফল','cm²',0,100,1],heat=['Temperature rise|তাপমাত্রা বৃদ্ধি','°C',0,200,2],thick=['Thickness|পুরুত্ব','mm',1,10,.1],den=['Density|ঘনত্ব','g/cm³',2,8,.1],volt=['Voltage|ভোল্টেজ','V',0,5,.05],load=['Force|বল','kN',0,10,.1],flow=['Rate|হার','kg/min',1,5,.1];
+const bond=(x,p)=>p*((1-exp(-2*(x-2.5)))**2-1);
+add(111,2,'An atomic bond|পরমাণুর বন্ধন','atoms',['Bond energy|বন্ধন শক্তি','eV',1,5,.1],['Separation|দূরত্ব','Å',2,4,.02],['Energy|শক্তি','eV',-5,10],'U = D[(1 − exp(−2(r − 2.5)))² − 1]',bond,'Move the atoms to 2.5 Å. Increasing D deepens the energy well without moving its minimum.|দূরত্ব ২.৫ Å করো। D বাড়ালে শক্তির সর্বনিম্ন মান কমে, কিন্তু সেই দূরত্ব একই থাকে।')
+add(111,3,'Vacancies in a crystal|স্ফটিকে শূন্যস্থান','vac',['Formation energy|গঠন শক্তি','eV',.5,1.5,.01],temp,['log₁₀ fraction|ভগ্নাংশের log₁₀','',-26,0],'log₁₀ c = −Q / (kBT ln 10)',(x,p)=>-p/(8.617333e-5*x*Math.LN10),'Heat the lattice. A rise of one on this scale means ten times as many vacancies. Empty sites are exaggerated. Entropy prefactor = 1.|তাপ বাড়াও। এই স্কেলে এক ধাপ ওপরে মানে দশ গুণ বেশি শূন্যস্থান। বোঝাতে ফাঁকা স্থান বড় করে দেখানো হয়েছে। গুণক ১।')
+add(111,6,'Grain boundaries|দানার সীমানা','grain',['k','MPa·√m',.2,.6,.01],['Grain size|দানার আকার','µm',4,100,1],['Yield stress|ইয়িল্ড পীড়ন','MPa',0,400],'σᵧ = 80 MPa + k / √d  (d in m)',(x,p)=>80+1000*p/sqrt(x),'Make the grains smaller. More boundaries obstruct slip, raising the yield stress in this size range.|দানা ছোট করো। এই সীমায় বেশি সীমানা স্লিপে বাধা দেয়, তাই স্থায়ী বিকৃতি শুরু করতে বেশি পীড়ন লাগে।')
+add(121,5,'Bragg reflection|ব্র্যাগ প্রতিফলন','bragg',['Wavelength|তরঙ্গদৈর্ঘ্য','nm',.1,.2,.002],['Plane spacing|তল ব্যবধান','nm',.12,.36,.002],['Angle|কোণ','°',0,60],'2d sin θ = λ  ·  n = 1',(x,p)=>asin(p/(2*x))*180/PI,'Spread the planes apart. The first reflection requires a smaller angle to the plane. The detector reads 2θ.|তলগুলোর ব্যবধান বাড়াও। প্রথম প্রতিফলনের জন্য তলের সঙ্গে ছোট কোণ লাগে। ডিটেক্টরে দেখা যায় 2θ।')
+add(121,1,'Inside a cubic cell|ঘনক কোষের ভেতর','cell',['Molar mass|মোলার ভর','g/mol',30,70,1],['Cell edge|বাহু','nm',.3,.5,.002],['Density|ঘনত্ব','g/cm³',0,18],'ρ = 4M / (Nₐ a³)  ·  FCC',(x,p)=>4*p/(602.214*x**3),'Expand a conventional FCC cell. The same four atoms now share more volume, so density falls.|FCC কোষ বড় করো। একই চারটি পরমাণু বেশি আয়তনে ছড়িয়ে পড়ায় ঘনত্ব কমে।')
+add(211,3,'When does ΔG change sign?|কখন ΔG-এর চিহ্ন বদলায়?','balance',['ΔS','J/(mol·K)',60,140,1],temp,['ΔG','kJ/mol',-90,70],'ΔG = ΔH − TΔS  ·  ΔH = 80 kJ/mol',(x,p)=>80-x*p/1000,'Compare ΔH in gold with TΔS in green. When green wins, ΔG is negative. This says nothing about reaction speed. Assume constant ΔH and ΔS.|সোনালি ΔH ও সবুজ TΔS তুলনা করো। সবুজ বড় হলে ΔG ঋণাত্মক। এতে বিক্রিয়ার গতি জানা যায় না। ΔH ও ΔS ধ্রুব।')
+add(211,2,'Heating a solid|কঠিন বস্তুতে তাপ','heat',['Heat capacity|তাপধারণ ক্ষমতা','J/K',10,50,1],heat,['Heat|তাপ','kJ',0,10],'Q = C ΔT',(x,p)=>p*x/1000,'Double the heat capacity. The same temperature rise needs twice the heat if no phase change occurs.|তাপধারণ ক্ষমতা দ্বিগুণ করো। দশা না বদলালে একই তাপমাত্রা বৃদ্ধির জন্য দ্বিগুণ তাপ লাগে।')
+add(223,5,'Tracer diffusion|কণার বিস্তার','cloud',['Diffusivity|ব্যাপন সহগ','µm²/s',1,9,.1],time(50),['RMS distance|RMS দূরত্ব','µm',0,30],'ℓ = √(2Dt)',(x,p)=>sqrt(2*p*x),'Watch a narrow band spread in one dimension. Four times the time doubles its RMS distance. D is constant.|একটি সরু স্তর কীভাবে ছড়ায় দেখো। একই D-তে সময় চার গুণ হলে একমাত্রায় RMS দূরত্ব দ্বিগুণ হয়।')
+add(223,6,'A freezing front|কঠিনীভবনের সীমানা','front',['Growth coefficient|বৃদ্ধি সহগ','mm/√s',.5,2,.05],time(100),['Solid shell|কঠিন স্তর','mm',0,20],'s = k √t',(x,p)=>p*sqrt(x),'Follow the solid shell from the cold wall. Heat travels farther as the shell thickens, slowing growth. Ideal heat-controlled front.|ঠান্ডা দেয়াল থেকে কঠিন স্তর বাড়ে। স্তর পুরু হলে তাপকে বেশি পথ পাড়ি দিতে হয়, তাই বৃদ্ধি ধীর হয়। এটি তাপপ্রবাহনির্ভর মডেল।')
+add(225,1,'Push or pull?|চাপ না টান?','rod',['Elastic modulus|স্থিতিস্থাপক গুণাঙ্ক','GPa',50,200,5],['Strain|বিকৃতি','%',-.1,.1,.002],['Stress|পীড়ন','MPa',-200,200],'σ = E ε',(x,p)=>x*p*10,'Cross zero to switch from compression to tension. A stiffer sample needs more stress for the same strain. Shape change is magnified, elastic regime only.|শূন্য পেরিয়ে চাপ থেকে টানে যাও। একই বিকৃতির জন্য বেশি দৃঢ় নমুনায় বেশি পীড়ন লাগে। শুধু স্থিতিস্থাপক অঞ্চলের পরিবর্তন বড় করে দেখানো হয়েছে।')
+add(225,5,'A sharp crack|তীক্ষ্ণ ফাটল','crack',['Stress|পীড়ন','MPa',40,160,2],['Half crack length|ফাটলের অর্ধদৈর্ঘ্য','mm',0,10,.1],['KⅠ','MPa√m',0,30],'KⅠ = σ √(πa)',(x,p)=>p*sqrt(PI*x/1000),'Double the half-length of a central crack. K rises by √2 at fixed stress. Wide plate, linear elasticity, no fracture threshold assumed.|মাঝের ফাটলের অর্ধদৈর্ঘ্য দ্বিগুণ করো। একই পীড়নে K বাড়ে √২ গুণ। প্রশস্ত পাত ও রৈখিক স্থিতিস্থাপকতা ধরা হয়েছে।')
+add(311,4,'Cooling a casting|ঢালাই ঠান্ডা হওয়া','mould',['Mould constant|ছাঁচ ধ্রুবক','min/cm²',1,4,.1],['V/A','cm',0,3,.03],['Freezing time|জমাট বাঁধার সময়','min',0,36],'t = B (V/A)²',(x,p)=>p*x*x,'Double the casting modulus V/A. The casting takes four times as long to freeze in this Chvorinov model.|আয়তন ও শীতল পৃষ্ঠের অনুপাত দ্বিগুণ করো। এই মডেলে জমাট বাঁধতে চার গুণ সময় লাগে।')
+add(311,5,'Filling a mould|ছাঁচে ধাতু ঢালা','tank',['Flow|প্রবাহ','L/s',.2,1,.02],time(10),['Fill volume|ভরা আয়তন','L',0,10],'V = q t',(x,p)=>p*x,'Fill a 10 L cavity. Compare slow and fast pouring at five seconds. Assume steady flow with no leakage.|১০ লিটারের ছাঁচে ৫ সেকেন্ড ধরে ধীরে ও দ্রুত ঢালার ফল তুলনা করো। প্রবাহ ধ্রুব, কোনো ক্ষরণ নেই।')
+add(313,2,'Lattice waves|স্ফটিকের কম্পন','wave',['Wave speed|তরঙ্গের বেগ','km/s',2,6,.1],['Frequency|কম্পাঙ্ক','GHz',1,10,.1],['Wavelength|তরঙ্গদৈর্ঘ্য','µm',0,6],'λ = v / f',(x,p)=>p/x,'Raise the frequency. Wave crests move closer together at fixed sound speed. Long-wavelength acoustic approximation.|বেগ একই রেখে কম্পাঙ্ক বাড়াও। তরঙ্গের চূড়াগুলো কাছে আসে। এটি দীর্ঘ তরঙ্গের ধ্বনিক মডেল।')
+add(313,3,'Current in a metal|ধাতুতে তড়িৎপ্রবাহ','wire',['Resistance|রোধ','Ω',1,5,.05],volt,['Current|কারেন্ট','A',0,5],'I = V / R',(x,p)=>x/p,'Raise the resistance at fixed voltage. Less charge passes each second. The wire stays at constant temperature.|ভোল্টেজ একই রেখে রোধ বাড়াও। প্রতি সেকেন্ডে কম চার্জ যায়। তারের তাপমাত্রা ধ্রুব।')
+add(315,4,'Oxide growth|অক্সাইডের বৃদ্ধি','film',['kₚ','µm²/h',1,9,.1],time(16,'h'),['Oxide|অক্সাইড','µm',0,12],'x² = kₚ t',(x,p)=>sqrt(x*p),'Watch the oxide thicken. Diffusion through an intact layer slows further growth. Initial thickness is zero.|অক্সাইড পুরু হলে অক্ষত স্তর পেরিয়ে ব্যাপন ধীর হয়। শুরুতে পুরুত্ব শূন্য।')
+catalog[317]=new Array(1);
+add(317,1,'Pores in a ceramic|সিরামিকে ছিদ্র','pores',['Solid density|কঠিন অংশের ঘনত্ব','g/cm³',2,6,.1],['Porosity|ছিদ্রের পরিমাণ','%',0,50,1],['Bulk density|বাল্ক ঘনত্ব','g/cm³',0,6],'ρ = ρₛ (1 − P)',(x,p)=>p*(1-x/100),'Increase the pore fraction without changing outer volume. Air adds almost no mass, so bulk density falls.|বাইরের আয়তন একই রেখে ছিদ্র বাড়াও। বাতাসের ভর নগণ্য, তাই মোট ঘনত্ব কমে।')
+add(323,4,'Carburising steel|ইস্পাতে কার্বন প্রবেশ','case',['Diffusivity|ব্যাপন সহগ','µm²/s',5,25,.5],time(4,'h'),['Length scale|ব্যাপন দূরত্ব','mm',0,1.2],'ℓ = 2√(Dt)',(x,p)=>2*sqrt(p*x*3600)/1000,'Compare one and four hours. Carbon penetrates farther, but this diffusion length is not a measured hardness depth.|এক ও চার ঘণ্টার ফল তুলনা করো। কার্বন গভীরে যায়। এই দূরত্ব থেকে সরাসরি শক্ত স্তরের গভীরতা জানা যায় না।')
+add(323,1,'Cold rolling|ঠান্ডা অবস্থায় রোলিং','roll',['Entry thickness|প্রাথমিক পুরুত্ব','mm',2,10,.1],['Reduction|হ্রাস','%',0,60,1],['Exit thickness|শেষ পুরুত্ব','mm',0,10],'h₁ = h₀ (1 − r)',(x,p)=>p*(1-x/100),'Narrow the roll gap. A 50% reduction halves thickness. Width spread and elastic recovery are ignored.|রোলের ফাঁক কমাও। ৫০% হ্রাসে পুরুত্ব অর্ধেক হয়। প্রস্থের পরিবর্তন ও স্থিতিস্থাপক প্রত্যাবর্তন বাদ।')
+add(327,3,'Uniform corrosion|সমান ক্ষয়','loss',['Loss rate|ক্ষয়ের হার','mm/y',.1,.5,.01],time(10,'y'),['Wall left|অবশিষ্ট দেয়াল','mm',0,5],'h = 5 mm − rt',(x,p)=>5-p*x,'Watch one side of a plate recede. A local pit could penetrate earlier than this uniform model suggests.|পাতের এক পাশ ক্ষয়ে যাচ্ছে। স্থানীয় গর্ত হলে এই সমান ক্ষয়ের হিসাবের আগেই ফুটো হতে পারে।')
+catalog[329]=new Array(1);
+add(329,4,'Cooling in air|বাতাসে শীতল হওয়া','cool',['Time constant|সময় ধ্রুবক','s',10,60,1],time(120),['Temperature|তাপমাত্রা','°C',0,100],'T = 20 + 80 exp(−t/τ)',(x,p)=>20+80*exp(-x/p),'A small object cools fastest at first. Increase τ to slow cooling. Internal temperature is uniform.|ছোট বস্তু প্রথমে দ্রুত ঠান্ডা হয়। τ বাড়ালে ধীর হয়। ভেতরের তাপমাত্রা সর্বত্র সমান ধরা হয়েছে।')
+add(411,2,'Four-wire measurement|চার তারে পরিমাপ','probe',['Resistance|রোধ','Ω',1,10,.1],current,['Voltage|ভোল্টেজ','V',0,100],'V = I R',(x,p)=>p*x,'Drive current through the outer leads. Inner leads read the voltage across the sample segment. Its resistance is the slope.|বাইরের তার দিয়ে কারেন্ট দাও। ভেতরের দুই তারের মাঝের ভোল্টেজ মাপো। গ্রাফের ঢালই ওই অংশের রোধ।')
+add(411,1,'Peak broadening|শিখর প্রশস্ত হওয়া','peak',['FWHM','°',.2,1.2,.02],['2θ','°',38,42,.02],['Intensity|তীব্রতা','%',0,100],'I = 100 exp[−4 ln(2) ((2θ−40°)/w)²]',(x,p)=>100*exp(-2.772589*((x-40)/p)**2),'Increase width w at half height. This Gaussian peak broadens but stays centred. Width alone cannot identify a cause.|অর্ধেক উচ্চতায় প্রস্থ w বাড়াও। গাউসীয় শিখর চওড়া হয়, কেন্দ্র একই থাকে। শুধু প্রস্থ দেখে কারণ জানা যায় না।')
+add(413,3,'Arc heat input|আর্কের তাপ','arc',['Power|ক্ষমতা','kW',1,5,.1],['Travel speed|চলার বেগ','mm/s',2,12,.1],['Heat input|তাপ','kJ/mm',0,2],'H = 0.8 P / v',(x,p)=>.8*p/x,'Move the arc faster. Less energy goes into each millimetre. Efficiency is fixed at 80%. Glow indicates energy, not pool dimensions.|আর্ক দ্রুত চালাও। প্রতি মিলিমিটারে কম শক্তি যায়। দক্ষতা ৮০%। আলো শক্তির ইঙ্গিত দেয়, গলিত অংশের মাপ নয়।')
+add(413,8,'Fillet weld throat|ফিলেট জোড়ের গলা','weld',['Weld length|জোড়ের দৈর্ঘ্য','mm',20,100,2],['Leg size|বাহু','mm',1,10,.1],['Throat area|গলার ক্ষেত্রফল','mm²',0,710],'A = L z / √2',(x,p)=>x*p/sqrt(2),'Trace the shortest path from root to face. An equal-leg triangular fillet has a throat about 71% of its leg. Geometry only.|মূল থেকে তল পর্যন্ত ক্ষুদ্রতম পথ দেখো। সমান বাহুর ত্রিভুজে গলার মাপ বাহুর প্রায় ৭১%। এটি শুধু জ্যামিতি।')
+add(415,2,'Pair interaction|দুই কণার মিথস্ক্রিয়া','atoms',['ε','eV',.1,.5,.01],['r/σ','',.95,2,.01],['Potential|বিভব','eV',-.5,1],'U = 4ε [(σ/r)¹² − (σ/r)⁶]',(x,p)=>4*p*(x**-12-x**-6),'Start near r/σ = 1.12. Push closer to see repulsion. This Lennard-Jones pair is an idealised interaction.|r/σ প্রায় ১.১২ থেকে শুরু করো। আরও কাছে আনলে বিকর্ষণ দেখবে। এটি আদর্শ লেনার্ড–জোন্স মডেল।')
+add(461,1,'Sunlight to power|আলো থেকে বিদ্যুৎ','solar',['Efficiency|দক্ষতা','%',10,25,.5],['Irradiance|আলোক শক্তি প্রবাহ','W/m²',0,1000,10],['Output|ক্ষমতা','W',0,250],'P = η G A  ·  A = 1 m²',(x,p)=>x*p/100,'Increase sunlight on a one-square-metre panel. The output doubles when irradiance doubles at constant efficiency.|এক বর্গমিটার প্যানেলে আলো বাড়াও। দক্ষতা স্থির থাকলে আলোর তীব্রতা দ্বিগুণ করলে ক্ষমতাও দ্বিগুণ হয়।')
+add(461,7,'Battery discharge|ব্যাটারির চার্জ কমা','battery',['Current|কারেন্ট','A',.2,1,.02],time(5,'h'),['Charge left|বাকি চার্জ','Ah',0,5],'Q = 5 Ah − I t',(x,p)=>5-x*p,'Draw more current. The same 5 Ah battery empties sooner. Ideal constant current with no losses.|কারেন্ট বাড়াও। একই ৫ Ah ব্যাটারি দ্রুত ফুরায়। কারেন্ট ধ্রুব ও অপচয় শূন্য।')
+add(463,1,'Nanoparticle surface|ন্যানোকণার পৃষ্ঠ','nano',den,diam,['Specific area|নির্দিষ্ট ক্ষেত্রফল','m²/g',0,300],'S = 6000 / (ρ d)',(x,p)=>6000/(p*x),'Compare equal masses of smaller and larger solid spheres. Smaller particles expose more surface per gram. No aggregation.|সমান ভরের ছোট ও বড় গোলক তুলনা করো। ছোট কণায় প্রতি গ্রামে বেশি পৃষ্ঠ পাওয়া যায়। কণা জোট বাঁধেনি।')
+add(463,4,'A shell around a core|কণার চারপাশে আবরণ','shell',['Core diameter|কেন্দ্রের ব্যাস','nm',10,50,1],['Shell thickness|আবরণের পুরুত্ব','nm',0,15,.25],['Outer diameter|বাইরের ব্যাস','nm',0,80],'D = d + 2h',(x,p)=>p+2*x,'Add a uniform surface layer. One extra nanometre on each side increases diameter by two. Geometry alone cannot establish compatibility.|চারপাশে সমান আবরণ দাও। দুই পাশে ১ ন্যানোমিটার করে বাড়লে ব্যাস বাড়ে ২। শুধু আকার দেখে জৈব সামঞ্জস্য জানা যায় না।')
+catalog[465]=new Array(1);
+add(465,5,'Film growth by cycles|চক্রে ফিল্ম বৃদ্ধি','layers',['Growth per cycle|প্রতি চক্রে বৃদ্ধি','nm',.05,.2,.005],['Cycles|চক্র','',0,100,1],['Thickness|পুরুত্ব','nm',0,20],'h = N g',(x,p)=>x*p,'Count deposition cycles. Saturated cycles add a repeatable thickness after nucleation. Colour bands group several cycles.|চক্র গুনে দেখো। নিউক্লিয়েশনের পরে সম্পূর্ণ চক্রে একই পুরুত্ব যোগ হয়। এক রঙের স্তর কয়েকটি চক্র বোঝায়।')
+catalog[423]=new Array(1);
+add(423,6,'Powder compaction|গুঁড়া চাপ দিয়ে গড়া','press',['Mass|ভর','g',10,40,1],['Height|উচ্চতা','cm',1,5,.05],['Density|ঘনত্ব','g/cm³',0,4],'ρ = m / (A h)  ·  A = 10 cm²',(x,p)=>p/(10*x),'Lower the punch to reduce height. The powder occupies less volume at the same mass. Geometry only, no pressure law.|পাঞ্চ নামিয়ে উচ্চতা কমাও। একই ভরের গুঁড়া কম জায়গা নেয়। এখানে চাপের সমীকরণ ব্যবহার করা হয়নি।')
+add(225,2,'Yield to necking|ইয়িল্ড থেকে নেকিং','neck',['Yield stress|ইয়িল্ড পীড়ন','MPa',150,350,5],['Strain|বিকৃতি','%',0,25,.1],['Stress|পীড়ন','MPa',0,600],'σ = F / A₀  ·  E = 200 GPa',(x,p)=>x<=p/2000?2000*x:x<=15?p+200*sqrt((x-p/2000)/(15-p/2000)):p+200-14*(x-15),'Pull past yield. After 15% strain this illustrative specimen narrows locally. Engineering stress falls as the load drops. The curve ends just before rupture.|ইয়িল্ডের পরও টানো। এই উদাহরণে ১৫% বিকৃতির পর মাঝখান সরু হয়। বল কমলে প্রাথমিক ক্ষেত্রফল দিয়ে মাপা পীড়নও কমে। রেখা ভাঙার ঠিক আগে শেষ হয়।')
+const G='#f3bf77',M='#70e1cf',H='#ff937c',W='#fff3de',D='#24121e',S='#846476',V='#b69bee',B='#78b9f1';
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const rect=(x,y,w,h,c,r=3,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+max(0,w)+'" height="'+max(0,h)+'" rx="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+dot=(x,y,r,c,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+path=(d,c,w=2,fill='none',dash='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>',
+ln=(x,y,a,b,c,w=2,d='')=>path('M'+x+' '+y+'L'+a+' '+b,c,w,'none',d),
+label=(x,y,t,c=W,align='middle',s=12)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="'+align+'" fill="'+c+'">'+t+'</text>',
+arrow=(x,y,a,b,c=G,w=2)=>{let t=Math.atan2(b-y,a-x);return ln(x,y,a,b,c,w)+many(2,i=>ln(a,b,a-8*cos(t-.5+i),b-8*sin(t-.5+i),c,w))},
+ball=(x,y,r,c)=>dot(x,y,r+4,c,.1)+dot(x,y,r,c)+dot(x-r*.3,y-r*.35,r*.32,W,.4),
+metal=(x,y,w,h,c=V)=>rect(x,y,w,h,c,2,.78)+rect(x,y,w,h*.18,W,2,.3)+rect(x,y+.8*h,w,.2*h,D,1,.22),
+grid=(nx,ny,f)=>many(nx*ny,i=>f(i%nx,Math.floor(i/nx),i)),
+box=(x,y,w,h,c=S)=>path('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z',c,1.3,'none','4 4'),
+dim=(x,a,y)=>ln(x,y,a,y,W,1)+ln(x,y-5,x,y+5,W,1)+ln(a,y-5,a,y+5,W,1),
+tray=(x,y,w,h)=>path('M'+x+' '+y+'v'+h+'h'+w+'v-'+h,S,4),
+ins=(v,axis)=>(v-axis[2])/(axis[3]-axis[2]);
+function art(m,x,p,v){
+ let u=ins(x,m.xaxis),a=ins(v,m.yaxis),b=ins(p,m.param),h=110*a,w=220*a,z=m.art;
+ const beads=(n,y,c)=>many(n,i=>ball(43+((i*29+u*230)%234),y,4,c));
+ const heatDots=()=>many(9,i=>dot(70+i*22,76+14*sin(i*2.5+u*8),3+4*a,H,.35+.6*a));
+ switch(z){
+ case 'atoms':{let d=38+u*76;return ln(160-d,80,160+d,80,G,1+b*5,'5 5')+ball(160-d,80,23,B)+ball(160+d,80,23,M)+dim(160-d,160+d,123)+label(160,145,'r')}
+ case 'vac':return grid(10,5,(i,j,k)=>{let X=43+i*26,Y=34+24*j;return ((k*17+23)%50)<12*a**5?dot(X,Y,9,H)+dot(X,Y,7,D):ball(X+u*3*sin(k+u*23),Y+u*3*cos(k-u*19),7,M)})
+ case 'grain':{let d=18+46*u;return '<svg x="30" y="20" width="260" height="120" viewBox="0 0 260 120" style="overflow:hidden!important;clip-path:inset(0)">'+grid(Math.ceil(260/d)+2,Math.ceil(120/d)+1,(i,j)=>{let X=i*d-j%2*d/2,Y=j*d*.85;return path('M'+X+' '+(Y-d*.57)+'l'+(d/2)+' '+d*.285+'v'+d*.57+'l-'+d/2+' '+d*.285+'l-'+d/2+' -'+d*.285+'v-'+d*.57+'Z',G,.6+b*1.6,[S,D,'#54374b'][i%3])+ln(X-d*.27,Y+4,X+d*.27,Y-4,M,1)})+'</svg>'}
+ case 'bragg':{let r=v*PI/180,t=112*cos(r),s=112*sin(r);return many(3,j=>many(11,i=>ball(35+25*i,96+j*(12+14*u),4,M)))+arrow(160-t,96-s,160,96)+arrow(160,96,160+t,96-s)+label(214,91,'θ',G)}
+ case 'cell':{let d=65+u*45,X=145-d/2,Y=90-d/2;return many(2,i=>{let l=X+30*i,t=Y-22*i;return box(l,t,d,d,M)+grid(2,2,(j,k)=>ln(X+d*j,Y+d*k,X+d*j+30,Y+d*k-22,S,1)+ball(l+d*j,t+d*k,5+2*b,G))+ball(l+d/2,t+d/2,7,M)})+ball(X+15,Y+d/2-11,6,M)+ball(X+15+d/2,Y-11,6,M)+ball(X+d+15,Y+d/2-11,6,M)+ball(X+15+d/2,Y+d-11,6,M)}
+ case 'balance':return ln(40,134,280,134,S)+metal(73,84,66,50,G)+metal(181,134-x*p/1600,66,x*p/1600,M)+label(106,151,'ΔH')+label(214,151,'TΔS')+ln(42,84,278,84,W,1,'3 4')
+ case 'heat':case 'cool':return metal(53,52,172,66,B)+rect(53,52,172,66,H,3,z==='heat'?u:a)+grid(7,3,(i,j,k)=>dot(66+24*i+3*a*sin(k+20*u),64+21*j+3*a*cos(k+20*u),4,W,.8))+rect(250,19,15,117,S,8)+rect(253,131-h,9,h,H,5)+dot(257,135,12,H)
+ case 'cloud':return many(76,i=>dot(160+59*a*(sin(9*i)+cos(2*i)),23+(i*39)%112,3.3,i%4?M:G,.8))+ln(160,13,160,148,W,1,'3 5')+dim(160,160+59*a,146)
+ case 'front':case 'case':return rect(42,34,236,94,z==='case'?S:H)+metal(25,26,16,110,B)+rect(42,34,236*a,94,M,1,.85)+grid(16,6,(i,j)=>dot(49+i*14.6,44+j*14,3,(i+.5)/16<a?D:W,.48))+ln(42+236*a,24,42+236*a,136,G,3)
+ case 'rod':{let f=x*10,l=75+36*f,r=19-6*f;return box(85,61,150,38)+metal(160-l,80-r,l*2,r*2,M)+many(2,i=>{let j=i*2-1,X=160+j*l;return metal(X-9,46,18,68,G)+(f?arrow(f>0?X:X+36*j,80,f>0?X+36*j:X,80,H,2+b*2):'')})}
+ case 'neck':{
+ let l=73+u*37,r=24/sqrt(1+x/100),n=max(0,x-15)*1.55;
+ return box(87,56,146,48)+path('M'+(160-l)+' '+(80-r)+'H115 Q160 '+(80-r+2*n)+' 205 '+(80-r)+'H'+(160+l)+'V'+(80+r)+'H205 Q160 '+(80+r-2*n)+' 115 '+(80+r)+'H'+(160-l)+'Z',M,1,M)+many(2,i=>{let j=i*2-1,X=160+j*l;return metal(X-8,42,16,76,G)+arrow(X,80,X+j*(9+29*a),80,H,3)})+dim(160-l,160+l,133)}
+ case 'crack':{
+  const stretch=6*b+13*a,top=48-stretch,left=38+stretch*.42;
+  return box(38,48,244,64)+metal(left,top,320-2*left,160-2*top,B)+many(9,i=>ln(62+24*i,top+3,62+24*i,157-top,'#ffffff33',.6))+path('M'+(160-97*u)+' 80Q160 '+(80-28*a)+' '+(160+97*u)+' 80Q160 '+(80+28*a)+' '+(160-97*u)+' 80',D,1.3,D)+many(4,i=>arrow(70+i*60,top-3,70+i*60,top-17-8*b,G)+arrow(70+i*60,163-top,70+i*60,177-top+8*b,G))
+ }
+ case 'mould':{let d=104*u;return rect(64,12,192,136,S)+rect(160-d/2,80-d/2,d,d,H,1)+many(4,i=>arrow(160+d*.5*cos(i*PI/2),80+d*.5*sin(i*PI/2),160+64*cos(i*PI/2),80+64*sin(i*PI/2),G,3-2*b))}
+ case 'tank':return tray(63,26,194,111)+rect(66,135-h,188,h,H,0)+rect(105,11,4+b*9,124-h,G)+metal(36,6,85,14)
+ case 'wave':return ln(30,80,290,80,S,1,'3 5')+path('M'+many(261,i=>(30+i)+' '+(80-34*sin(i*.028/v))+' '),M,2)+many(21,i=>ball(30+i*13,80-34*sin(i*13*.028/v),4,G))
+ case 'wire':return metal(34,62,252,36,S)+beads(8,80,M)+arrow(50,42,51+w,42,G)+label(160,127,'I')
+ case 'film':case 'deposit':case 'layers':return metal(46,125,228,20)+rect(46,125-h*.8,228,h*.8,M,1,.7)+many(10,i=>z==='layers'?ln(46,125-i*h*.08,274,125-i*h*.08,D,1):dot(62+i*21,18+(i*13+90*u)%(107-h*.8),4,z==='film'?H:G))+dim(46,274,151)
+ case 'capacitor':return metal(38,32,128,14,G)+metal(166-128*u,114,128,14,M)+rect(38,46,256,68,V,1,.15+b*.45)+many(8,i=>(i+.5)/8<u?arrow(158-i*16,54,158-i*16,105,G):'')
+ case 'pores':return metal(40,20,240,120,M)+grid(8,4,(i,j)=>dot(55+30*i,35+30*j,sqrt(900*x/100/PI),D))+rect(40,146,w,4,G)
+ case 'fibres':return rect(40,25,240,110,S)+many(10,i=>rect(40,26+i*11,240,x*.11,M,0,.58+.42*b))+arrow(40,80,10,80)+arrow(280,80,310,80)
+ case 'chain':return many(x,i=>{let X=43+26*(Math.floor(i/10)%2?9-i%10:i%10),Y=35+40*Math.floor(i/10)+6*(i%2);return (i?ln(X,Y,X+(i%10?Math.floor(i/10)%2?26:-26:0),Y-(i%10?0:40)+(i%2?-6:6),G,3):'')+ball(X,Y,7+3*b,M)})
+ case 'roll':{let t=4*p,r=4*v;return path('M20 '+(80-t)+'H120L170 '+(80-r)+'H300v'+2*r+'H170L120 '+(80+t)+'H20Z',M,1,M)+many(2,i=>{let y=80+(2*i-1)*(r+19);return ball(170,y,19,G)+ln(170,y,170+16*cos(12*u),y+16*sin(12*u)*(2*i-1),D,3)})+arrow(229,22,290,22)}
+ case 'ore':return tray(26,39,92,87)+tray(202,39,92,87)+grid(6,6,(i,j,k)=>k<round(u*36)?ball(37+i*14,115-j*13,5,k%3?S:G):'')+arrow(130,80,190,80)+metal(206,123-80*a,84,80*a,M)+label(70,146,'m₀')+label(247,146,'m')
+ case 'slab':return tray(34,12,76,68)+rect(38,24,68,53,H)+path('M72 70V92Q72 119 99 119H'+(99+190*a),G,21)+many(8,i=>ball(102+i*26,139,8,S))+arrow(144,82,215+b*58,82)
+ case 'loss':case 'anode':case 'copper':{let t=z==='anode'?1-a:a;return rect(36,16,248,127,B,4,.18)+box(48,27,224,105)+metal(48,132-100*t,224,100*t,z==='copper'?H:M)+many(13,i=>dot(60+i*16,19+(i*21+u*60)%(110-100*t),3,G))}
+ case 'wall':case 'rays':{let d=150*x/m.xaxis[3];return rect(160-d/2,19,d,122,V,1,.62)+metal(21,22,14,116,H)+metal(285,22,14,116,B)+many(6,i=>ln(35,35+i*18,160-d/2,35+i*18,G,2)+arrow(160-d/2,35+i*18,279,35+i*18,M,.2+3.5*a))}
+ case 'probe':return metal(32,99,256,28,M)+path('M54 99V16H266V99',G,2)+path('M104 99V54H216V99',B,2)+ball(160,54,22,S)+label(160,59,'V')+arrow(72,16,90+u*138,16,G,3)+rect(100,136,120*a,5,B)
+ case 'peak':{let t=(x-40)*.0174533+1.22173;return metal(87,124,146,15)+ln(32,77,160,124,G,3)+path('M160 6Q265 6 297 98',S,1)+ln(160,124,160+125*sin(t),124-125*cos(t),M,1+5*a)+ball(160+125*sin(t),124-125*cos(t),8+7*a,M)}
+ case 'arc':{let X=58+u*204;return metal(24,102,272,29)+metal(X-9,16,18,56)+path('M'+X+' 72l-6 10 12 6 -6 14',G,3)+ln(30,105,X,105,H,3+14*a)+dot(X,95,10+22*a,H,.36)+dot(X,98,5+9*a,W)}
+ case 'weld':{let t=x*10;return metal(70,14,21,121)+metal(70,126,196,17)+path('M91 126v-'+t+'l'+t+' '+t+'Z',G,1,G)+ln(91,126,91+t/2,126-t/2,D,3)+dim(91,91+t,151)+rect(250,120-p,8,p,M)}
+ case 'step':return ln(35,80,285,80,S)+many(x+1,i=>dot(35+i*p*250/150,80,2.2,G))+ball(35+250*a,80,10,M)+dim(35,35+250*a,115)
+ case 'solar':return ball(60,35,10+14*u,G)+many(6,i=>arrow(87+i*26,32,114+i*26,81,G,.3+3*u))+grid(8,2,(i,j)=>rect(53+i*27,90+j*20,25,18,B,1,.75))+rect(53,139,215*a,6,M)
+ case 'battery':return box(49,40,218,80,W)+metal(267,61,12,38)+rect(55,46,206*a,68,a<.25?H:M)+label(160,85,round(a*100)+'%',a>.6?D:W)+arrow(50,25,105+154*b,25)
+ case 'nano':{let r=6+16*u,n=round(260/(2*r+4));return grid(n,Math.floor(116/(2*r+1)),(i,j)=>ball(30+(i+.5)*260/n,28+r+j*(2*r+1),r,M))+rect(30,148,260*a,4,G)}
+ case 'shell':return dot(160,79,1.65*v,M,.65)+ball(160,79,1.65*p,G)+dim(160+1.65*p,160+1.65*v,79)
+ case 'rods':return metal(160-x*.6,80-p*.6,1.2*x,1.2*p,M)+dim(160-x*.6,160+x*.6,129)
+ case 'tie':return metal(49,80-35*sqrt(a),222,70*sqrt(a),M)+arrow(49,80,45-35*u,80)+arrow(271,80,275+35*u,80)
+ case 'mass':{let t=110*Math.cbrt(u);return metal(160-t/2,133-t,t,t,B)+grid(6,6,(i,j)=>dot(160-t/2+t*(i+.5)/6,133-(j+.5)*t/6,4*u**.33,G,.3+.7*b))+ln(63,135,257,135,W)}
+ case 'lathe':return metal(32,57,149,66)+metal(181,67,100,46)+metal(17,39,30,102,S)+path('M172 32H250V48L181 67Z',G,1,G)+path('M180 63q-28 -4 -21 -21t-14 -20',M,1+6*a)+arrow(270,20,250-83*b,20)+ln(65,90+27*sin(19*u),166,90+27*sin(19*u),W)
+ case 'press':{let y=132-20*x;return tray(75,20,170,114)+rect(79,y,162,132-y,M,0,.27+.72*a)+grid(10,5,(i,j)=>dot(88+16*i,130-j*4*x,2+b,G))+metal(78,y-14,164,14)+metal(142,4,36,y-18)}
+ case 'pressure':return box(107,27,106,106)+metal(107+24*a,27+24*a,106-48*a,106-48*a,M)+many(4,i=>{let c=cos(i*PI/2),s=sin(i*PI/2);return arrow(160+74*c,80+74*s,160+(57-24*a)*c,80+(57-24*a)*s,G,2+2*u)})
+ case 'expand':return box(39,61,140,38)+metal(39,61,140+102*a,38,H)+metal(24,35,15,90)+ln(179,34,179,121,W,1,'3 4')+dim(179,179+102*a,119)
+ case 'echo':return rect(40,30,240,115,B,4,.26)+metal(111,11,98,19)+metal(101,37+97*a,118,6,G)+arrow(143,31,143,36+97*a,M)+arrow(177,36+97*a,177,31,M)
+ case 'mix':return grid(10,5,(i,j,k)=>rect(43+i*24,25+j*20,21,17,k<round(u*50)?M:G))+rect(43,136,237*a,6,W)
+ case 'reuse':return grid(10,2,(i,j,k)=>k<x?rect(42+24*i,73+j*62-51*a,20,51*a,M,2)+rect(42+24*i,73+j*62,20,4,G):'')+ln(42,140,280,140,S)
+ default:throw Error(z)
+ }
+}
+const L=t=>t.split('|')[document.documentElement.lang==='bn'?1:0]||t.split('|')[0],fmt=v=>String(+v.toFixed(4)),unit=k=>L(k[0])+(k[1]?' ('+k[1]+')':''),mid=k=>k[2]+round((k[3]-k[2])*.5/k[4])*k[4];
+// Normalized time drives each process. Only numerical comparisons use axes.
+const stages={},clamp=x=>max(0,min(1,x)),step=(u,l,r)=>clamp((u-l)/(r-l)),wave=(u,i=0)=>sin(2*PI*u+i);
+function lesson(code,index,topic,name,hint,paint){
+ const m={topic,name,hint,paint,art:'process'};
+ (stages[code]??=[])[index]=m
+}
+const cap=(x,y,s,c=W,size=10)=>label(x,y,L(s),c,'middle',size);
+const steel='url(#steel98)',fire='url(#heat98)',water='url(#water98)';
+const defs='<defs>'+[['steel98','#faf0dc','#8593a8','#41445b'],['heat98','#ffea88','#fb7736','#962333'],['water98','#386785','#20485b','#152335']].map(([id,a,b,c])=>'<linearGradient id="'+id+'" x2="0%" y2="100%"><stop stop-color="'+a+'"/><stop offset=".48" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>';
+const bath=(x,y,w,h)=>rect(x,y,w,h,water)+tray(x,y-7,w,h+7);
+const ring=(x,y,r,c,w=1.4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+const spin=(x,y,a,s)=>'<g transform="rotate('+a+' '+x+' '+y+')">'+s+'</g>';
+const grain=(x,y,r,c)=>path('M'+(x-r)+' '+y+'l'+r*.7+' '+(-r)+' '+r+' '+r*.35+' '+r*.3+' '+r+' '+(-r)+' '+r*.5+'Z',c,1,c);
+lesson(315,1,2,'Zinc electroplating|জিঙ্ক ইলেক্ট্রোপ্লেটিং','Zinc dissolves at the positive anode. Zinc ions gain electrons and coat the steel cathode.|ধনাত্মক অ্যানোডে জিঙ্ক দ্রবীভূত হয়। জিঙ্ক আয়ন ইলেকট্রন নিয়ে ইস্পাতের ক্যাথোডে জমে।',u=>
+ bath(24,62,272,68)+path('M65 45V16H255V45',G)+rect(129,5,62,23,S)+cap(160,20,'+   DC   −')+rect(50+10*u,39,30-10*u,81,steel)+rect(239,39,30,81,steel)+rect(239-10*u,62,10*u,58,M)+rect(269,62,10*u,58,M)+many(12,i=>ball(86+138*((i*.271+u)%1),72+i%3*17+wave(u,i)*4,2.8,M))+cap(160,52,'Zn²⁺ + 2e⁻ → Zn',M)+cap(64,149,'Zn  (+)')+cap(247,149,'Steel (−)|ইস্পাত (−)'));
+
+lesson(317,0,5,'From crystal to glass|স্ফটিক থেকে গ্লাস','Melt the crystal first. Cool fast enough to avoid crystallization. Near Tg, structural relaxation slows and the volume curve changes slope.|আগে স্ফটিক গলাও। দ্রুত শীতল করলে পুনরায় স্ফটিক গঠন এড়ানো যায়। Tg-এর কাছে বিন্যাস বদল ধীর হয় ও আয়তন রেখার ঢাল বদলায়।',u=>{
+ const t=u<.5?2*u:2-2*u,liquid=u>=.35,dis=step(u,.31,.39),x=22+125*t,y=liquid?(t>.4?102-65*t:84-20*t):118-22*t;
+ return path('M22 14V127H156',S)+path('M22 118L109.5 102.6V56.5L147 37',G)+path('M147 37L72 76L22 84',M)+ln(72,76,72,127,M,1,'3 3')+cap(72,140,'Tg',M)+cap(110,140,'Tm',G)+cap(149,140,'T')+cap(17,11,'V')+ball(x,y,4,W)+box(177,19,132,107)+grid(6,5,(i,j,k)=>{let q=min(u,.8);return ball(191+20*i+dis*(6*sin(k*8)+3*wave(q*5,k)),33+19*j+dis*(6*cos(k*7)+3*wave(q*4,k)),5,liquid?t>.4?H:M:G)})+cap(242,143,!liquid?'Crystal|স্ফটিক':u<.5?'Melt|গলন':t>.4?'Cooling liquid|শীতল তরল':'Glass|গ্লাস',M)
+});
+
+lesson(321,1,1,'Crosslinked polymer|ক্রসলিংকড পলিমার','Covalent bridges join neighboring chains. Watch the links restrict relative sliding.|সমযোজী সেতু পাশের শৃঙ্খলগুলোকে যুক্ত করে। বন্ধন বাড়লে শৃঙ্খলের আপেক্ষিক সরে যাওয়া কমে।',u=>{
+ const pt=(i,j)=>[27+i*19+(1-u)*12*wave(2*u,j*2),26+j*32+6*sin(i*1.1+j)];
+ return grid(3,3,(i,j,k)=>{let a=pt(2+i*4+j%2,j),b=pt(2+i*4+j%2,j+1),f=step(u,k/11,(k+2)/11);return ln(...a,a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1]),G,3)})+grid(15,4,(i,j)=>(i?ln(...pt(i-1,j),...pt(i,j),S,3):'')+ball(...pt(i,j),4,j%2?B:M))+cap(160,151,'Crosslinks|আন্তঃশৃঙ্খল বন্ধন',G)
+});
+lesson(325,0,1,'Blast furnace|ব্লাস্ট ফার্নেস','Ore, coke and flux descend while reducing gas rises. Hot blast enters at the tuyeres. Slag floats above molten iron.|আকরিক, কোক ও ফ্লাক্স নামে। বিজারক গ্যাস ওপরে ওঠে। টুইয়ার দিয়ে গরম বায়ু ঢোকে। গলিত লোহার ওপর স্ল্যাগ ভাসে।',u=>
+ path('M131 9L102 94L117 123V151H203V123L218 94L189 9',S,6,'#451f24')+many(11,i=>{let y=13+(i+u)*8,w=22+.31*y;return rect(160-w,y,w*2,6,[H,'#24232b',G][i%3])})+rect(120,123,80,9,G)+rect(120,132,80,16,fire)+many(2,i=>{let k=2*i-1;return arrow(160+k*92,110,160+k*32,110,M,3)+many(9,j=>ball(160+k*(26+7*sin(j)),110-100*((u*2+j/9)%1),2,M))})+many(6,i=>grain(142+i*7,3+11*((i/6+u*3)%1),3,G))+ln(84,27,122,27,G)+cap(45,29,'Charge|কাঁচামাল')+cap(43,75,'Fe₂O₃ → Fe',H)+cap(52,100,'Hot blast|গরম বায়ু',M)+cap(263,46,'CO ↑',M)+ln(201,126,227,126,G,4)+cap(255,129,'Slag|স্ল্যাগ',G)+ln(201,143,227,147,H,4)+cap(264,150,'Iron|লোহা',H));
+lesson(327,1,3,'Pitting corrosion|পিটিং ক্ষয়','Local film breakdown exposes metal. An acidic chloride-rich pit can deepen beneath a small opening.|সুরক্ষা স্তর স্থানীয়ভাবে ভাঙে। ক্লোরাইডসমৃদ্ধ অম্লীয় গর্ত সরু মুখের নিচে গভীর হতে পারে।',u=>
+ rect(16,19,288,51,water)+rect(16,70,288,75,steel)+rect(16,66,134,4,M)+rect(170,66,134,4,M)+path('M150 68Q'+(160-77*u)+' '+(70+64*u)+' 160 '+(72+65*u)+'Q'+(160+73*u)+' '+(70+64*u)+' 170 68',H,1,'#501c2c')+many(7,i=>dot(154+12*sin(i),35+(30+50*u)*((u+i/7)%1),2,G))+cap(160,30,'Cl⁻ ↓',G)+cap(77,53,'Passive film|নিষ্ক্রিয় স্তর',M)+cap(239,111,'Fe → Fe²⁺ + 2e⁻',D));
+lesson(327,2,3,'Hydrogen embrittlement|হাইড্রোজেন ভঙ্গুরতা','Hydrogen migrates toward stressed regions. Under tension, a crack can advance with little plastic deformation.|হাইড্রোজেন উচ্চ পীড়নের অঞ্চলে জমে। টানে সামান্য স্থায়ী বিকৃতিতেই ফাটল বাড়তে পারে।',u=>{
+ const x=98+116*step(u,.35,1);
+ return grid(16,6,(i,j)=>ball(26+18*i,35+18*j,6,S))+path('M16 68L65 77L'+x+' 80L65 84L16 93',H,1.4,D)+many(15,i=>{let f=step(u,i*.018,.7+i*.018);return ball((286-i*8)*(1-f)+(x+6+i%5*6)*f,80+(1-f)*50*sin(i*7)+11*cos(i),2.3,M)})+arrow(160,29,160,6)+arrow(160,131,160,154)+cap(256,16,'H',M)+cap(55,148,'Crack tip|ফাটলের অগ্রভাগ',H)
+});
+
+
+lesson(465,0,3,'Nucleation from supersaturation|অতিসম্পৃক্ত দ্রবণে নিউক্লিয়েশন','Small clusters tend to dissolve. Once an embryo exceeds the critical radius, growth is favored.|ছোট গুচ্ছ ভেঙে যেতে পারে। সংকট ব্যাসার্ধ পেরোলে কণার বৃদ্ধি অনুকূল হয়।',u=>
+ bath(14,18,292,110)+many(54,i=>{let f=i<33?step(u,i/68,.52+i/69):0;return dot((1-f)*(28+i*73%261+6*wave(u,i))+f*(218+5*sqrt(i)*cos(i*2.4)),(1-f)*(28+i*31%89+5*cos(i+u*9))+f*(72+5*sqrt(i)*sin(i*2.4)),2+2*f,i<33?G:M)})+ring(218,72,17,W)+many(8,i=>ball(86+(6+38*u)*sin(i),72+(6+38*u)*cos(i),3,M))+cap(83,147,'Dissolution|গুচ্ছ ভাঙন')+cap(220,147,'r* · '+L('Critical radius|সংকট ব্যাসার্ধ'),G));
+lesson(421,0,4,'Alloy selection · equal volume|সমান আয়তনে সংকর ধাতু বাছাই','Fill three identical billets. Compare mass for a lightweight design, then check stiffness, strength and cost separately.|সমান আয়তনের তিনটি বিলেটের ভর তুলনা করো। হালকা নকশার জন্য দৃঢ়তা, শক্তি ও খরচ আলাদাভাবে যাচাই করো।',u=>
+ many(3,i=>{let x=60+i*100,h=68*u,c=[B,V,steel][i];return cap(x,16,['Al alloy|অ্যালুমিনিয়াম','Ti alloy|টাইটানিয়াম','Steel|ইস্পাত'][i])+box(x-25,29,50,68)+rect(x-25,97-h,50,h,c,1)+rect(x-21,97-h,5,h,W,1,.3)+metal(x-38,99,76,12,S)+rect(x-34,109,68,25,'#10222b')+cap(x,126,round([270,450,785][i]*u)+' g',M,12)})+cap(160,150,'V = '+round(100*u)+' cm³',G));
+lesson(421,1,5,'Sandwich panel design|স্যান্ডউইচ প্যানেল নকশা','Under the same central load, separating the stiff skins with a bonded light core increases bending stiffness. Deflections are illustrative.|একই ভারে হালকা কোর দিয়ে শক্ত বাইরের স্তর দুটি দূরে রাখলে বাঁক প্রতিরোধ বাড়ে। বিকৃতি উদাহরণমাত্র।',u=>
+ many(2,i=>{let x=12+158*i,y=80,d=u*(i?9:35);const arc=off=>'M'+x+' '+(y+off)+'q68 '+2*d+' 136 0';return many(2,j=>path('M'+(x+136*j)+' 90l-8 14h16Z',S,1,steel))+path(arc(0),steel,6)+(i?path(arc(-12),G,19)+many(12,j=>ln(x+11*j+5,76+d*sin(PI*(j+.5)/12),x+11*j+8,60+d*sin(PI*(j+.5)/12),D,1))+path(arc(-24),steel,6):'')+arrow(x+68,13,x+68,70-24*i+d,H,2+u*2)+cap(x+68,145,i?'Sandwich|স্যান্ডউইচ':'Thin sheet|পাতলা পাত',i?M:G)}));
+lesson(423,0,6,'Ball milling|বল মিলিং','A rotating drum lifts the grinding balls. Impacts and abrasion break brittle powder into smaller particles.|ঘূর্ণমান ড্রাম বলগুলো ওপরে তোলে। আঘাত ও ঘর্ষণে ভঙ্গুর গুঁড়া সূক্ষ্ম হয়।',u=>
+ dot(87,78,64,steel)+dot(87,78,57,D)+spin(87,78,-520*u,many(10,i=>spin(87,78,i*36,rect(84,21,7,9,S))))+many(7,i=>{let t=(u*2+i/7)%1,a=PI*(.65-t*1.42),q=step(t,.59,1);return ball(t<.59?87+45*cos(a):124-57*q, t<.59?78+45*sin(a):53+68*q*q,8,steel)})+many(35,i=>grain(53+(i*31%67),112+i%4*4+4*wave(5*u,i),3,G))+arrow(161,80,188,80)+many(10+round(u*38),i=>grain(206+i*43%92+4*sin(i*9),36+i*29%74+4*cos(i*7),7-5*u,G))+cap(246,139,'Powder|গুঁড়া',G));
+lesson(423,2,6,'Sintering & vitrification|সিন্টারিং ও ভিট্রিফিকেশন','Metal particles form necks by diffusion. In a glass-forming ceramic, a viscous liquid fills pores and cools into glass. Ordinary metal sintering need not form glass.|ধাতব কণায় ব্যাপন সংযোগ তৈরি করে। কাচ গঠনকারী সিরামিকে সান্দ্র তরল ছিদ্র ভরে ঠান্ডায় কাচ হয়। সাধারণ ধাতব সিন্টারিংয়ে কাচ তৈরি আবশ্যক নয়।',u=>
+ many(2,j=>{let x=82+155*j,d=34-8*u;return (j?rect(x-44,119-85*u,88,85*u,u>.85?M:H,13,.7):'')+grid(3,3,(i,k)=>{let a=x+(i-1)*d,b=76+(k-1)*d;return (i<2?ln(a,b,a+d,b,j?H:G,1+19*u):'')+(k<2?ln(a,b,a,b+d,j?H:G,1+19*u):'')+ball(a,b,14,j?V:steel)})+cap(x,146,j?'Glass phase|কাচ দশা':'Metal necks|ধাতব সংযোগ',j?M:G)}));
+lesson(425,0,1,'Diamond anvil cell|ডায়মন্ড অ্যানভিল সেল','Opposed diamond tips squeeze a sample inside a gasket. The small contact area concentrates pressure.|দুটি হীরার অগ্রভাগ গ্যাসকেটের ভেতর নমুনাকে চাপ দেয়। ক্ষুদ্র স্পর্শক্ষেত্রে চাপ কেন্দ্রীভূত হয়।',u=>
+ many(2,i=>spin(160,80,i*180,'<g transform="translate(0 '+13*u+')">'+path('M88 18H232L184 61H136Z',B,2,'#467690')+path('M88 18L160 61L232 18M136 61L160 18L184 61',M,1)+rect(82,5,156,13,steel)+'</g>'))+rect(129,61+13*u,62,38-26*u,fire)+many(2,i=>rect(70+121*i,61+13*u,59,38-26*u,steel))+arrow(48,16,48,51+13*u)+arrow(48,144,48,109-13*u)+cap(267,43,'Diamond|হীরা',M)+cap(274,84,'Gasket|গ্যাসকেট')+cap(264,128,'P = F/A',G));
+lesson(425,1,2,'Thermal shock|তাপীয় আঘাত','Rapid cooling contracts the surface while the core remains hot. Tensile stress can crack a brittle tile.|দ্রুত শীতল হলে পৃষ্ঠ সংকুচিত হয় কিন্তু ভেতর গরম থাকে। টান থেকে ভঙ্গুর টালিতে ফাটল ধরতে পারে।',u=>
+ rect(36,42,248,85,fire)+many(9,i=>rect(36,42+i*4,248,5,B,0,clamp(2*u-i/6)))+many(10,i=>arrow(48+25*i,6+14*((3*u+i*.4)%1),48+25*i,35,M))+many(4,i=>path('M'+(64+61*i)+' 42l-6 14 10 13 -8 22',D,2,'none',(49+i*5)*step(u,.28+.08*i,1)+' 100'))+cap(160,111,'Hot core|উত্তপ্ত কেন্দ্র',D)+cap(160,148,'Surface tensile stress|পৃষ্ঠে টানজনিত পীড়ন',M));
+lesson(471,0,2,'Dye penetrant inspection|রঞ্জক দিয়ে ত্রুটি শনাক্তকরণ','Dye enters a surface-breaking crack. Wipe off excess dye and apply developer to draw a visible indication.|পৃষ্ঠের খোলা ফাটলে রঞ্জক ঢোকে। অতিরিক্ত রঞ্জক মুছে ডেভেলপার দিলে দাগ ফুটে ওঠে।',u=>{
+ let f=step(u,.35,.65),g=step(u,.64,.86);
+ return rect(17,64,286,69,steel)+path('M151 64L168 84L158 95L173 119',D,5)+path('M151 64L168 84L158 95L173 119','#ff4267',3,'none',75*step(u,0,.42)+' 100')+rect(17+286*f,56,286*(1-f),8,'#f53b66')+(u>.35&&u<.65?rect(4+286*f,37,28,27,W):'')+rect(17,55,286*g,9,W)+rect(151-26*g,55,52*g,9,'#ff265d',3,g)+cap(160,23,u<.35?'Penetrant|রঞ্জক':u<.65?'Wipe|মুছে ফেলো':'Developer|ডেভেলপার',G)+cap(160,149,'Cross section|প্রস্থচ্ছেদ')
+});
+lesson(471,1,3,'Magnetic flux leakage|চৌম্বক ফ্লাক্স লিকেজ','A transverse flaw diverts magnetic flux out of steel. Magnetic particles gather at the leakage field.|আড়াআড়ি ত্রুটিতে ইস্পাতের বাইরে ফ্লাক্স ছড়িয়ে পড়ে। সেখানে চৌম্বক কণা জমে।',u=>
+ rect(16,69,288,70,steel)+path('M154 68L160 114L166 68',D,1,D)+many(5,i=>path('M32 '+(81+i*9)+'H116C139 '+(81+i*9)+' 131 '+(16+i*6)+' 160 '+(16+i*6)+'S181 '+(81+i*9)+' 204 '+(81+i*9)+'H287',M,1.5))+many(40,i=>dot(24+(i*73%270)*(1-u)+u*(136+14*sin(i)),55+8*cos(i),2,G))+cap(34,126,'N',D,16)+cap(284,126,'S',D,16));
+lesson(473,0,3,'Sorting mixed scrap|মিশ্র স্ক্র্যাপ বাছাই','A magnetic separator lifts ferrous pieces. Nonmagnetic scrap continues into a separate bin.|চুম্বক লৌহজাত টুকরো তোলে। অচৌম্বক স্ক্র্যাপ আলাদা পাত্রে যায়।',u=>
+ rect(12,80,134,12,steel)+rect(102,14,116,19,H)+cap(160,27,'Magnet|চুম্বক',D)+tray(142,108,61,26)+tray(231,108,64,26)+many(12,i=>{let f=step(u,i*.047,.46+i*.047),j=i%2;return grain(23+118*min(1,f*2)+step(f,.5,1)*(j?115:30)+i%4*5,72-(j?39*sin(PI*step(f,.34,.93)):0)+step(f,.82,1)*(52-i%3*7),5,j?B:G)})+cap(172,149,'Al',G)+cap(264,149,'Fe',B));
+lesson(473,1,6,'Aluminium recycling|অ্যালুমিনিয়াম পুনর্গলন','Sorted aluminium scrap melts, then solidifies in a mould as a new billet. Dross is separated before pouring.|বাছাই করা অ্যালুমিনিয়াম গলে ছাঁচে জমে নতুন বিলেট হয়। ঢালার আগে ড্রস সরানো হয়।',u=>
+ many(10,i=>grain(28+i%3*13+63*step(u,0,.3),35+i*6+30*step(u,0,.3),5,steel))+tray(79,53,89,71)+rect(82,121-51*step(u,.1,.44)*(1-step(u,.55,.91)),83,51*step(u,.1,.44)*(1-step(u,.55,.91)),fire)+(u>.48&&u<.87?path('M157 85Q221 34 245 117',G,5):'')+tray(205,85,95,42)+rect(208,124-31*step(u,.5,.88),89,31*step(u,.5,.88),u>.9?steel:fire)+cap(40,147,'Scrap|স্ক্র্যাপ')+cap(123,147,'Melt|গলন',G)+cap(251,147,'Billet|বিলেট',M));
+lesson(475,0,1,'Froth flotation|ফেনা ভাসন','Hydrophobic mineral grains attach to rising air bubbles. Water-wet gangue largely remains in the slurry.|জলবিমুখ খনিজ বায়ুবুদবুদে লেগে ওপরে ওঠে। জলসিক্ত বর্জ্য প্রধানত স্লারিতে থাকে।',u=>
+ bath(25,42,192,98)+many(35,i=>grain(36+i*53%170,118+12*sin(i+u*4),3,S))+many(22,i=>{let t=(i/22+u)%1,x=42+i*17%150+6*sin(t*8+i),y=128-100*t;return ring(x,y,5+t*3,M)+grain(x+5,y-4,2.6,G)})+many(14,i=>dot(34+i*14,34+3*sin(i+u*9),8,W,.4))+tray(238,73,65,54)+many(7,i=>{let t=(i/7+u*2)%1;return grain(205+70*t,33+86*t*t,4,G)})+cap(115,16,'Froth|ফেনা',M)+cap(269,146,'Concentrate|ঘনীভূত আকরিক',G,9));
+lesson(475,1,2,'Solvent extraction|দ্রাবক নিষ্কাশন','Mix two immiscible phases to transfer metal into the organic extractant. Let the lighter organic layer separate.|দুটি অমিশ্রণীয় দশা মেশালে ধাতু জৈব নিষ্কাশকে যায়। স্থির রাখলে হালকা জৈব স্তর আলাদা হয়।',u=>{
+ let mix=sin(PI*u)**2;
+ return bath(60,29,195,112)+rect(62,29,191,52,G,0,.63)+rect(155,5,7,99,steel)+rect(159-43*abs(cos(23*u)),96,86*abs(cos(23*u)),7,steel)+many(55,i=>ball(77+i*61%158+11*mix*sin(i+u*26),105+17*cos(i)-53*step(u,.17,.92)+mix*27*sin(i+u*21),2.5,M))+cap(29,55,'Org',G)+cap(29,114,'Aq',B)+cap(284,80,u<.58?'Mix|মিশ্রণ':'Settle|বিভাজন')
+});
+lesson(315,2,2,'Anodic vs cathodic protection|অ্যানোডিক ও ক্যাথোডিক সুরক্ষা','Left, controlled potential keeps a passivating alloy in its passive range. Right, sacrificial zinc feeds electrons to steel.|বামে নিয়ন্ত্রিত বিভবে সংকর ধাতুতে নিষ্ক্রিয় স্তর থাকে। ডানে ক্ষয়শীল জিঙ্ক ইস্পাতকে ইলেকট্রন দেয়।',u=>
+ bath(9,56,139,83)+bath(172,56,139,83)+path('M28 76V19H124V76M76 19V65M204 66V19H280V66',G)+rect(42,7,68,24,S)+cap(76,23,'E control|বিভব নিয়ন্ত্রণ')+rect(23,65,10,43,steel)+rect(119,65,10,43,steel)+rect(55,60,42,48,M)+rect(56+4*u,61+4*u,40-8*u,46-8*u,steel)+cap(106,48,'Ref')+rect(187+13*u,64,34-26*u,44,steel)+rect(261,64,38,44,steel)+many(6,i=>{let d=((u*2+i/6)%1)*166;return ball(204+min(76,max(0,d-45)),19+max(0,45-d,d-121),2.2,M)})+cap(242,12,'e⁻ →',M)+cap(204,120,'Zn')+cap(280,120,'Fe')+cap(77,122,'Passive film|নিষ্ক্রিয় স্তর',M,9)+cap(218,133,'Sacrificial anode|ক্ষয়শীল অ্যানোড',G,8));
+lesson(321,0,7,'Fibre reinforcement under tension|টানে ফাইবারের শক্তিবৃদ্ধি','Compare equal tensile loads. Bonded continuous fibres carry much of the axial load and bridge matrix cracks. The benefit depends on alignment and bonding.|একই টানে তুলনা করো। ভালোভাবে যুক্ত লম্বালম্বি ফাইবার ভারের বড় অংশ নেয় ও ফাটল জুড়ে রাখে। ফল নির্ভর করে দিক ও বন্ধনের ওপর।',u=>
+ many(2,j=>{let y=44+j*73,a=j?5*u:18*u,g=j?3*step(u,.65,1):22*step(u,.44,.82),l=74-a,r=246+a;
+ return cap(160,y-23,j?'Continuous fibres|অবিচ্ছিন্ন ফাইবার':'Matrix alone|শুধু ম্যাট্রিক্স',j?M:W)+rect(l,y-16,r-l,32,water)+many(2,k=>rect(k?r:l-13,y-20,13,40,steel))+many(2,k=>arrow(k?r+14:l-14,y,k?r+25+22*u:l-25-22*u,y,H,1+2*u))+(g?path('M'+(160-g)+' '+(y-16)+'l-5 10 7 10 -4 12h'+(2*g)+'l4 -12 -7 -10 5 -10Z',H,1,D):'')+(j?many(6,i=>ln(l,y-12+5*i,r,y-12+5*i,'hsl('+(165-120*u)+' 86% 68%)',2.2)):'')}));
+lesson(329,0,7,'Diffusion across an interface|সীমান্ত পেরিয়ে ভর পরিবহন','Remove the divider. Random molecular motion creates net transfer from high to low concentration until the mixture approaches uniformity.|বিভাজক সরাও। অণুর এলোমেলো গতিতে বেশি ঘনত্ব থেকে কম ঘনত্বের দিকে নিট ভর পরিবহন হয়।',u=>{
+ const mix=1-exp(-3.5*u);
+ return bath(15,30,290,105)+rect(17,31,143,101,'#26ded4',0,.27-.14*mix)+rect(160,31,143,101,'#26ded4',0,.13*mix)+many(135,i=>{
+ let x=9+i*71%130+mix*(142*sin(i*3.78)+110*sin(i*1.23))+6*wave(6*u,i),y=49+i*31%69+7*wave(4*u,i*7);
+ return dot(23+275-abs(((x+550)%550)-275),y,1.5+i%3*.5,M,.8)})+rect(158,30,4,105*max(0,1-6*u),steel)+cap(160,20,'Mass transfer|ভর পরিবহন',M)+cap(160,151,'J = −D ∇c',G)
+});
+lesson(329,2,2,'Heat through a metal fin|ধাতব ফিনে তাপ পরিবহন','A hot base warms a metal fin by conduction. Moving air carries energy away by convection. Colours represent relative temperature.|গরম ভিত্তি থেকে পরিবহনে ধাতব ফিন গরম হয়। প্রবাহিত বাতাস পরিচলনে তাপ সরায়। রং আপেক্ষিক তাপমাত্রা দেখায়।',u=>
+ rect(23,27,32,107,fire)+many(3,k=>many(89,i=>rect(54+2.55*i,42+k*34,2.7,10,'hsl('+(205-199*exp(-i/(5+65*u)))+' 83% 60%)',0)))+many(44,i=>{let x=(u*2+i*.618)%1;return ln(60+234*x,32+34*(i%4)+4*sin(x*10+i),65+234*x,32+34*(i%4)+4*sin(x*10+i),x<u*.86?G:B,1.6)})+cap(155,16,'Airflow →|বায়ুপ্রবাহ →',B)+cap(45,150,'Hot base|উত্তপ্ত ভিত্তি',H)+cap(208,150,'Conduction →|পরিবহন →',G));
+lesson(415,1,4,'DFT · charge redistribution|DFT · চার্জের পুনর্বিন্যাস','Bring two hydrogen atoms together. Electron density builds between the nuclei as the bonding orbital forms. This is an illustrative density map.|দুটি হাইড্রোজেন পরমাণু কাছে আনো। বন্ধন অরবিটাল গঠনের সময় নিউক্লিয়াসের মাঝে ইলেকট্রন ঘনত্ব বাড়ে। এটি ধারণাচিত্র।',u=>{
+ const d=84-63*u;
+ return '<defs><radialGradient id="cloud99"><stop stop-color="#fffce1"/><stop offset=".23" stop-color="#ffd68a" stop-opacity=".93"/><stop offset=".6" stop-color="#df647a" stop-opacity=".54"/><stop offset="1" stop-color="#602379" stop-opacity="0"/></radialGradient></defs>'+many(2,i=>dot(160+(i?d:-d),77,71,'url(#cloud99)'))+dot(160,77,43,'url(#cloud99)',u**4)+many(5,k=>{let r=13+10*k;return many(2,j=>{let x=160+(j?d:-d);if(d>=r)return ring(x,77,r,G,.5);let h=sqrt(r*r-d*d);return path('M160 '+(77-h)+'A'+r+' '+r+' 0 1 '+j+' 160 '+(77+h),G,.6)})})+many(2,i=>ball(160+(i?d:-d),77,5,M))+cap(160,153,u>.84?'H₂ · σ₁ₛ':'H   +   H',W,13)
+});
+const planes99=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[1,0,0],[0,1,0],[0,1,1],[1,0,1]],[[1,0,0],[0,1,0],[0,0,1]]];
+lesson(121,2,3,'3D Miller indices|ত্রিমাত্রিক মিলার সূচক','Choose a plane and drag to rotate the unit cell. A zero index means the plane is parallel to that axis.|তল বেছে নিয়ে ঘনকটি টেনে ঘোরাও। শূন্য সূচক মানে তলটি সেই অক্ষের সমান্তরাল।',(u,k=0)=>{
+ const a=u*2*PI+.62,project=([x,y,z])=>{x-=.5;y-=.5;z-=.5;return [157+82*(x*cos(a)-y*sin(a)),80+33*(x*sin(a)+y*cos(a))-74*z]};
+ const pts=Array.from({length:8},(_,i)=>project([i&1,i>>1&1,i>>2&1]));
+ return many(8,i=>many(3,j=>i&(1<<j)?'':ln(...pts[i],...pts[i|1<<j],S,1.4)))+path('M'+planes99[k].map(v=>project(v).join(' ')).join('L')+'Z',M,2,'#54eccb66')+many(8,i=>ball(...pts[i],3.5,G))+many(3,i=>{let v=[0,0,0];v[i]=1.16;let [x,y]=project(v);return ln(...pts[0],...project(v),[H,B,G][i],1.8)+cap(x+(i===2?8:0),min(156,max(10,y+(i===2?-3:-5))),'xyz'[i],[H,B,G][i])})+cap(40,32,['(100)','(110)','(111)'][k],M,14)
+});
+lesson(323,2,2,'Austenite transformations|অস্টেনাইটের রূপান্তর','Choose a cooling path. Slow cooling produces lamellar pearlite in eutectoid steel. An intermediate hold favours bainite. Rapid quenching below Ms produces martensite.|ইউটেকটয়েড ইস্পাত ধীরে ঠান্ডা করলে স্তরযুক্ত পার্লাইট, মধ্যবর্তী তাপমাত্রায় ধরে রাখলে বেইনাইট ও দ্রুত Ms-এর নিচে নামালে মার্টেনসাইট গঠিত হয়।',(u,k=0)=>{
+ let f=step(u,[.16,.30,.46][k],.94);
+ return cap(160,14,['Slow cooling|ধীরে শীতলীকরণ','Isothermal hold|স্থির তাপমাত্রা','Quench|দ্রুত শীতলীকরণ'][k],G)+grid(7,3,(i,j,n)=>{
+ let x=34+42*i,y=41+39*j,t=clamp(f*2.2-(n*17%21)/17);
+ const corner=(h,v)=>[13+42*h+(h>0&&h<7?9*sin(h*81+v*29):0),21.5+39*v+(v>0&&v<3?8*cos(h*7+v*12):0)];
+ const border='M'+[corner(i,j),corner(i+1,j),corner(i+1,j+1),corner(i,j+1)].map(pt=>pt.join(' ')).join('L')+'Z';
+ return '<defs><clipPath id="grain'+n+'"><path d="'+border+'"/></clipPath></defs><g clip-path="url(#grain'+n+')">'+rect(x-32,y-32,64,64,['#764656','#573349','#955967'][n%3])+'<g opacity="'+t+'">'+rect(x-32,y-32,64,64,'#364557')+spin(x,y,n*47,k===0?many(12,l=>ln(x-32,y-27+l*5,x+32,y-27+l*5,G,2.3)):k===1?many(7,l=>path('M'+(x-22)+' '+(y+l*5)+'l42 -28 -38 29Z',M,1,M)):many(14,l=>spin(x,y,(l%3)*52+13*sin(l*n+2),path('M'+(x-27+7*sin(l*5+n))+' '+(y+17*sin(l*7+n))+'l46 -5 -30 7Z',B,.55,l%3?W:'#9fc2d6'))))+'</g></g>'+path(border,'#261626',.9)
+ })+cap(160,155,'γ → '+L(['Pearlite|পার্লাইট','Bainite|বেইনাইট','Martensite|মার্টেনসাইট'][k]),M)
+});
+lesson(425,2,2,'Turbine blade cooling|টারবাইন ব্লেড শীতলীকরণ','Follow compressor air through serpentine passages. Small outlets form a protective cooling film along the blade surface.|কম্প্রেসরের বাতাস আঁকাবাঁকা পথ ধরে এগোয়। ছোট ছিদ্র দিয়ে বেরিয়ে ব্লেডের গায়ে শীতল বায়ুর স্তর গড়ে তোলে।',u=>{
+ const route='M131 149V40Q131 22 146 22T161 40V104Q161 117 177 117T193 104V31';
+ return many(14,i=>{let t=(u*2+i*.17)%1;return ln(83+i%3*7,20+97*t,80+i%3*7,29+97*t,H,2)})+path('M108 10Q96 63 110 128H220Q198 75 211 10Z',G,2,steel)+rect(98,125,135,10,steel)+rect(114,135,101,13,steel)+path(route,D,16)+path(route,B,9)+path(route,M,4,'none','3 10').replace('<path ','<path stroke-dashoffset="'+(-130*u)+'" ')+many(5,i=>{let y=36+17*i;return ln(131,y,104,y-7,B,3)+dot(104,y-7,2,M)+dot(101-5*sin(PI*u),y-7-17*((u*4+i*.2)%1),2,M)})+cap(41,66,'Hot gas|গরম গ্যাস',H)+cap(265,42,'Air ↑|বায়ু ↑',B)+arrow(245,47,199,47,B)+cap(55,145,'Film|বায়ুস্তর',M)+arrow(58,132,96,112,M)
+});
+lesson(471,2,4,'Find the hidden crack|লুকানো ফাটল খোঁজো','Drag the probe across the plate. Look for an echo before the back wall. Reveal the section to verify the crack location.|প্রোব টেনে পাত স্ক্যান করো। তলদেশের প্রতিধ্বনির আগে আরেকটি সংকেত খোঁজো। প্রস্থচ্ছেদ খুলে ফাটলের অবস্থান মিলিয়ে দেখো।',(u,k=0,target=.72)=>{
+ let x=36+248*u,c=36+248*target,a=clamp(1-abs(x-c)/20);
+ return rect(16,47,288,55,steel)+rect(14,44,292,4,M)+rect(x-15,22,30,22,water)+rect(x-11,18,22,7,steel)+path('M'+x+' 19q0 -12 20 -12h'+(294-x),S,3)+path('M'+(x-5)+' 48l-8 53h26l-8 -53Z',M,.7,'#7affdf55')+(k?path('M'+(c-14)+' 75l8 -5 9 2 10 -6',D,3):'')+path('M16 149H34L37 118L40 149H148L152 '+(149-31*a)+'L156 149H275L279 '+(117+25*a)+'L283 149H305',M,1.6)+cap(46,113,'0',G)+cap(270,113,'50 mm',G)+cap(153,113,a>.3?'22 mm':'-',H)
+});
+
+for(const [code,list] of Object.entries(stages)){
+ catalog[code]??=[];
+ list.forEach((m,i)=>catalog[code][i]=m);
+ if(code==='325')catalog[code].length=1;
+}
+
+const studioModels=[
+[225,4,'Slip by dislocation motion|ডিসলোকেশনের মাধ্যমে স্লিপ','Move the dislocation across the slip plane. Only a small region rearranges at a time, leaving a permanent offset.|স্লিপ তল ধরে ডিসলোকেশন সরাও। অল্প কিছু পরমাণু একবারে স্থান বদলায় এবং স্থায়ী সরণ তৈরি হয়।'],
+[311,4,'Inside a casting|ঢালাইয়ের ভেতরে','Follow the melt into the mould. The riser feeds the shrinking casting and the last liquid leaves a cavity in the riser.|ছাঁচে তরল ধাতুর প্রবাহ দেখো। সংকোচন পূরণে রাইজার ধাতু সরবরাহ করে এবং শেষে রাইজারে গহ্বর থাকে।'],
+[313,6,'Magnetic domains|চৌম্বক ডোমেইন','Increase the field. Favourably aligned domains grow, then the remaining moments rotate toward the field.|ক্ষেত্র বাড়াও। অনুকূল ডোমেইন বড় হয়, এরপর বাকি চৌম্বক ভ্রামক ক্ষেত্রের দিকে ঘোরে।'],
+[317,5,'Glass fracture|কাচের ভাঙন','Compare two panes after a fracture starts. Stored stress in tempered glass drives extensive branching.|ফাটল শুরুর পর দুই ধরনের কাচ তুলনা করো। টেম্পার্ড কাচের সঞ্চিত পীড়ন ফাটলের বহু শাখা তৈরি করে।'],
+[325,3,'Basic oxygen furnace|বেসিক অক্সিজেন ফার্নেস','Lower the lance and follow the oxygen jets. Dissolved carbon reacts to form rising gas, while slag collects above the metal.|ল্যান্স নামিয়ে অক্সিজেনের প্রবাহ দেখো। দ্রবীভূত কার্বন বিক্রিয়ায় গ্যাস তৈরি করে। ধাতুর ওপরে স্ল্যাগ জমে।'],
+[327,2,'Galvanic corrosion|গ্যালভানিক ক্ষয়','In dilute non-oxidizing acid, iron dissolves and electrons travel through the wire to copper, where hydrogen bubbles form.|পাতলা অজারক অ্যাসিডে লোহা দ্রবীভূত হয়। ইলেকট্রন তার দিয়ে তামায় পৌঁছালে সেখানে হাইড্রোজেন বুদবুদ তৈরি হয়।'],
+[411,3,'Virtual SEM|ভার্চুয়াল SEM','Zoom in on simulated powder and adjust the focus until the small particles appear sharp. The scale is relative.|কৃত্রিম পাউডার নমুনা জুম করে ফোকাস বদলাও। ছোট কণাগুলোর কিনারা স্পষ্ট করো। বিবর্ধন আপেক্ষিক।'],
+[413,5,'Follow the weld pool|ওয়েল্ড পুলের গতিপথ','Move the torch. A molten pool follows the arc, leaving a solid bead and a heat-affected zone on both sides.|টর্চ সরাও। আর্কের সঙ্গে গলিত পুল এগিয়ে যায়। পেছনে জমাট জোড় আর দুই পাশে তাপপ্রভাবিত অঞ্চল থাকে।'],
+[461,1,'Light to charge|আলো থেকে চার্জ','Compare photon energies. Above the gap, absorbed photons create electron–hole pairs that the junction separates. Sub-gap light passes through this ideal cell.|ফোটনের শক্তি তুলনা করো। ব্যান্ড গ্যাপের বেশি শক্তির আলো শোষিত হলে ইলেকট্রন ও হোল তৈরি হয়। জাংশন তাদের পৃথক করে।'],
+[463,8,'Targeted drug delivery|লক্ষ্যভিত্তিক ওষুধ সরবরাহ','Follow a carrier as it binds to matching receptors and releases cargo near the cell membrane. This is a simplified delivery pathway.|বাহকটি নির্দিষ্ট রিসেপ্টরে যুক্ত হয়ে কোষের ঝিল্লির কাছে ওষুধ ছাড়ে। এটি সরবরাহের একটি সরলীকৃত পথ।']
+];
+for(const [number,topic,name,hint] of studioModels){
+ catalog[number].push({topic,name,hint,studio:number,art:'studio',paint:()=>''})
+}
+
+function mount(host,models,code){
+ let index=0,timer=0,engine;
+ const q=s=>host.querySelector(s);
+ host.classList.add('bench77');
+ const states=models.map(m=>m.paint?[500]:[mid(m.param),m.art==='rod'?.06:mid(m.xaxis)]);
+ function pause(){cancelAnimationFrame(timer);timer=0;if(q('.run77'))q('.run77').textContent=L('▷ Play|▷ চালাও')}
+ function show(i){
+  engine?.detach();
+  pause();host.removeAttribute('data-paused');index=i;const m=models[i],state=states[i],X=m.xaxis,Y=m.yaxis,P=m.param;
+  const control=(k,j)=>'<label><span>'+L(k[0])+'</span><output></output><input type="range" aria-label="'+unit(k)+'" min="'+k[2]+'" max="'+k[3]+'" step="'+k[4]+'" value="'+fmt(state[j])+'"></label>';
+  const topic=" · "+L("Topic|টপিক")+" "+m.topic;
+  if(m.paint){
+   host.innerHTML='<div class="top77"><span>MI 360 / '+L('Visual lab|ভিজ্যুয়াল ল্যাব')+topic+'</span><button class="back77">'+L('Read topic|টপিক পড়ো')+' '+m.topic+' ↓</button><button class="reset77">'+L('↺ Reset|↺ শুরুতে ফিরি')+'</button></div>'+
+    (models.length===1?'<h3>'+L(m.name)+'</h3>':'<div class="choices77">'+models.map((r,j)=>'<button aria-pressed="'+(i===j)+'">'+(j+1)+' &nbsp; '+L(r.name)+'</button>').join('')+'</div>')+
+    '<p class="hint77">'+L(m.hint)+'</p><div class="process98"><svg viewBox="0 0 320 160" role="img" aria-label="'+L(m.name)+'"></svg></div><div class="sliders77"><label><span>'+L('Progress|অগ্রগতি')+'</span><output></output><input type="range" min="0" max="1000" value="'+state[0]+'"></label><button class="run77"></button></div>';
+   host.querySelectorAll('.choices77 button').forEach((b,j)=>b.onclick=()=>{show(j);q('.choices77 [aria-pressed=true],.run77')?.focus({preventScroll:true})});
+   const slider=q('input'),svg=q('svg'),out=q('output');
+   const key=code+'-'+i;
+   const options={'317-2':['Annealed|অ্যানিলড','Tempered|টেম্পার্ড'],'461-2':['Above gap|গ্যাপের বেশি','Below gap|গ্যাপের কম'],'121-2':['(100)','(110)','(111)'],'323-2':['Pearlite|পার্লাইট','Bainite|বেইনাইট','Martensite|মার্টেনসাইট'],'471-2':['Scan|স্ক্যান','Reveal|প্রস্থচ্ছেদ'] }[key];
+   const probe=key==='471-2',cube=key==='121-2';
+   if(options){
+    const row=document.createElement('div');row.className='modes99';
+    const sync=()=>row.querySelectorAll('button').forEach((button,j)=>button.setAttribute('aria-pressed',j===(state[1]||0)));
+    options.forEach((name,j)=>{let b=document.createElement('button');b.textContent=L(name);b.onclick=()=>{state[1]=j;sync();draw98()};row.append(b)});
+    sync();q('.process98').before(row);
+    if(probe||cube){
+     q('label span').textContent=L(probe?'Probe position|প্রোবের অবস্থান':'Rotation|ঘূর্ণন');
+     svg.style.touchAction='none';svg.style.cursor='grab';
+     let start;
+     const move=e=>{if(!start)return;const r=svg.getBoundingClientRect();slider.value=probe?1000*((e.clientX-r.left)*320/r.width-36)/248:(start.value+1000*(e.clientX-start.x)/r.width+10000)%1000;slider.oninput()};
+     svg.onpointerdown=e=>{start={value:+slider.value,x:e.clientX};svg.setPointerCapture(e.pointerId);move(e)};
+     svg.onpointermove=move;svg.onlostpointercapture=()=>start=null;
+    }
+   }
+   if(probe)state[2]??=.18+.64*Math.random();
+   let screen;
+   if(m.studio){
+    screen=document.createElement('canvas');screen.width=1440;screen.height=720;screen.setAttribute('role','img');screen.setAttribute('aria-label',L(m.name));screen.redraw992=draw98;svg.replaceWith(screen);
+    if(m.studio===411){
+     q('label span').textContent=L('Zoom|বিবর্ধন');
+     const extra=document.createElement('label');extra.innerHTML='<span>'+L('Focus|ফোকাস')+'</span><output></output><input type="range" min="0" max="100">';
+     q('.run77').before(extra);const focus=extra.querySelector('input');focus.value=state[1]??35;
+     focus.oninput=()=>{state[1]=+focus.value;extra.querySelector('output').textContent=focus.value;draw98()};focus.oninput()
+    }
+   }
+   engine??=window.createBench114?.(host);
+   engine?.attach(m,code+'-'+i,screen||svg,slider,L);
+   function draw98(){state[0]=+slider.value;engine?.change(state[0]/1000,state[1]||0,state[2]||0);out.textContent=cube?round(state[0]*.36)+'°':round(state[0]/10)+'%';if(screen){if(m.studio===411)out.textContent=(1+state[0]/250).toFixed(1)+"×";if(!screen.classList.contains("hide114"))window.studio992(screen,m.studio,state[0]/1000,state[1]??0);return}svg.innerHTML=defs+m.paint(state[0]/1000,state[1]||0,state[2])}
+
+   q('.back77').onclick=()=>{pause();const d=document.querySelectorAll('#courseTopics > details')[m.topic-1];if(d){d.open=true;d.querySelector('summary')?.focus({preventScroll:true});d.scrollIntoView({block:'start'})}};
+   slider.oninput=()=>{pause();draw98();host.setAttribute('data-paused','')};
+   q('.reset77').onclick=()=>{pause();slider.value=0;if(m.studio===411){const f=host.querySelectorAll('input')[1];f.value=35;f.oninput()}if(m.studio===317||m.studio===461)q('.modes99 button').click();if(probe){state[2]=.18+.64*Math.random();q('.modes99 button').click()}draw98()};
+   q('.run77').onclick=()=>{
+    if(timer){pause();host.setAttribute('data-paused','');return}
+    const start=performance.now(),from=host.hasAttribute('data-paused')&&state[0]<1000?state[0]:0;let last=-100;
+    host.removeAttribute('data-paused');q('.run77').textContent=L('Ⅱ Pause|Ⅱ থামাও');
+    function tick(now){if(now-last>=32){last=now;slider.value=min(1000,from+max(0,now-start)/9);draw98()}if(state[0]<1000)timer=requestAnimationFrame(tick);else pause()}
+    timer=requestAnimationFrame(tick)
+   };
+   pause();draw98();return
+  }
+  const ref=P[2]+round(.23*(P[3]-P[2])/P[4])*P[4];
+  host.innerHTML='<div class="top77"><span>MI 360 &nbsp; / &nbsp; '+L('Visual lab|ভিজ্যুয়াল ল্যাব')+topic+'</span><button class="reset77">'+L('↺ Reset|↺ শুরুতে ফিরি')+'</button></div>'+
+    (models.length>1?'<div class="choices77">'+models.map((r,j)=>'<button aria-pressed="'+(i===j)+'">'+(j+1)+' &nbsp; '+L(r.name)+'</button>').join('')+'</div>':'<h3>'+L(m.name)+'</h3>')+
+    '<p class="hint77">'+L(m.hint)+'</p><div class="panes77"><div><div class="cap77">'+unit(Y)+'<output class="value77"></output></div><svg class="plot77" role="img" aria-label="'+unit(Y)+' / '+unit(X)+'" viewBox="0 0 332 193"></svg><div class="legend77"><span>'+L('Current|এখন')+'</span><span>'+L('Reference|তুলনা')+' · '+fmt(ref)+' '+P[1]+'</span></div></div><div><div class="cap77">'+L('Schematic · not to scale|ধারণাচিত্র · মাপ আনুপাতিক নয়')+'</div><svg role="img" class="scene77" aria-label="'+L(m.name)+'" viewBox="0 0 320 160"></svg><div class="eq77">'+m.equation+'</div></div></div>'+
+    '<div class="sliders77">'+control(P,0)+control(X,1)+'<button class="run77"></button></div><div class="foot77">'+L('Teaching model · fixed axes. Play sweeps the horizontal axis.|শেখার মডেল · স্কেল স্থির। চালালে অনুভূমিক অক্ষের মান ধাপে ধাপে বদলাবে।')+'</div>';
+  host.querySelectorAll('.choices77 button').forEach((button,j)=>button.onclick=()=>{show(j);host.querySelectorAll('.choices77 button')[j].focus({preventScroll:true})});
+  const [par,slider]=host.querySelectorAll('input'),[o1,o2]=host.querySelectorAll('label output'),plot=q('.plot77'),scene=q('.scene77'),result=q('.value77');
+  const xx=x=>45+260*ins(x,X),yy=y=>147-133*ins(y,Y);
+  function curve(p,stop=X[3]){
+   if(m.art==='neck'){const xs=[0,p/2000,...Array.from({length:144},(_,i)=>p/2000+(15-p/2000)*(i+1)/144),25].filter(x=>x<stop);return 'M'+[...xs,stop].map(x=>xx(x)+' '+yy(m.fn(x,p))).join(' ')}
+   const n=150;
+   return 'M'+many(n+1,j=>{let x=X[2]+(stop-X[2])*j/n;return xx(x).toFixed(2)+' '+yy(m.fn(x,p)).toFixed(2)+' '});
+  }
+  const ticks=(k,f)=>many(5,j=>f(k[2]+(k[3]-k[2])*j/4));
+  const axis=ticks(Y,y=>ln(45,yy(y),305,yy(y),y===0?S:'#422535',1)+label(40,yy(y)+4,fmt(y),'#dac5bf','end',11))+
+   ticks(X,x=>ln(xx(x),14,xx(x),147,'#422535',1)+label(xx(x),163,fmt(x),'#dac5bf','middle',11))+
+   label(175,185,unit(X))+(Y[2]<0?ln(45,yy(0),305,yy(0),S,1.4):'');
+  plot.innerHTML=axis+'<path class="full77" stroke="'+M+'" stroke-width="2" opacity=".44" fill="none"/><path class="trace77" stroke="'+M+'" stroke-width="3" fill="none"/>'+path(curve(ref),G,1.8,'none','5 5')+'<g class="point77"></g>';
+  const trace=q('.trace77'),full=q('.full77'),point=q('.point77');
+  let old;
+  engine??=window.createBench114?.(host);
+  engine?.attach(m,code+'-'+(code==='111'?m.topic:i),scene,slider,L);
+  function draw(){
+   const p=+par.value,x=+slider.value,y=m.fn(x,p),X0=xx(x),Y0=yy(y);
+   if(old!==p){old=p;full.setAttribute('d',curve(p))}
+   state[0]=p;state[1]=x;o1.textContent=fmt(p)+' '+P[1];o2.textContent=fmt(x)+' '+X[1];
+   result.textContent=fmt(+y.toPrecision(4))+' '+Y[1];
+   trace.setAttribute('d',curve(p,x));point.innerHTML=ln(X0,147,X0,Y0,M,1,'3 3')+ln(45,Y0,X0,Y0,M,1,'3 3')+dot(X0,Y0,9,M,.17)+dot(X0,Y0,5,M)+dot(X0,Y0,2,D);
+   engine?.change(ins(x,X),ins(p,P),0);
+   scene.innerHTML=art(m,x,p,y);
+   scene.setAttribute('aria-label',L(m.name)+' · '+L(X[0])+' '+o2.textContent+' · '+L(Y[0])+' '+result.textContent);
+   par.setAttribute('aria-valuetext',o1.textContent);slider.setAttribute('aria-valuetext',o2.textContent);
+  }
+  slider.oninput=()=>{pause();draw()};par.oninput=draw;pause();draw();
+  q('.reset77').onclick=()=>{pause();host.removeAttribute("data-paused");slider.value=m.art==='rod'?.06:mid(X);par.value=mid(P);draw()};
+  if(code!=='111'){
+   const link=document.createElement('button');link.className='back77';link.textContent=L('Read topic|টপিক পড়ো')+' '+m.topic+' ↓';
+   link.onclick=()=>{pause();const d=document.querySelectorAll('#courseTopics > details')[m.topic-1];d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'})};
+   q('.top77').firstChild.after(link);
+  }
+  q('.run77').onclick=()=>{
+   if(timer){host.setAttribute('data-paused','');pause();return}
+   let start=performance.now(),last=-100;
+   let frac=ins(+slider.value,X);
+   if(frac>=.999||!host.hasAttribute('data-paused'))frac=0;host.removeAttribute('data-paused');
+   function step(t){
+    let u=min(1,frac+max(0,t-start)/6500);
+    if(t-last>=32||u===1){last=t;let before=slider.value;slider.value=X[2]+(X[3]-X[2])*u;if(before!==slider.value)draw()}
+    if(u<1)timer=requestAnimationFrame(step);else pause();
+   }
+   q('.run77').textContent=L('Ⅱ Pause|Ⅱ থামাও');timer=requestAnimationFrame(step)
+  }
+ }
+ show(0);
+ new MutationObserver(()=>show(index)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(window.IntersectionObserver)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)pause()}).observe(host);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ if(code!=='111'){
+  function connect(){
+   
+   models.forEach((m,i)=>{
+    const body=document.querySelectorAll('#courseTopics .topic-body')[m.topic-1];if(!body||body.querySelector('.jump77'))return;
+    const button=document.createElement('button');button.className='jump77';button.textContent=L('Explore|পরীক্ষা করো')+' · '+L(m.name)+' ↗';
+    button.onclick=()=>{show(i);host.scrollIntoView({block:'start'});q('.choices77 [aria-pressed=true],.run77')?.focus({preventScroll:true})};
+    body.querySelector('.topic-key,.topic-relevance')?.after(button)
+   })
+  }
+  connect();new MutationObserver(connect).observe(document.getElementById('courseTopics'),{childList:true})
+ }
+}
+const id=new URLSearchParams(location.search).get('code')?.toUpperCase().trim().replace(/^MME\s+/,'');
+const order99=window.MI360_COURSE_DATA?.levels.flatMap(level=>level.courses.map(c=>c.code))||['MME 111','MME 121'];
+const at99=order99.indexOf(document.querySelector('.mi111-main')?'MME 111':'MME '+id);
+if(at99>=0){
+ const nav=document.createElement('nav');nav.className='courseNav99';nav.setAttribute('data-no-font-floor','');
+ for(const dir of [-1,1]){
+  const code=order99[at99+dir];if(!code)continue;
+  const link=document.createElement('a');link.href=code==='MME 111'?'mme111.html':'course.html?code='+encodeURIComponent(code);
+  link.textContent=dir<0?'← '+code:code+' →';if(dir>0)link.style.marginLeft='auto';nav.append(link)
+ }
+ document.querySelector('main').after(nav)
+}
+if(document.querySelector('#courseLab')&&Object.hasOwn(catalog,id))mount(document.querySelector('#courseLab'),catalog[id],id);
+document.querySelectorAll('[data-bench]').forEach(n=>mount(n,[catalog[111].find(m=>m.topic===+n.dataset.bench)],'111'))
+})();

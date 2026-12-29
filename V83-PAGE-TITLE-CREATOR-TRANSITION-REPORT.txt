@@ -1,0 +1,27 @@
+MI 360 V83 - Page Title and Creator Transition Refinement
+Build date: 22 December 2026
+Baseline: MI360-v82-Morph-Research-Refinements.zip
+
+CHANGES
+1. Added a one-time same-tab page-entry transition controller. Internal navigation through same-origin .html links records the destination and activates a page-entry class on the next page. A same-origin referrer fallback is included when sessionStorage is unavailable. Reload and back/forward navigation do not intentionally replay the entry animation.
+2. Expanded title detection to match the actual page-specific wrappers found in the project: .page-intro, .ch-hero-copy, .stage2-hero-copy, .s6-hero-copy, .course-hero, .ch-detail-title, .ws-hero-copy, .hero-content, .mi111-hero and .phenomenon-detail-title.
+3. The title itself morphs into view. The surrounding title frame uses a separate border/glow/pseudo-element reveal so paragraph copy within the wrapper is not translated or blurred.
+4. Restored a dedicated Creator-page profile reveal. The creator portrait, name, role, department, university and social links reveal in sequence. The Special Thanks block, teacher portrait, name, designation, affiliation and profile links also reveal in sequence.
+5. Excluded the Creator section from the generic downward-scroll morph observer so its dedicated profile reveal does not compete with a second animation controller. The creator note remains static body copy.
+6. Preserved the existing rule that ordinary paragraph/body text remains static. Research Arena Find Your Interest question/option panels and their controls remain excluded from page-entry and scroll morph selectors.
+7. Updated the Service Worker cache revision to v85-page-title-copy-creator-reveal-20261222. Modified files (style.css, controls.js, app.js) are included in the existing precache list.
+8. Computational Hub code, software registry and Academy content were not changed.
+
+VALIDATION
+- JavaScript syntax: all project .js files passed node --check.
+- HTML parse: 49 top-level HTML pages parsed.
+- Duplicate HTML IDs: none found.
+- Main H1 title wrapper audit: every main H1 in the 49 pages had a recognized title-frame ancestor.
+- Navigation controller harness: internal click marker, destination page-entry detection, title class and frame class all passed.
+- Creator reveal harness: creator-page-entry class, portrait load state and revealed state passed.
+- Service Worker: new cache version verified; changed JS/CSS files are present in the precache set.
+- Em dash scan: no em dash found in website HTML/CSS/JS/JSON/TXT/MD files.
+- ZIP integrity: checked separately after archive creation.
+
+LIMITATION
+A full browser click-through and screenshot review could not be completed in this execution environment. Chromium navigation to both localhost and file URLs returned ERR_BLOCKED_BY_ADMINISTRATOR. Therefore the transition behavior has been verified through source inspection and targeted JavaScript harnesses, but final visual timing/appearance still needs a real-browser check on the user's laptop and mobile device.

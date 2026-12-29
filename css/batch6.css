@@ -1,0 +1,12 @@
+/* Batch 6 learning visuals: restrained, readable and consistent with MI 360. */
+.b6-lab{margin:1rem 0 1.2rem;padding:1rem;border:1px solid rgba(205,166,119,.32);border-radius:16px;background:linear-gradient(145deg,rgba(67,35,39,.42),rgba(25,22,24,.58));}
+.b6-intro{margin:0 0 .85rem;color:var(--muted,#d8c8bc);line-height:1.65;font-size:.96rem;}
+.b6-control{display:flex;flex-direction:column;gap:.4rem;margin:.65rem 0;color:var(--text,#f2e7dc);font-size:.9rem;font-weight:600;}
+.b6-control-row{display:flex;align-items:center;gap:.8rem;}
+.b6-control input[type=range]{width:min(100%,420px);accent-color:#c99a69;}
+.b6-control output{min-width:4.5rem;color:#e6bd8d;font-variant-numeric:tabular-nums;}
+.b6-lab .b3-svg{display:block;width:100%;height:auto;max-height:420px;margin:.7rem auto;overflow:visible;}
+.b6-lab .b3-result{margin-top:.65rem;}
+.b6-lab .b3-select{max-width:100%;}
+@media(max-width:640px){.b6-lab{padding:.75rem;border-radius:12px}.b6-intro{font-size:.9rem}.b6-lab .b3-svg{max-height:340px}}
+.topic-deeper{border-left:3px solid rgba(205,166,119,.7);padding-left:1rem;background:rgba(104,70,55,.10);}
