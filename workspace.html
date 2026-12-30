@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#210810">
   <meta name="description" content="A private, local-first research workspace for organising materials research projects, notes, literature, experiments, data and computational methods.">
   <title>Personal Research Workspace | MI 360</title>
-  <link rel="icon" href="assets/mi360-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/infinity-125.png" type="image/png" sizes="512x512">
   <link rel="manifest" href="manifest.json">
   
   
@@ -19,7 +19,16 @@
   <link rel="stylesheet" href="css/study.css"><script defer src="js/study.js"></script><script defer src="js/controls.js"></script>
   <link rel="stylesheet" href="css/site-amendments.css">
 <link rel="stylesheet" href="css/visuals97.css">
-<script defer src="js/font111.js"></script></head>
+<script defer src="js/font111.js"></script><style>html.mi-start main,html.mi-start .site-footer{visibility:hidden!important}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ root.classList.add('mi-start');
+ const ready=()=>root.classList.remove('mi-start');
+ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(ready),{once:true});
+ window.addEventListener('pageshow',ready,{once:true});
+})();
+</script></head>
 <body class="workspace-body">
   <a class="ws-skip-link" href="#workspaceMain" data-ws="skip">Skip to main content</a>
   <div class="grain" aria-hidden="true"></div>
@@ -30,7 +39,7 @@
           <svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
             <defs><linearGradient id="infinityGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
             <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#infinityGold)" stroke-width="3.2" stroke-linecap="round"/>
-            <circle class="infinity-electron" r="4.2" fill="#f4d8a5"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#infinityMotion"/></animateMotion></circle>
+            <g transform="translate(50 27)"><circle class="infinity-electron" r="4.2" fill="#fff5c8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 C-16 -22 -43 -20 -43 0 C-43 20 -16 22 0 0 C16 -22 43 -20 43 0 C43 20 16 22 0 0Z"/></circle></g>
             <path id="infinityMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
           </svg>
         </span>
@@ -67,7 +76,12 @@
   <main id="workspaceMain" tabindex="-1">
     <section class="ws-workspace-nav" aria-label="Workspace navigation">
       <div class="ws-workspace-nav-inner">
-        <div class="ws-workspace-title"><div class="ws-kicker">MI 360 / PERSONAL RESEARCH WORKSPACE</div><h1 data-ws="workspaceTitle">My Workspace</h1><p data-ws="workspaceLead">Keep your research notes, literature, experiments, data and code together.</p></div>
+        <div class="desk118"><div class="ws-workspace-title"><div class="ws-kicker">MI 360 / PERSONAL RESEARCH WORKSPACE</div><h1 data-ws="workspaceTitle">My Workspace</h1><h2 data-ws="heroTitle">Your research, <em>in one place.</em></h2>
+        <p data-ws="heroLead">Turn a research direction into an organised project. Keep your notes, literature, experiments, data records and computational choices together.</p>
+        <div class="ws-hero-actions">
+          <a class="button button-ghost" href="research.html" data-ws="backResearch">Explore Research Arena</a>
+          <a class="button button-ghost" href="computational.html" data-ws="backComputational">Explore Computational Hub</a>
+        </div></div><canvas id="folder118" tabindex="0" role="button" aria-label="Open or close research folder" aria-pressed="false"></canvas></div><div class="lead118"><p data-ws="workspaceLead">Keep your research notes, literature, experiments, data and code together.</p></div>
             <div class="ws-tabs" role="tablist" aria-label="Workspace sections">
               <button type="button" class="ws-tab is-active" role="tab" aria-controls="wsTabPanel" aria-selected="true" data-ws-tab="overview" data-ws="tabOverview">Overview</button>
               <button type="button" class="ws-tab" role="tab" aria-controls="wsTabPanel" aria-selected="false" data-ws-tab="notes" data-ws="tabNotes">Notes</button>
@@ -136,19 +150,7 @@
     </section>
 
     
-    <section class="ws-hero">
-      <div class="ws-hero-grid" aria-hidden="true"></div>
-      <div class="ws-hero-copy">
-        <div class="ws-kicker">MI 360 / PERSONAL RESEARCH WORKSPACE</div>
-        <h1 data-ws="heroTitle">Your research, <em>in one place.</em></h1>
-        <p data-ws="heroLead">Turn a research direction into an organised project. Keep your notes, literature, experiments, data records and computational choices together.</p>
-        <div class="ws-hero-actions">
-          <a class="button button-ghost" href="research.html" data-ws="backResearch">Explore Research Arena</a>
-          <a class="button button-ghost" href="computational.html" data-ws="backComputational">Explore Computational Hub</a>
-        </div>
-      </div>
-      <div class="ws-hero-mark" aria-hidden="true"><span></span><i></i><b></b></div>
-    </section>
+
 
     <section class="ws-privacy" aria-label="Local storage and privacy information">
       <div class="ws-privacy-icon" aria-hidden="true">⌂</div>
@@ -191,6 +193,6 @@
   <script src="js/workspace.js" defer></script>
   <script src="js/text-scale.js" defer></script>
   <script src="js/accessibility-baseline.js" defer></script>
-<script defer src="js/visuals97.js"></script>
+<script defer src="js/three101.min.js"></script><script defer src="js/visuals97.js"></script>
 </body>
 </html>

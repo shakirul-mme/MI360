@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#210810">
   <meta name="description" content="Explore a Materials and Metallurgical Engineering course through the MI 360 Course Atlas.">
   <title>Course Atlas | MI 360</title>
-  <link rel="icon" href="assets/mi360-icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/infinity-125.png" type="image/png" sizes="512x512"><link rel="manifest" href="manifest.json">
   
   
   <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/course.css"><link rel="stylesheet" href="css/batch3.css">
@@ -15,7 +15,26 @@
   <link rel="stylesheet" href="css/study.css"><script defer src="js/study.js"></script><script defer src="js/controls.js"></script>
 <link rel="stylesheet" href="css/bench.css">  <link rel="stylesheet" href="css/site-amendments.css">
 <link rel="stylesheet" href="css/visuals97.css">
-<script defer src="js/font111.js"></script><link rel="stylesheet" href="css/bench114.css"></head>
+<script defer src="js/font111.js"></script><link rel="stylesheet" href="css/bench114.css"><style>
+#read120{margin:40px 0}
+#read120 h2{font:400 clamp(28px,4vw,50px)/1.2 Cambria,Georgia,serif;margin:12px 0}
+#read120 em,#read120 small{color:#edc58e}
+.cards120{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 42px}
+.cards120 a{display:flex;flex-direction:column;gap:12px;text-decoration:none;padding:clamp(18px,2vw,27px);color:#fff2de;border-radius:16px;background:linear-gradient(125deg,#481827,#290d17);border:1px solid #d4a87145;transition:transform .24s,border-color .24s;overflow-wrap:anywhere}
+.cards120 a:is(:hover,:focus-visible){transform:translateY(-4px);border-color:#edc58e}
+.cards120 b{font:500 22px/1.35 Cambria,Georgia,serif}
+.cards120 span{color:#e2cbc6;font-size:16px;line-height:1.58;margin-top:auto}
+@media(max-width:620px){.cards120{grid-template-columns:1fr}}
+</style><style>html.mi-start main,html.mi-start .site-footer{visibility:hidden!important}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ root.classList.add('mi-start');
+ const ready=()=>root.classList.remove('mi-start');
+ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(ready),{once:true});
+ window.addEventListener('pageshow',ready,{once:true});
+})();
+</script></head>
 <body data-page="course">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   
@@ -33,7 +52,7 @@
         </span>
         <span class="brand-copy"><strong>MI 360</strong><small>MATERIALS INFINITY</small></span>
       </a>
-    <div class="nav-group"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html" aria-current="location"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+    <div class="nav-group"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html" aria-current="location"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en" data-en="8-Term Roadmap" data-bn="৮-টার্মের রোডম্যাপ">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
 <a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
 <a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
 <a class="nav-link" href="computational.html"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
@@ -51,7 +70,7 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span></button>
     </div>
   </nav>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Menu"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html" aria-current="location"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu"><a class="nav-link" href="index.html#home"><svg data-lucide="house" aria-hidden="true" focusable="false" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span class="mi-caption"><span class="mi-en">Home</span><span class="mi-bn" lang="bn">হোম</span></span></a><a class="nav-link" href="roadmap.html" aria-current="location"><svg data-lucide="graduation-cap" aria-hidden="true" focusable="false" class="lucide lucide-graduation-cap" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg><span class="mi-caption"><span class="mi-en" data-en="8-Term Roadmap" data-bn="৮-টার্মের রোডম্যাপ">8-Term Roadmap</span><span class="mi-bn" lang="bn">৮-টার্মের রোডম্যাপ</span></span></a>
 <a class="nav-link" href="materials-impact.html"><svg data-lucide="globe" aria-hidden="true" focusable="false" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span class="mi-caption"><span class="mi-en">Materials Impact</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস প্রভাব</span></span></a>
 <a class="nav-link" href="research.html"><svg data-lucide="microscope" aria-hidden="true" focusable="false" class="lucide lucide-microscope" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> </svg><span class="mi-caption"><span class="mi-en">Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনা</span></span></a>
 <a class="nav-link" href="computational.html"><svg data-lucide="cpu" aria-hidden="true" focusable="false" class="lucide lucide-cpu" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg><span class="mi-caption"><span class="mi-en">Computational Hub</span><span class="mi-bn" lang="bn">কম্পিউটেশনাল হাব</span></span></a>
@@ -62,8 +81,8 @@
 </header>
   <main class="course-main" id="mainContent"><div class="course-width">
     <a class="course-back" href="roadmap.html">← <span data-en="Back to 8-Term Roadmap" data-bn="৮-টার্মের রোডম্যাপে ফিরে যান">Back to 8-Term Roadmap</span></a>
-    <div id="courseLoading" class="course-loading">Opening course atlas...</div>
-    <div id="courseNotFound" class="course-not-found" hidden>Course not found. Return to the <a href="roadmap.html">8-Term Roadmap</a>.</div>
+    <div id="courseLoading" hidden></div>
+    <div id="courseNotFound" class="course-not-found" hidden><span data-en="Course not found. Return to the" data-bn="কোর্সটি পাওয়া যায়নি। ফিরে যান">Course not found. Return to the</span> <a href="roadmap.html" data-en="8-Term Roadmap" data-bn="৮-টার্মের রোডম্যাপ">8-Term Roadmap</a>.</div>
     <div id="courseContent" hidden>
       <section class="course-hero">
         <div class="course-overline" id="courseMeta"></div>
@@ -72,22 +91,22 @@
         <div class="course-status-line"><span data-en="MI 360 COURSE ATLAS" data-bn="MI 360 কোর্স অ্যাটলাস">MI 360 COURSE ATLAS</span><span id="courseTopicCount"></span></div>
       </section>
       <section class="course-question-panel" aria-labelledby="courseQuestion">
-        <div class="section-kicker" data-en="START WITH A REAL QUESTION" data-bn="শুরু করি বাস্তব জীবনের একটি প্রশ্ন দিয়ে">START WITH A REAL QUESTION</div><h2 id="courseQuestion"></h2><p class="course-question-hint" data-en="Choose the explanation that best matches your current understanding. You can be unsure. This is a starting point, not an exam." data-bn="তোমার বর্তমান ধারণার সঙ্গে সবচেয়ে মানানসই উত্তরটি বেছে নাও। নিশ্চিত না হলেও সমস্যা নেই। এটি শেখার শুরু, পরীক্ষা নয়।">Choose the explanation that best matches your current understanding. You can be unsure. This is a starting point, not an exam.</p>
+        <div class="section-kicker" data-en="START WITH A REAL QUESTION" data-bn="শুরু করি বাস্তব জীবনের একটি প্রশ্ন দিয়ে">START WITH A REAL QUESTION</div><h2 id="courseQuestion"></h2><p class="course-question-hint" data-en="Choose the explanation that best matches your current understanding. You can be unsure. This is a starting point, not an exam." data-bn="আপনার মতে কোন উত্তরটি সবচেয়ে যুক্তিসংগত? নিশ্চিত না হলেও বেছে নিন। এই প্রশ্নটি আপনাকে ভাবতে সাহায্য করবে।">Choose the explanation that best matches your current understanding. You can be unsure. This is a starting point, not an exam.</p>
         <div id="courseQuestionOptions" class="course-question-options"></div>
         <div id="courseFeedback" class="course-feedback" hidden><strong id="courseFeedbackMessage"></strong></div>
         <div id="courseWhy" class="course-why" hidden><span class="mini-label" data-en="WHY THIS MATTERS IN REAL LIFE" data-bn="বাস্তব জীবনে কেন এটি গুরুত্বপূর্ণ">WHY THIS MATTERS IN REAL LIFE</span><p id="courseWhyText"></p></div>
-        <button id="exploreCourseButton" class="explore-course-button" type="button" hidden data-en="Explore This Course" data-bn="কোর্সটি ঘুরে দেখো">Explore This Course</button>
+        <button id="exploreCourseButton" class="explore-course-button" type="button" hidden data-en="Explore This Course" data-bn="কোর্সটি ঘুরে দেখুন">Explore This Course</button>
       </section>
       <div id="courseLearningContent" hidden>
       <section class="course-overview-grid">
         <article class="course-overview-card"><span class="mini-label" data-en="THE BIG IDEA" data-bn="মূল ধারণা">THE BIG IDEA</span><p id="courseOverview"></p><span class="mini-label" data-en="WHY IT MATTERS" data-bn="কেন গুরুত্বপূর্ণ">WHY IT MATTERS</span><p id="courseValue"></p></article>
-        <article class="course-overview-card"><span class="mini-label" data-en="AFTER THIS COURSE, YOU SHOULD BE ABLE TO" data-bn="এই কোর্স শেষে তুমি যা পারবে">AFTER THIS COURSE, YOU SHOULD BE ABLE TO</span><ul id="courseOutcomes"></ul></article>
+        <article class="course-overview-card"><span class="mini-label" data-en="AFTER THIS COURSE, YOU SHOULD BE ABLE TO" data-bn="কোর্স শেষে আপনি যা করতে পারবেন">AFTER THIS COURSE, YOU SHOULD BE ABLE TO</span><ul id="courseOutcomes"></ul></article>
       </section>
 <section id="courseLab"></section>
       <section class="course-phase-diagram" id="coursePhaseDiagram" hidden aria-labelledby="phaseDiagramTitle">
-        <div class="section-kicker" data-en="INTERACTIVE PHASE MAP" data-bn="ইন্টারঅ্যাকটিভ ফেজ মানচিত্র">INTERACTIVE PHASE MAP</div>
-        <h2 id="phaseDiagramTitle" data-en="Explore a binary eutectic phase diagram" data-bn="একটি binary eutectic phase diagram অনুসন্ধান করো">Explore a binary eutectic phase diagram</h2>
-        <p class="phase-diagram-intro" data-en="Select an alloy composition and temperature. The marker moves through the phase fields; in two-phase regions, a tie-line and lever-rule estimate appear. The topology follows the same simplified eutectic teaching diagram used in the MME 111 benchmark." data-bn="Alloy composition ও temperature নির্বাচন করো। Marker বিভিন্ন phase field-এ যাবে; two-phase region-এ tie-line ও lever-rule estimate দেখা যাবে। Diagram-এর teaching structure MME 111 benchmark-এর simplified eutectic diagram-এর মতো।">Select an alloy composition and temperature. The marker moves through the phase fields; in two-phase regions, a tie-line and lever-rule estimate appear. The topology follows the same simplified eutectic teaching diagram used in the MME 111 benchmark.</p>
+        <div class="section-kicker" data-en="INTERACTIVE PHASE MAP" data-bn="দশাচিত্র নিয়ে পরীক্ষা">INTERACTIVE PHASE MAP</div>
+        <h2 id="phaseDiagramTitle" data-en="Explore a binary eutectic phase diagram" data-bn="দুই উপাদানের ইউটেকটিক দশাচিত্র বুঝে নিন">Explore a binary eutectic phase diagram</h2>
+        <p class="phase-diagram-intro" data-en="Select an alloy composition and temperature. The marker moves through the phase fields; in two-phase regions, a tie-line and lever-rule estimate appear. The topology follows the same simplified eutectic teaching diagram used in the MME 111 benchmark." data-bn="সংকর ধাতুর সংযুতি ও তাপমাত্রা বদলে দেখুন। চিহ্নটি যে অঞ্চলে থাকবে, সেখানকার স্থিতিশীল দশা ও তাদের অনুপাত নিচে দেখা যাবে।">Select an alloy composition and temperature. The marker moves through the phase fields; in two-phase regions, a tie-line and lever-rule estimate appear. The topology follows the same simplified eutectic teaching diagram used in the MME 111 benchmark.</p>
         <div class="phase-diagram-layout">
           <div class="phase-diagram-plot-card">
             <svg id="courseEutecticDiagram" viewBox="0 0 760 420" role="img" aria-label="Interactive schematic binary eutectic phase diagram">
@@ -97,36 +116,37 @@
               <g fill="none" stroke="#d8b27d" stroke-width="3" stroke-linejoin="round"><path d="M82 55 L330 230 L702 105"/><path d="M82 55 L144 230M640 230 L702 105" stroke="#a9845a" stroke-dasharray="6 4" stroke-width="2"/></g>
               <path d="M144 230 Q123 276 107 330 M640 230 Q659 276 677 330" fill="none" stroke="#9b7c5b" stroke-width="2" stroke-dasharray="4 5"/>
               <path d="M144 230H640" fill="none" stroke="#c8a071" stroke-dasharray="5 5" stroke-width="1.7"/>
-              <g fill="#e9d8c4" font-family="Cambria,Georgia,serif" font-size="16"><text x="390" y="75">L</text><text x="185" y="168">α + L</text><text x="545" y="168">β + L</text><text x="390" y="292">α + β</text><text x="330" y="251" font-size="12">Eutectic point</text></g>
-              <g fill="#bca58d" font-family="Cambria,Georgia,serif" font-size="13"><text x="82" y="352">A</text><text x="702" y="352" text-anchor="end">B</text><text x="392" y="393" text-anchor="middle">Composition (wt% B)</text><text x="20" y="180" text-anchor="middle" transform="rotate(-90 20 180)">Temperature (°C)</text><text x="144" y="248" font-size="11">CαE</text><text x="640" y="248" text-anchor="end" font-size="11">CβE</text><text x="337" y="213" font-size="11">Ce = 40 wt% B</text></g>
+              <g fill="#e9d8c4" font-family="Cambria,Georgia,serif" font-size="16"><text x="390" y="75">L</text><text x="185" y="168">α + L</text><text x="545" y="168">β + L</text><text x="390" y="292">α + β</text><text x="330" y="251" font-size="12" data-en="Eutectic point" data-bn="ইউটেকটিক বিন্দু">Eutectic point</text></g>
+              <g fill="#bca58d" font-family="Cambria,Georgia,serif" font-size="13"><text x="82" y="352">A</text><text x="702" y="352" text-anchor="end">B</text><text x="392" y="393" text-anchor="middle" data-en="Composition (wt% B)" data-bn="ভর অনুযায়ী B-এর শতকরা ভাগ">Composition (wt% B)</text><text x="20" y="180" text-anchor="middle" transform="rotate(-90 20 180)" data-en="Temperature (°C)" data-bn="তাপমাত্রা (°C)">Temperature (°C)</text><text x="144" y="248" font-size="11">CαE</text><text x="640" y="248" text-anchor="end" font-size="11">CβE</text><text x="337" y="213" font-size="11">Ce = 40 wt% B</text></g>
               <g clip-path="url(#coursePhaseClip)"><line id="coursePhaseTie" x1="144" y1="205" x2="640" y2="205" stroke="#fff0d6" stroke-width="2" stroke-dasharray="6 4"/><circle id="coursePhaseMarker" cx="268" cy="205" r="7" fill="#fff0d6" stroke="#391b28" stroke-width="2"/><path id="coursePhasePointGuide" d="M268 205V330" fill="none" stroke="#fff0d6" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/></g>
-              <text id="coursePhaseMarkerLabel" x="280" y="190" fill="#fff0d6" font-family="Cambria,Georgia,serif" font-size="12">Selected state</text>
+              <text id="coursePhaseMarkerLabel" x="280" y="190" fill="#fff0d6" font-family="Cambria,Georgia,serif" font-size="12" data-en="Selected state" data-bn="নির্বাচিত অবস্থা">Selected state</text>
               <g fill="#a99189" font-family="DM Mono,monospace" font-size="10"><text x="82" y="368">0</text><text x="392" y="368" text-anchor="middle">50</text><text x="702" y="368" text-anchor="end">100</text><text x="72" y="334" text-anchor="end">400</text><text x="72" y="235" text-anchor="end">600</text><text x="72" y="136" text-anchor="end">800</text><text x="72" y="34" text-anchor="end">1000</text></g>
             </svg>
           </div>
           <div class="phase-diagram-controls">
-            <label for="coursePhaseComposition"><span data-en="Alloy composition C₀" data-bn="Alloy composition C₀">Alloy composition C₀</span><output id="coursePhaseCompositionOut">30 wt% B</output></label>
+            <label for="coursePhaseComposition"><span data-en="Alloy composition C₀" data-bn="সংকর ধাতুর সংযুতি C₀">Alloy composition C₀</span><output id="coursePhaseCompositionOut">30 wt% B</output></label>
             <input id="coursePhaseComposition" type="range" min="0" max="100" value="30" step="1">
-            <label for="coursePhaseTemperature"><span data-en="Temperature" data-bn="Temperature">Temperature</span><output id="coursePhaseTemperatureOut">650 °C</output></label>
+            <label for="coursePhaseTemperature"><span data-en="Temperature" data-bn="তাপমাত্রা">Temperature</span><output id="coursePhaseTemperatureOut">650 °C</output></label>
             <input id="coursePhaseTemperature" type="range" min="400" max="1000" value="650" step="5">
-            <div class="phase-diagram-result"><span data-en="PREDICTED PHASE FIELD" data-bn="সম্ভাব্য phase field">PREDICTED PHASE FIELD</span><strong id="coursePhaseField">α + L</strong><p id="coursePhaseExplanation"></p></div>
-            <div class="phase-diagram-result phase-fraction-result"><span data-en="TIE-LINE / PHASE FRACTIONS" data-bn="TIE-LINE / PHASE FRACTION">TIE-LINE / PHASE FRACTIONS</span><strong id="coursePhaseFractions">α / L</strong><p id="coursePhaseTieExplanation"></p></div>
+            <div class="phase-diagram-result"><span data-en="PREDICTED PHASE FIELD" data-bn="সম্ভাব্য দশা অঞ্চল">PREDICTED PHASE FIELD</span><strong id="coursePhaseField">α + L</strong><p id="coursePhaseExplanation"></p></div>
+            <div class="phase-diagram-result phase-fraction-result"><span data-en="TIE-LINE / PHASE FRACTIONS" data-bn="সংযোগরেখা ও দশার ভগ্নাংশ">TIE-LINE / PHASE FRACTIONS</span><strong id="coursePhaseFractions">α / L</strong><p id="coursePhaseTieExplanation"></p></div>
           </div>
         </div>
-        <p class="phase-diagram-note" data-en="Schematic teaching model only. Its temperatures and solubility limits are illustrative, not an assessed diagram for a named alloy. Real Fe–C or other alloy work must use a verified diagram/database and its stated convention." data-bn="শুধু ধারণা শেখানোর schematic model। এর temperature ও solubility limit উদাহরণমূলক; কোনো নির্দিষ্ট alloy-এর assessed diagram নয়। বাস্তব Fe–C বা অন্য alloy-এর কাজে যাচাইকৃত diagram/database এবং তার convention ব্যবহার করতে হবে।">Schematic teaching model only. Its temperatures and solubility limits are illustrative, not an assessed diagram for a named alloy. Real Fe–C or other alloy work must use a verified diagram/database and its stated convention.</p>
-        <a class="phase-further-reading" href="https://www.tec-science.com/category/material-science/iron-carbon-phase-diagram/" target="_blank" rel="noopener noreferrer" data-en="Further reading: Iron–carbon phase diagram at tec-science ↗" data-bn="আরও পড়ো: tec-science-এ Iron–carbon phase diagram ↗">Further reading: Iron–carbon phase diagram at tec-science ↗</a>
+        <p class="phase-diagram-note" data-en="Schematic teaching model only. Its temperatures and solubility limits are illustrative, not an assessed diagram for a named alloy. Real Fe–C or other alloy work must use a verified diagram/database and its stated convention." data-bn="এটি শেখার জন্য সরল করা একটি মডেল। তাপমাত্রা ও দ্রাব্যতার সীমা উদাহরণ হিসেবে দেওয়া হয়েছে। লোহা ও কার্বন কিংবা অন্য সংকর ধাতুর বাস্তব হিসাবের জন্য যাচাইকৃত দশাচিত্র বা তথ্যভান্ডার ব্যবহার করুন।">Schematic teaching model only. Its temperatures and solubility limits are illustrative, not an assessed diagram for a named alloy. Real Fe–C or other alloy work must use a verified diagram/database and its stated convention.</p>
+        <a class="phase-further-reading" href="https://www.tec-science.com/category/material-science/iron-carbon-phase-diagram/" target="_blank" rel="noopener noreferrer" data-en="Further reading: Iron–carbon phase diagram at tec-science ↗" data-bn="আরও পড়ুন, লোহা ও কার্বনের দশাচিত্র ↗">Further reading: Iron–carbon phase diagram at tec-science ↗</a>
       </section>
       <section class="course-research-card"><span class="mini-label" data-en="RESEARCH CONNECTIONS" data-bn="গবেষণার সংযোগ">RESEARCH CONNECTIONS</span><h2 data-en="Where can this subject lead?" data-bn="এই বিষয় থেকে গবেষণার কোন পথে যাওয়া যায়?">Where can this subject lead?</h2><ul id="courseResearch"></ul></section>
       <section class="course-topics-section">
-        <div class="section-heading"><div><div class="section-kicker" data-en="THE COURSE, OPENED UP" data-bn="কোর্সের বিষয়গুলো">THE COURSE, OPENED UP</div><h2 data-en="Explore the topic map" data-bn="বিষয়গুলোর মানচিত্র দেখো">Explore the topic map</h2></div><p data-en="Build each idea step by step, connect it to real materials, and test your understanding through the interactive bench." data-bn="প্রতিটি ধারণা ধাপে ধাপে শেখো, বাস্তব material-এর সঙ্গে তার সম্পর্ক বোঝো এবং interactive bench-এ নিজের ধারণা যাচাই করো।">Build each idea step by step, connect it to real materials, and test your understanding through the interactive bench.</p></div>
+        <div class="section-heading"><div><div class="section-kicker" data-en="THE COURSE, OPENED UP" data-bn="কোর্সের বিষয়গুলো">THE COURSE, OPENED UP</div><h2 data-en="Explore the topic map" data-bn="বিষয়গুলো একনজরে">Explore the topic map</h2></div><p data-en="Build each idea step by step, connect it to real materials, and test your understanding through the interactive bench." data-bn="প্রতিটি ধারণা ধাপে ধাপে বুঝে নিন। বাস্তবে তা কোথায় কাজে লাগে দেখুন এবং নিজে পরীক্ষা করে ধারণা যাচাই করুন।">Build each idea step by step, connect it to real materials, and test your understanding through the interactive bench.</p></div>
         <div class="course-topics-list" id="courseTopics"></div>
       </section>
       <section id="courseResources" class="course-resources" hidden>
-        <div class="section-kicker" data-en="CURATED LEARNING RESOURCES" data-bn="নির্বাচিত শেখার রিসোর্স">CURATED LEARNING RESOURCES</div>
-        <h2 data-en="Go further with trusted references" data-bn="বিশ্বস্ত রিসোর্স দিয়ে আরও গভীরে শেখো">Go further with trusted references</h2>
-        <p class="course-resources-intro" id="courseResourcesIntro" data-en="Use these university, professional-society and industry resources to deepen the lesson." data-bn="পাঠ আরও গভীর করতে বিশ্ববিদ্যালয়, পেশাজীবী সংগঠন ও industry-এর এসব resource ব্যবহার করো।">Use these university, professional-society and industry resources to deepen the lesson.</p>
+        <div class="section-kicker" data-en="CURATED LEARNING RESOURCES" data-bn="নির্বাচিত পাঠ">CURATED LEARNING RESOURCES</div>
+        <h2 data-en="Go further with trusted references" data-bn="আরও জানুন">Go further with trusted references</h2>
+        <p class="course-resources-intro" id="courseResourcesIntro" data-en="Use these university, professional-society and industry resources to deepen the lesson." data-bn="বিশ্ববিদ্যালয়, পেশাজীবী সংগঠন ও শিল্পপ্রতিষ্ঠানের প্রকাশনা থেকে আরও জানতে পারেন।">Use these university, professional-society and industry resources to deepen the lesson.</p>
         <div id="courseResourceCards" class="course-resource-grid"></div>
       </section>
+      <section id="read120"></section>
       </div>
     </div>
   </div></main>
@@ -147,4 +167,4 @@
   <script src="js/course.js" defer></script>
   <script src="js/accessibility-baseline.js" defer></script>
 <script defer src="js/studio992.js"></script><script defer src="js/three101.min.js"></script><script defer src="js/bench114.js"></script><script defer src="js/bench.js"></script><script defer src="js/visuals97.js"></script>
-</body></html>
+<script defer src="js/read120.js"></script></body></html>

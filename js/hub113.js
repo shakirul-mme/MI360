@@ -8,23 +8,156 @@ const focus=['Predict how electrons occupy energy levels.|ইলেকট্র�
 const goals=['Electronic properties|ইলেকট্রনিক ধর্ম','Atomic motion & molecular dynamics|পরমাণুর গতি ও মলিকিউলার ডায়নামিক্স','Phase & thermodynamics|দশা ও তাপগতিবিদ্যা','Mechanical behaviour|যান্ত্রিক আচরণ',cat[6],'Materials data, programming & AI|ম্যাটেরিয়ালসের ডেটা, প্রোগ্রামিং ও এআই']
 const tasks=['Band structure · DOS · Charge density · Electronic structure · Formation energy','Diffusion · Defect evolution · Interactions · Thermal behaviour · MD','Phase diagram · Equilibrium · Alloy design · Solidification · Thermodynamic properties','Stress-strain · Deformation · Fracture · Elasticity · Thermal coupling','J-V · Semiconductor properties · Performance · Defects · Carrier transport','Data analysis · Property prediction · Machine learning · Computing · Visualization']
 const moreCat=[cat[0],cat[1],'Mechanical & FEM|মেকানিক্স ও FEM','CFD & multiphysics|CFD ও মাল্টিফিজিক্স','Materials property prediction|ম্যাটেরিয়ালসের ধর্মের পূর্বাভাস',cat[6],cat[4],'Visualization & meshing|ভিজ্যুয়ালাইজেশন ও মেশিং','Data science & ML|ডেটা সায়েন্স ও ML','Scientific computing & HPC|বৈজ্ঞানিক গণনা ও HPC']
-const labels=['Which software should I learn?|কোন সফটওয়্যার শিখব?','Compare tools|তুলনা করুন','Decode your computational files|ফাইলের ভেতরে কী আছে?','Avoid these computational mistakes|গণনায় যেসব ভুল এড়াবেন','Research workflow connections|গবেষণার ধাপ ও সফটওয়্যার']
+const labels=['Which software should I learn?|কোন সফটওয়্যার শিখব?','Compare tools|তুলনা করুন']
 const paths=['M2 12Q7 -3 12 12T22 12M2 18H22M2 6H22','M3 18Q3 5 15 5L11 2M15 5L11 9M21 6Q21 19 9 19L13 22M9 19L13 15','M3 3V21H22M3 6Q9 7 12 17Q16 5 22 4M7 10H18','M2 12H8M5 9L2 12L5 15M22 12H16M19 9L22 12L19 15M9 4H15V20H9Z','M3 9H21V21H3ZM3 15H21M9 9V21M15 9V21M12 2V6M6 3L8 6M18 3L16 6','M4 5L10 12L4 19M12 19H21','M2 7L12 2L22 7V18L12 23L2 18ZM2 7L12 12L22 7M12 12V23','M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0']
 const icon=i=>'<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
 const resources=x=>wrap(x.links.map((u,i)=>u&&x.links.indexOf(u)===i?link(u,l(['Website|ওয়েবসাইট','Documentation|নির্দেশিকা','Get started|ইনস্টলেশন','Learning resources|শেখার উপায়','Repository|সোর্স কোড','Research paper|গবেষণাপত্র'][i])):'').join(''),'row')
+const observe116=[
+'Check the largest residual force before comparing relaxed bonds.|শিথিল গঠনে বন্ধন তুলনার আগে সর্বোচ্চ অবশিষ্ট বল দেখুন।',
+'Compare energies only for identical atom counts and consistent potentials.|একই সংখ্যক পরমাণু ও একই পটেনশিয়ালে শক্তি তুলনা করুন।',
+'Convert Hartree and eV to one unit before comparing SCF totals.|SCF শক্তি তুলনার আগে Hartree ও eV একই এককে আনুন।',
+'Change the plane-wave cutoff while holding k-point spacing fixed.|k-point ব্যবধান স্থির রেখে plane-wave cutoff বদলান।',
+'A denser integration mesh does not automatically improve the orbital basis.|ইন্টিগ্রেশন গ্রিড ঘন করলেই অরবিটাল বেসিস উন্নত হয় না।',
+'At 1% extension read step 500. Reverse the sign of Pxx before plotting.|১% প্রসারণের জন্য ৫০০ নম্বর ধাপ দেখুন। গ্রাফ আঁকার আগে Pxx-এর চিহ্ন উল্টান।',
+'Inspect temperature over a window, not just the last frame.|শুধু শেষ ফ্রেম দেখে থামবেন না। কয়েকটি ধাপের গড় তাপমাত্রা নিন।',
+'Read the phase labels on both sides of the boundary before counting phases.|সীমানার দুই পাশের দশার নাম দেখে তারপর সংখ্যা গুনুন।',
+'Record whether composition is reported by mass or by mole.|সংযুতি ভর নাকি মোলের ভিত্তিতে দেওয়া হয়েছে লিখে রাখুন।',
+'This single-phase teaching database illustrates mixing only. A phase diagram needs competing phases.|এই এক দশার ডেটাবেস মিশ্রণ বোঝায়। দশাচিত্রের জন্য প্রতিদ্বন্দ্বী দশা দরকার।',
+'Sum support reactions. They should balance the applied static force.|সাপোর্টের প্রতিক্রিয়াগুলোর যোগফল প্রয়োগ করা স্থির বলকে সাম্য দেবে।',
+'Compare the measured elongation with FL/AE for a uniform elastic bar.|সুষম স্থিতিস্থাপক দণ্ডের দৈর্ঘ্য বৃদ্ধি FL/AE-এর সঙ্গে মেলান।',
+'An unconstrained heated bar expands. A fixed bar can develop stress instead.|উত্তপ্ত মুক্ত দণ্ড প্রসারিত হয়। প্রসারণ আটকে দিলে পীড়ন তৈরি হতে পারে।',
+'Count sites after expanding symmetry. Removing one asymmetric site can remove several equivalents.|প্রতিসাম্য প্রসারিত করে সাইট গুনুন। একটি সাইট সরালে সমতুল্য একাধিক সাইট সরে যেতে পারে।',
+'Compare eV per atom. Repeat with smaller lattice steps near the lowest energy.|পরমাণুপ্রতি শক্তি তুলনা করুন। সর্বনিম্ন শক্তির কাছে ছোট ধাপে জালক ধ্রুবক বদলান।',
+'Reopen the exported CIF. Check that the supercell has exactly one site missing.|রপ্তানি করা CIF খুলে দেখুন সুপারসেলে ঠিক একটি সাইট কমেছে কি না।',
+'Compare PTM labels at two tolerances before interpreting disorder.|বিশৃঙ্খলা ব্যাখ্যার আগে দুটি tolerance-এ PTM ফল তুলনা করুন।',
+'Change the bond cutoff slightly. A drawn connection depends on your display rule.|বন্ধনের দূরত্বসীমা বদলে দেখুন। প্রদর্শনের নিয়মের ওপরও সংযোগরেখা নির্ভর করে।',
+'Read Voc at zero current and Jsc at zero voltage. Check the sign convention.|কারেন্ট শূন্য হলে Voc আর ভোল্টেজ শূন্য হলে Jsc পড়ুন। চিহ্নের নিয়ম মিলিয়ে নিন।',
+'Convert percent strain to a fraction. Fit only the linear elastic interval.|শতকরা বিকৃতিকে ভগ্নাংশে আনুন। শুধু রৈখিক স্থিতিস্থাপক অংশে রেখা ফিট করুন।']
+function keep116(){
+ const data=Array.from(root.querySelectorAll('#save116 textarea,#plan113 input,#plan113 textarea'),v=>v.value)
+ paint()
+ root.querySelectorAll('#save116 textarea,#plan113 input,#plan113 textarea').forEach((v,i)=>{if(data[i])v.value=data[i]})
+ if(!a)anchor()
+}
+
+const pull=D.lammps.info
+pull.splice(1,11,'in.pull + fcc.inc → log.lammps / pull.lammpstrj','LAMMPS · CPU · MPI optional','FCC · simple tensile test','in.pull','lmp -in in.pull',
+'Keep both files together. Stretch a periodic FCC box along x while y and z stay fixed. No external potential file is required.',
+'দুটি ফাইল একই ফোল্ডারে রাখুন। পর্যাবৃত্ত FCC বাক্সটি x বরাবর টানুন। y ও z স্থির থাকবে। আলাদা পটেনশিয়াল ফাইল লাগবে না।',
+'At step 1000 the length rises from 7.74796 to 7.90292. Strain = Lx/L₀ − 1 = 2%. Tensile stress = −Pxx ≈ 1.785 in reduced LJ units.',
+'১০০০ ধাপে দৈর্ঘ্য ৭.৭৪৭৯৬ থেকে ৭.৯০২৯২। বিকৃতি = Lx/L₀ − 1 = ২%। টানজনিত পীড়ন = −Pxx ≈ ১.৭৮৫, একক LJ।',
+'Ideal cold lattice with constrained sides and a small initial pressure. This gives an axial response, not a free-sided Young’s modulus or fracture strength.',
+'আদর্শ শীতল জালকে শুরুতে সামান্য চাপ আছে। পাশ দুটি স্থির বলে এই ফল থেকে মুক্ত পাশের ইয়ং মডুলাস বা ভাঙনের শক্তি নির্ণয় করা যাবে না।')
+const pullCode='include fcc.inc\nfix pull all deform 1 x erate 0.004 remap x\nrun 1000'
+const pullLinks=names=>wrap(names.map(n=>'<a download href="assets/tension/'+n+'">↓ '+n+'</a>').join(''),'row')
+const sampleRun=()=>snippet('Terminal','lmp -in in.pull')+p(t('Or use two ranks with a compatible MPI build. Run one command at a time.','MPI সমর্থিত বিল্ডে বিকল্প হিসেবে দুই প্রসেসে চালান। একবারে একটি কমান্ড দিন।'))+snippet('MPI','mpiexec -np 2 lmp -in in.pull')+p(t('Replace 2 with your allocated rank count. OpenMP threads share memory within a rank. Only use an OPENMP-enabled build with supported styles. Check ranks × threads against the cores assigned by Slurm. CUDA needs compatible GPU support.','২ এর বদলে বরাদ্দকৃত প্রসেস সংখ্যা দিন। OpenMP একই প্রসেসের মেমোরি ভাগ করে। সমর্থিত বিল্ড ও style দরকার। প্রসেস × থ্রেড যেন Slurm-এর বরাদ্দ পেরিয়ে না যায়। CUDA-র জন্য উপযুক্ত GPU প্রয়োজন।'))
+function tension(){
+ return mark('LAMMPS · 22 Jul 2025 Update 4 · CPU / MPI × 2')+h(t('Pull a crystal by <em>2%</em>','একটি স্ফটিককে <em>২%</em> টানুন'))+p(l(pull[6]+'|'+pull[7]))+pullLinks(['tensile.zip','in.pull','fcc.inc'])+snippet('in.pull',pullCode)+
+ '<details><summary>'+t('Inside fcc.inc','fcc.inc ফাইলে কী আছে?')+'</summary>'+p(t('5 × 4 × 4 conventional cells, four atoms each. Mass, ε and σ are 1. The LJ cutoff is 2.5σ. NVE integrates motion while the changing box does work. Every 100 steps, save Lx, Pxx and atom coordinates.','৫ × ৪ × ৪টি কোষে ৪টি করে পরমাণু। ভর, ε ও σ প্রতিটি ১। LJ cutoff ২.৫σ। NVE গতির সমীকরণ সমাধান করে, বাক্স প্রসারণে কাজ হয়। প্রতি ১০০ ধাপে Lx, Pxx ও স্থানাঙ্ক সংরক্ষিত হয়।'))+'</details>'+sampleRun()+p(pull[8+Number(bn)])+p(pull[10+Number(bn)])+pullLinks(['curve.csv','log.lammps','pull.lammpstrj'])
+}
+const art=i=>'<img class="render116" alt="" width="240" height="180" src="assets/deck116/'+i+'.webp">'
+const questions=['Where are the electrons?|ইলেকট্রন কোথায় থাকে?','How do atoms move?|পরমাণু কীভাবে চলে?','Which phase survives?|কোন দশা স্থিতিশীল?','Where does stress build up?|পীড়ন কোথায় বেশি?','How does a crystal repeat?|কীভাবে গড়ে ওঠে স্ফটিক?','Who are the neighbours?|নিকটতম পরমাণু কোনগুলো?','How does light become current?|আলো থেকে কারেন্ট কীভাবে আসে?','What do the numbers tell us?|সংখ্যা কী বলছে?']
+const cover=i=>'<button class="cover116" data-deck="'+i+'" aria-expanded="false" aria-controls="hand116"><small>'+num(i+1)+' / '+C[i].length+' '+t(C[i].length===1?'tool':'tools','টুল')+'</small>'+art(i)+'<b>'+l(cat[i])+'</b><span>'+l(questions[i])+'</span><i aria-hidden="true">↗</i></button>'
+const decks=()=>wrap(C.map((c,i)=>cover(i)).join('')+'<div id="hand116" hidden></div>','shelf116')
+function openDeck(i,move){
+ const hand=$('#hand116'),cards=Array.from(root.querySelectorAll('[data-deck]'))
+ if(!hand)return
+ cards.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
+ hand.hidden=!cards[i];if(hand.hidden){hand.innerHTML='';return}
+ const n=getComputedStyle(hand.parentNode).gridTemplateColumns.split(' ').length
+ cards[Math.min(7,n*(Math.floor(i/n)+1)-1)].after(hand)
+ hand.innerHTML=wrap(h(l(cat[i]))+btn(t('Close ×','বন্ধ ×'),'fold',i),'row')+p(l(focus[i]))+wrap(C[i].map((k,j)=>'<article style="--j:'+j+'">'+logo(k)+mark(level(D[k]))+'<h3>'+D[k].name+'</h3>'+p(l(studyQuestions[ids.indexOf(k)]))+mark(D[k].method)+link(D[k].url,t('Explore','দেখুন'),'cta')+'</article>').join(''),'handgrid116')
+ hand.style.setProperty('--count',C[i].length)
+ if(move){hand.querySelector('button').focus({preventScroll:true});hand.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+}
+const jump=()=>wrap([['major','08 · Method decks|০৮ · পদ্ধতি'],['more','45 · More tools|৪৫ · সহায়ক টুল'],['workflows','06 · Workflows|০৬ · গবেষণাপথ'],['desk','Study desk|সহায়িকা'],['memo116','My note|আমার নোট']].map(([k,s])=>link('#'+k,l(s))).join(''),'row jump116')
+function minorList(list){
+ const map=['quantum-espresso','gromacs','abaqus','comsol','thermo-calc','scaps-1d','ase','ovito','python','python']
+ const related={mpi:'lammps',openmp:'lammps',cuda:'lammps',slurm:'lammps',vmd:'gromacs',gmsh:'comsol',salome:'comsol',paraview:'comsol',atomsk:'lammps',gpaw:'ase'}
+ $('#directory').innerHTML='<output aria-live="polite">'+list.length+' / 45</output>'+btn(t('Clear filters','ফিল্টার মুছুন'),'clear',0)+M.map((arr,g)=>{
+ let hits=arr.filter(k=>list.includes(k));if(!hits.length)return ''
+ return '<div class="index116"><div>'+mark(num(g+1)+' / '+num(hits.length))+'<h3>'+l(moreCat[g])+'</h3></div><div>'+hits.map(k=>{
+ const x=D[k],dest=related[k]||map[g]
+ return '<details name="directory113" id="minor-'+k+'"><summary>'+logo(k)+'<span><b>'+x.name+'</b><br><span>'+e(x.method)+'</span></span></summary>'+p(desc(x))+mark(x.type)+p(l(uses113[M.flat().indexOf(k)]))+resources(x)+wrap(link(D[dest].url,t('Related guide · ','সম্পর্কিত পাঠ · ')+D[dest].name),'row')+'</details>'
+ }).join('')+'</div></div>'
+ }).join('')
+}
+function noteForm(){
+ return '<section id="memo116">'+intro('05',t('My <em>research note</em>','আমার <em>গবেষণার নোট</em>'))+'<form id="save116">'+wrap(['I will measure|আমি যা মাপব','I chose this method because|এই পদ্ধতি বেছে নেওয়ার কারণ','Before I trust the result|ফল গ্রহণের আগে যা যাচাই করব'].map((x,i)=>'<label>'+l(x)+'<textarea name="r'+i+'" required maxlength="1800" rows="3"></textarea></label>').join(''))+'<button type="submit">'+t('Save as a new Workspace project','Workspace-এ নতুন প্রজেক্ট হিসেবে রাখুন')+'</button> <output aria-live="polite"></output></form></section>'
+}
+root.addEventListener('submit',async ev=>{
+ if(ev.target.id!=='save116')return
+ ev.preventDefault();const form=ev.target,button=form.querySelector('button'),out=form.querySelector('output'),[question,why,test]=Array.from(new FormData(form).values()).map(s=>s.trim())
+ if(!question||!why||!test)return
+ button.disabled=true
+ try{let now=new Date().toISOString(),proj=await MI360WorkspaceStore.createProject({title:question.slice(0,100),researchQuestion:question,objective:why,notes:[{id:'hub-'+Date.now(),title:question,body:why+'\n\n'+test,createdAt:now,updatedAt:now,tags:['computational']}]})
+ out.innerHTML=link('workspace.html?project='+encodeURIComponent(proj.id),t('Saved · Open project','সংরক্ষিত · প্রজেক্ট খুলুন'));form.reset()
+ }catch{out.textContent=t('Storage unavailable. Copy your note before leaving.','সংরক্ষণ করা যায়নি। নোটটি কপি করে রাখুন।')}finally{button.disabled=false}
+})
+function goDeck(i){
+ const url=i>=0?'#deck/'+i:'#major'
+ if(location.hash!==url)history.pushState(null,'',url);openDeck(i,true)
+}
+root.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#hand116:not([hidden])'))fold()})
+function fold(){const b=$('[data-deck][aria-expanded=true]');goDeck(-1);b?.focus()}
+function savedPath(){try{let [k,s]=JSON.parse(localStorage.getItem('mi116progress'));if(ids.includes(k)&&Number.isInteger(s)&&s>0&&s<=14&&(!id||id===k))return link(D[k].url+'#module-'+s,t('Resume · ','চালিয়ে যান · ')+D[k].name+' / '+num(s),'cta')}catch{}return ''}
+const checks116=[
+'Cutoff · maximum force','Cell volume · energy per atom','K mesh · energy per atom','Basis cutoff · energy per atom','Mesh cutoff · forces','Strain rate · stress at 1%','Sampling interval · mean temperature','Temperature step · phase boundary','Composition step · phase fraction','Composition · molar Gibbs energy','Element size · reaction force','Mesh density · extension','Temperature increment · displacement','Supercell size · vacancy fraction','Lattice spacing · energy per atom','Site index · remaining sites','PTM threshold · FCC fraction','Bond cutoff · coordination','Defect density · Voc','Fit interval · elastic slope']
+function check116(){
+ let [variable,output]=checks116[ids.indexOf(id)].split(' · ')
+ return h(t('One change, one observation','একটি পরিবর্তন, একটি পর্যবেক্ষণ'))+mark(variable+' → '+output)+p(t('Keep the reference settings. Change only ','মূল সেটিং রেখে শুধু এই রাশিটি বদলান: ')+variable+'. '+t('Enter two readings, in the same unit, for ','একই এককে দুইবারের মান দিন: ')+output)+wrap(['A','B'].map(q=>'<label>'+q+'<input type="number" step="any" data-trial></label>').join(''),'grid duo')+'<output id="delta116" aria-live="polite"></output>'+p(a.info[10+Number(bn)])+p(t('A difference alone cannot establish convergence. Repeat with a finer setting or independent samples.','দুটি মানের পার্থক্যই যথেষ্ট নয়। আরও সূক্ষ্ম সেটিং বা স্বাধীন নমুনা দিয়ে মিলিয়ে নিন।'))+link('computational.html#memo116',t('Record the result ↗','ফল লিখে রাখুন ↗'))
+}
+const transfers=[
+['CIF → cell','Å · symmetry','Pseudopotential / basis','SCF → dense grid or k-path','Energy reference (eV)','DOS ≠ bands'],
+['FCC · 320 sites','ID / type / mass','Serial → MPI if useful','Lx, Pxx · reduced units','Particle IDs · periodic box','ε = Lx/L₀ − 1','σxx = −Pxx'],
+['Coordinate order','Force field + topology','Forces · density','ps · nm','Periodic images','Time origin','Independent replicas'],
+['Mole or mass fraction','Database assessment range','K · mole fraction','Column units','Fractions sum to 1'],
+['E · ν · units','Supports · load direction','Element order','Reaction balance','Path away from singularities','Refine and repeat'],
+['Thickness · doping','Contacts · temperature','Voltage sign convention','A/cm² or mA/cm²','Pmax / incident power']]
+function flow116(){
+ let steps=pipelines[flow].slice(1)
+ return '<div class="route116">'+steps.map((s,i)=>'<details name="route116" '+(!i?'open':'')+'><summary>'+mark(num(i+1))+' '+(D[s.split(' ')[0]]?s.split(' ').map(k=>D[k].name).join(' / '):s)+'</summary>'+p(t('Check · ','মিলিয়ে দেখুন · ')+transfers[flow][i])+wrap(s.split(' ').filter(k=>Object.hasOwn(D,k)).map(tool).join('')+(s==='python'?link('https://www.originlab.com/doc/Origin-Help','OriginPro'):'')+(s==='lammps'?link('learn-lammps.html#module-8','MPI / OpenMP'):'')+(s.includes('log.lammps')?link('#files','File decoder'):''),'row')+'</details>').join('')+'</div>'
+}
+let field=0
+const investigations=[
+['Electronic structure · DFT|ইলেকট্রনিক গঠন · DFT','Why does silicon have a band gap?|সিলিকনে ব্যান্ড গ্যাপ থাকে কেন?','Start with the positions of silicon atoms in a crystal. DFT codes estimate the electron density and energy levels. Plot the bands to locate the gap, then check how the chosen functional affects its size.|সিলিকন স্ফটিকে পরমাণুগুলোর অবস্থান থেকে শুরু করুন। DFT দিয়ে ইলেকট্রনের ঘনত্ব ও শক্তিস্তর হিসাব করা যায়। ব্যান্ডের গ্রাফে ফাঁকটি খুঁজে দেখুন। ফাংশনাল বদলালে এই ব্যবধানের হিসাবও বদলাতে পারে।',0,0],
+['Molecular dynamics|মলিকিউলার ডায়নামিক্স','What happens inside a crystal as you stretch it?|টান দিলে স্ফটিকের ভেতরে কী ঘটে?','LAMMPS follows atoms as a load changes their spacing. Compare frames with the stress curve to see when the lattice rearranges. For molecules in a liquid, explore GROMACS with a suitable force field.|টান দিলে পরমাণুগুলোর দূরত্ব কীভাবে বদলায়, তা LAMMPS দিয়ে অনুসরণ করুন। পীড়নের গ্রাফের সঙ্গে একেকটি ফ্রেম মিলিয়ে দেখুন কখন বিন্যাস বদলাচ্ছে। তরলে অণুর গতি দেখতে উপযুক্ত ফোর্স ফিল্ডসহ GROMACS ব্যবহার করতে পারেন।',1,1],
+['Phase equilibria · CALPHAD|দশা সাম্য · CALPHAD','When does an alloy begin to freeze?|কোন তাপমাত্রায় গলিত সংকর ধাতু জমতে শুরু করে?','Choose an alloy and a database that covers its elements. Calculate a phase diagram, then follow one composition down from the liquid region. The first boundary marks where a solid can coexist with the melt at equilibrium.|সংকর ধাতুর উপাদান অনুযায়ী ডেটাবেস বেছে নিয়ে দশাচিত্র তৈরি করুন। নির্দিষ্ট সংযুতিতে তরল অঞ্চল থেকে নিচে নামুন। প্রথম সীমানায় সাম্যাবস্থায় তরলের সঙ্গে কঠিন দশাও থাকতে পারে।',2,4],
+['Mechanics · FEM|বলবিদ্যা · FEM','Where does a bolt hole concentrate stress?|বোল্টের ছিদ্রের পাশে কোথায় পীড়ন বেশি?','Model a plate under tension and divide it into small elements. Map stress around the hole. Use a finer mesh near the edge to check whether the peak value has settled.|ছিদ্রযুক্ত পাতের মডেলকে ছোট ছোট অংশে ভাগ করে দুই প্রান্তে টান দিন। ছিদ্রের চারপাশে পীড়নের বণ্টন দেখুন। ধার ঘেঁষে মেশ আরও সূক্ষ্ম করলেও সর্বোচ্চ মান প্রায় একই থাকে কি না যাচাই করুন।',3,2],
+['Flow & multiphysics|প্রবাহ ও মাল্টিফিজিক্স','Can a cooling channel prevent a hot spot?|শীতল তরলের প্রবাহে কি অতিরিক্ত উত্তাপ কমবে?','Start with the channel geometry and coolant flow. A flow solver can track the moving fluid. Couple heat transfer in the fluid and solid to see where the wall stays hot.|নালির আকার ও শীতল তরলের প্রবাহ নির্ধারণ করুন। ফ্লুইড সলভার দিয়ে তরলের গতি হিসাব করুন। তরল আর কঠিন দেয়ালের তাপ সঞ্চালন একসঙ্গে বিবেচনা করলে কোথায় তাপ জমছে তা বোঝা যায়।',null,3],
+['Structure building|গঠন তৈরি','What changes when one atom goes missing?|একটি পরমাণু সরিয়ে নিলে কী বদলায়?','Repeat a unit cell to build a larger crystal. Remove one atom and compare the two structures. Pass both to a compatible solver to study how neighbouring atoms relax.|একক কোষের পুনরাবৃত্তি করে বড় স্ফটিক তৈরি করুন। একটি পরমাণু সরিয়ে দুটি গঠন মিলিয়ে দেখুন। পাশের পরমাণুগুলোর নতুন অবস্থান জানতে উপযুক্ত সলভারে দুটো মডেলই শিথিল করুন।',4,6],
+['Visualization & meshing|ভিজ্যুয়ালাইজেশন ও মেশিং','Can you spot a defect among thousands of atoms?|হাজারো পরমাণুর ভিড়ে ত্রুটি চিনবেন কীভাবে?','Open a crystal file in VESTA to inspect its repeating structure. In OVITO, colour a trajectory by local atomic order. Compare nearby frames to distinguish persistent defects from thermal motion.|VESTA-তে স্ফটিকের ফাইল খুলে বিন্যাসের পুনরাবৃত্তি দেখুন। OVITO-তে স্থানীয় বিন্যাস অনুযায়ী পরমাণুতে রং দিন। পরপর কয়েকটি ফ্রেম মিলিয়ে দেখলে তাপের কারণে ক্ষণিকের নড়াচড়া আর স্থায়ী ত্রুটির পার্থক্য বোঝা সহজ হয়।',5,7],
+['Solar cells & devices|সৌরকোষ ও ডিভাইস','Where does a solar cell lose voltage?|সৌরকোষের ভোল্টেজ কমে কেন?','Build the layers of a solar cell in SCAPS-1D. Vary the density of defects at one interface while keeping the light fixed. Compare the voltage where the current density falls to zero.|SCAPS-1D-তে সৌরকোষের স্তরগুলো সাজান। আলো অপরিবর্তিত রেখে দুটি স্তরের সংযোগস্থলে ত্রুটির ঘনত্ব বদলান। কারেন্ট ঘনত্ব শূন্য হলে কত ভোল্টেজ পাওয়া যায় তা তুলনা করুন।',6,5],
+['Data science & AI|ডেটা সায়েন্স ও এআই','Can composition predict strength?|উপাদানের অনুপাত থেকে কি শক্তি অনুমান করা যায়?','Collect compositions, processing conditions and measured strengths. Use Python to fit a model on part of the data. Test it on unseen alloys to find out when the prediction breaks down.|সংযুতি, প্রক্রিয়াকরণের তথ্য ও পরীক্ষায় মাপা শক্তি সংগ্রহ করুন। একাংশ দিয়ে Python-এ মডেল প্রশিক্ষণ দিন। বাকি সংকর ধাতুর ফল মিলিয়ে দেখুন কোথায় পূর্বাভাস ভুল হচ্ছে।',7,8],
+['Scientific computing & HPC|বৈজ্ঞানিক গণনা ও HPC','Will more cores finish the same run faster?|কোর বাড়ালেই কি কাজ দ্রুত শেষ হবে?','Time the same calculation on one core and several cores. MPI connects processes while OpenMP shares work across threads. Compare elapsed times before requesting more resources through Slurm.|একই গণনা একবার একটি কোরে আরেকবার একাধিক কোরে চালান। MPI প্রসেসগুলোর মধ্যে তথ্য আদানপ্রদান করে, OpenMP থ্রেডে কাজ ভাগ করে। Slurm দিয়ে আরও রিসোর্স চাওয়ার আগে সময়ের পার্থক্য দেখুন।',null,9]
+]
+function finder(){
+ return '<section id="find116">'+intro('02',t('What do you want to <em>calculate first?</em>','প্রথমে কী <em>গণনা করতে চান?</em>'))+wrap(wrap(investigations.map(([name],i)=>btn(mark(num(i+1))+'<span>'+l(name)+'</span>','field',i,i===field)).join(''),'topics116')+select('topic116',t('Choose a topic','বিষয় বেছে নিন'),investigations.map(([s],i)=>[i,num(i+1)+'  '+l(s)]),field)+'<div id="question116" aria-live="polite">'+question116()+'</div>','finder116')+'</section>'
+}
+function question116(){
+ const [name,title,copy,g,m]=investigations[field]
+ const links=(arr,label,minor)=>mark(label)+wrap(arr.map(k=>link(minor?'#minor-'+k:D[k].url,D[k].name)).join(''),'row')
+ return '<article>'+mark(num(field+1)+'　/　'+l(name))+'<h3>'+l(title)+'</h3>'+p(l(copy))+(g===null?'':links(C[g],t('Learning guides','বিস্তারিত পাঠ')))+links(M[m],t('Supporting tools','সহায়ক টুল'),true)+'</article>'
+}
+function setField(i){
+ field=i;$('#topic116').value=i
+ root.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.field===i))
+ $('#question116').innerHTML=question116()
+}
+
 function home(){
- const model=lead.querySelector('.hero1101')
- lead.innerHTML='<div>'+mark('MI 360　 /　 '+t('MATERIALS SCIENCE','ম্যাটেরিয়ালস সায়েন্স'))+'<h1>'+t('COMPUTATIONAL <em>HUB</em>','কম্পিউটেশনাল <em>হাব</em>')+'</h1><strong>'+t('Simulate. Calculate. Understand. Discover.','সিমুলেশন করুন। হিসাব করুন। বুঝুন। আবিষ্কার করুন।')+'</strong>'+p(t('Explore computational tools that help predict, model and understand the behaviour of materials.','ম্যাটেরিয়ালসের আচরণ বোঝা, মডেল তৈরি ও পূর্বাভাস দেওয়ার জন্য প্রয়োজনীয় সফটওয়্যারগুলো চিনে নিন।'))+wrap([['major','20 · Major tools|২০টি প্রধান টুল'],['more','45 · More tools|আরও ৪৫টি টুল'],['desk','Study desk|শেখার সহায়িকা']].map(([k,s])=>'<a href="#'+k+'">'+l(s)+' ↓</a>').join(''),'row')+'</div>'
- lead.append(model)
- view.innerHTML='<section>'+intro('01',t('What do you want to calculate?','কী গণনা করতে চান?'))+wrap(goals.map((x,i)=>btn(icon(i)+'<b>'+l(x)+'</b><span>'+tasks[i]+'</span>','goal',i,chosen===i)).join(''),'grid goals')+'<div id="result"></div></section><section id="major">'+intro('02',t('Browse major computational tools','প্রধান সফটওয়্যারগুলো দেখুন'))+wrap(C.map((c,i)=>'<article>'+mark(icon([0,1,2,3,6,7,4,5][i])+' '+num(c.length)+' '+t('tools','টুল'))+'<h3>'+l(cat[i])+'</h3>'+p(l(focus[i]))+wrap(c.map(tool).join(''),'row')+'</article>').join(''),'grid duo')+'</section><section id="more">'+intro('03',t('Explore more tools','আরও সফটওয়্যার ও প্রযুক্তি'))+wrap('<label>'+t('Search','খুঁজুন')+'<input id="query" type="search" placeholder="OpenFOAM, CUDA…" value="'+e(filter)+'"></label>'+select('category',t('Category','বিভাগ'),[['',t('All categories','সব বিভাগ')],...opts(moreCat)],group),'grid duo')+'<div id="directory"></div></section><section id="desk">'+intro('04',t('Study desk','শেখার সহায়িকা'))+wrap(labels.map((x,i)=>btn(l(x),'pane',i,pane===i)).join(''),'row tabs')+'<article id="panel"></article></section><section>'+link('methods113.html',t('Method academies & research routes','গণনার পদ্ধতি ও গবেষণার পথ'),'cta')+'</section>'
+ // The FCC canvas stays mounted while the localized copy updates.
+ if(!lead.firstElementChild.hasAttribute('data-localized-lead'))lead.firstElementChild.innerHTML=mark('MI 360　 /　 '+t('COMPUTATIONAL MATERIALS SCIENCE','কম্পিউটেশনাল ম্যাটেরিয়ালস সায়েন্স'))+'<h1>'+t('COMPUTATIONAL <em>HUB</em>','কম্পিউটেশনাল <em>হাব</em>')+'</h1><strong>'+t('Simulate. Calculate. Understand. Discover.','সিমুলেশন করুন। হিসাব করুন। বুঝুন। আবিষ্কার করুন।')+'</strong>'+p(t('Explore computational tools that help predict, model and understand the behaviour of materials.','ম্যাটেরিয়ালসের আচরণ বোঝা, মডেল তৈরি ও পূর্বাভাস দেওয়ার জন্য প্রয়োজনীয় সফটওয়্যারগুলো চিনে নিন।'))+wrap([['major','20 · Major tools|২০টি প্রধান টুল'],['more','45 · More tools|আরও ৪৫টি টুল'],['desk','Study desk|শেখার সহায়িকা']].map(([k,s])=>'<a href="#'+k+'">'+l(s)+' ↓</a>').join(''),'row')
+
+ view.innerHTML=jump()+savedPath()+'<section id="major">'+intro('01',t('Explore the <em>method decks</em>','প্রধান সফটওয়্যারগুলো দেখুন'))+decks()+'</section>'+finder()+'<section id="more">'+intro('03',t('Supporting tools · <em>45</em>','আরও সফটওয়্যার ও প্রযুক্তি'))+wrap('<label>'+t('Search','খুঁজুন')+'<input id="query" type="search" placeholder="OpenFOAM, CUDA…" value="'+e(filter)+'"></label>'+select('category',t('Category','বিভাগ'),[['',t('All categories','সব বিভাগ')],...opts(moreCat)],group),'grid duo')+'<div id="directory"></div></section><section id="desk">'+intro('04',t('Study desk','শেখার সহায়িকা'))+wrap(labels.map((x,i)=>btn(l(x),'pane',i,pane===i)).join(''),'row tabs')+'<article id="panel"></article></section>'+noteForm()
  directory();desk();if(chosen>=0)recommend(false)
 }
 function directory(){
  let list=(group===''?M.flat():M[+group]).filter(k=>[k,D[k].name,D[k].full,D[k].method,...Object.values(D[k].description)].join(' ').toLowerCase().includes(filter.toLowerCase().trim()))
- $('#directory').innerHTML=p(list.length+' / 45')+wrap(list.map(k=>{
- const x=D[k],g=M.findIndex(c=>c.includes(k)),related=['quantum-espresso','gromacs','abaqus','comsol','thermo-calc','scaps-1d','ase','ovito','python','python'][g]
- return '<details name="directory113"><summary>'+logo(k)+'<b>'+x.name+'</b></summary>'+mark(l(moreCat[g]))+p(desc(x))+p(x.method+' · '+x.type)+p(l(uses113[M.flat().indexOf(k)]))+resources(x)+wrap(link(x.url,t('Quick lesson','সংক্ষিপ্ত পাঠ'))+tool(related),'row')+'</details>'
- }).join(''),'grid duo dir')
+ minorList(list)
+
+
+
 }
 function recommend(quiz){
  let [m,i,s,w]=answers;if(!quiz){i=chosen;m=6;s=5;w=2}
@@ -46,8 +179,10 @@ function recommend(quiz){
  box.innerHTML='<article>'+mark(l(goals[i]))+p(l(notes[i]))+(clash?p(t('Scale mismatch. These tools address the selected question at its native scale. Reconsider the model before using them.','নির্বাচিত স্কেলটি প্রশ্নের সঙ্গে মেলে না। প্রস্তাবিত টুল ব্যবহারের আগে মডেলের স্কেল মিলিয়ে নিন।')):'')+(quiz?p(l(['Check the alloy composition and phase.','Check oxidation states and charge balance.','Check chain length and force field.','Check doping and carrier data.','Resolve interfaces and fibre direction.','Check the medium and interface.','Check the model against a measured reference.'].map((x,n)=>x+'|'+['সংকর ধাতুর সংযুতি ও দশা দেখুন।','জারণ অবস্থা ও চার্জের ভারসাম্য দেখুন।','চেইনের দৈর্ঘ্য ও ফোর্স ফিল্ড দেখুন।','ডোপিং ও বাহকের তথ্য দেখুন।','আন্তঃপৃষ্ঠ ও তন্তুর দিক দেখুন।','মাধ্যম ও আন্তঃপৃষ্ঠ দেখুন।','পরীক্ষার তথ্যের সঙ্গে মডেল মেলান।'][n])[m])):'')+wrap(result.slice(0,3).map(k=>'<div>'+tool(k)+p(desc(D[k]))+mark(D[k].info[0])+p(D[k].info[10+Number(bn)])+'</div>').join(''))+(i===5?tool('scikit-learn'):'')+'</article>'
 }
 const types=[
+['LAMMPS','in.pull','Open this plain text driver in an editor. It includes fcc.inc, then stretches the box.|টেক্সট এডিটরে খুলুন। fcc.inc থেকে মডেল নিয়ে বাক্সে টান দেয়।'],
+['LAMMPS','fcc.inc','FCC lattice, pair model, output settings. Read it together with in.pull.|জালক, পটেনশিয়াল ও আউটপুটের সেটিং। in.pull-এর সঙ্গে পড়ুন।'],
 ['LAMMPS','data.lammps','Box, atom types and coordinates for read_data. Inspect the Atoms section in a text editor.|read_data-এর জন্য বাক্স, ধরন ও অবস্থান। টেক্সট এডিটরে Atoms অংশ দেখুন।'],
-['LAMMPS','log.lammps','Commands and thermodynamic rows. Read Step and Temp in Python or OriginPro.|কমান্ড ও তাপগতীয় তথ্য। Python বা OriginPro-তে Step ও Temp পড়ুন।'],
+['LAMMPS','log.lammps','Commands and thermodynamic rows. Inspect the thermo columns. For this test use Step, Lx and Pxx.|কমান্ড ও তাপগতীয় তথ্য। এই পরীক্ষায় Step, Lx ও Pxx দেখুন।'],
 ['LAMMPS','dump.lammpstrj','Snapshots with a box and atom fields. Import in OVITO and check particle IDs.|বাক্স ও পরমাণুর তথ্যসহ ফ্রেম। OVITO-তে খুলে আইডি দেখুন।'],
 ['GROMACS','.gro','Positions in nm, box and optional velocities. Open in VMD or a text editor.|nm-এ অবস্থান, বাক্স আর কখনও বেগ। VMD বা টেক্সট এডিটরে খুলুন।'],
 ['GROMACS','.top','Text topology. Check includes and molecule counts before grompp.|টপোলজি ফাইল। grompp-এর আগে অন্তর্ভুক্ত ফাইল ও অণুর সংখ্যা দেখুন।'],
@@ -82,8 +217,8 @@ const mistakes=[
 'Machine learning|Duplicate families leak into testing. Hold out entire composition families and compare a baseline.|একই ধরনের নমুনা দুই সেটে থাকলে নির্ভুলতা বেশি দেখায়। পুরো পরিবার আলাদা রেখে সরল মডেলের সঙ্গে তুলনা করুন।',
 'Licence & version|Missing modules break reproduction. Record the version, permissions and a minimal run.|মডিউল না থাকলে অন্যরা কাজটি করতে পারবেন না। সংস্করণ, অনুমতি ও ছোট পরীক্ষার ফল রাখুন।']
 const pipelines=[
-['DFT','Crystal','ase pymatgen','quantum-espresso vasp castep','SCF → k-path / dense grid','vesta python','Bands / DOS'],
-['Atomic MD','Cell','ase','lammps','log.lammps + dump','ovito','python','Local order / temperature'],
+['DFT','Crystal','materials-studio ase pymatgen','quantum-espresso vasp castep abinit siesta','SCF → k-path / dense grid','vesta python','Bands / DOS'],
+['Atomic MD','Cell','materials-studio ase atomsk','lammps','log.lammps + dump','ovito','python','Stress / strain'],
 ['Molecular MD','Topology + coordinates','gromacs','Minimize → NVT / NPT','Production → XTC + EDR','vmd','python','Trajectory statistics'],
 ['CALPHAD','Composition + database','thermo-calc pandat pycalphad','Equilibrium → phase fractions','python','Phase stability'],
 ['FEM','Material law','ansys-mechanical abaqus comsol','Mesh → loads → solve','Stress / strain','python','Mesh sensitivity'],
@@ -91,11 +226,11 @@ const pipelines=[
 const chart=arr=>'<ol class="flow">'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
 function desk(){
  let box=$('#panel');box.innerHTML='<h3>'+l(labels[pane])+'</h3>'+[
- ()=>wrap([['Material|ম্যাটেরিয়ালস','Metal / alloy,Ceramic / oxide,Polymer,Semiconductor,Composite,Biomaterial,Other'.split(',')],['Question|প্রশ্ন',goals],['Scale|স্কেল','Atomic,Molecular,Microscopic,Bulk,Device,Not sure|নিশ্চিত নই'.split(',')],['Workflow|কাজের ধরন',['GUI','Code','Both|দুটিই','Not sure|নিশ্চিত নই']]].map(([title,values],i)=>select('ans'+i,l(title),opts(values),answers[i])).join(''),'grid duo')+'<div id="suggest" aria-live="polite"></div>',
+ ()=>wrap([['Material|ম্যাটেরিয়ালস','Metal / alloy,Ceramic / oxide,Polymer,Semiconductor,Composite,Biomaterial,Other'.split(',')],['Question|প্রশ্ন',goals]].map(([title,values],i)=>select('ans'+i,l(title),opts(values),answers[i])).join(''),'grid duo')+'<div id="suggest" aria-live="polite"></div>',
  ()=>wrap(pair.map((k,i)=>select('pair'+i,i?'B':'A',ids.map(x=>[x,D[x].name]),k)).join(''),'grid duo')+'<div id="compare"></div>',
  ()=>'<label>'+t('File name or extension','ফাইলের নাম বা এক্সটেনশন')+'<input id="filename" placeholder="run.xtc"></label>'+wrap(types.map((v,i)=>btn(v[1],'file',i)).join(''),'row')+'<div id="meaning" aria-live="polite"></div>',
  ()=>mistakes.map(x=>{let [k,en,bd]=x.split('|');return '<details name="mist113"><summary>'+k+'</summary>'+p(t(en,bd))+'</details>'}).join(''),
- ()=>p(t('One possible route for each question. Adapt the sequence to your model.','প্রতিটি প্রশ্নের জন্য একটি সম্ভাব্য পথ। মডেল অনুযায়ী ধাপ বদলান।'))+wrap(pipelines.map(([x],i)=>btn(x,'pipe',i,i===flow)).join(''),'row')+chart(pipelines[flow].slice(1).map(s=>D[s.split(' ')[0]]?s.split(' ').map(tool).join(' / ')+(s==='python'?' / OriginPro':''):s))
+ ()=>p(t('One possible route for each question. Adapt the sequence to your model.','প্রতিটি প্রশ্নের জন্য একটি সম্ভাব্য পথ। মডেল অনুযায়ী ধাপ বদলান।'))+wrap(pipelines.map(([x],i)=>btn(x,'pipe',i,i===flow)).join(''),'row')+flow116()
  ][pane]()
  if(!pane)recommend(true)
  if(pane===1)compare()
@@ -242,6 +377,7 @@ Accelerate supported kernels on NVIDIA GPUs|NVIDIA GPU-তে সমর্থি
 Draw publication figures|গবেষণাপত্রের গ্রাফ আঁকুন`.split('\n')
 
 const steps=['Understand the software|পরিচিতি','Installation & setup|ইনস্টলেশন','Key concepts|মূল ধারণা','Inputs & controls|ইনপুট ও নিয়ন্ত্রণ','Your first project|প্রথম প্রকল্প','Design your study|নিজের গবেষণার পরিকল্পনা','AI & repository checks|এআই ও কোড যাচাই','Run & troubleshoot|গণনা ও সমস্যা সমাধান','Read the output|ফলাফল পড়ুন','Visualize & inspect|দেখুন ও বিশ্লেষণ করুন','Python / OriginPro|পাইথন ও অরিজিনপ্রো','Complete workflow|পুরো কাজের ধাপ','Further learning|আরও জানুন']
+steps.push('Check your result|ফল যাচাই করুন')
 const ver={'lammps':'22 Jul 2025 Update 4 · serial + MPI × 2','gromacs':'2025.2 · CPU','ase':'3.30.0','pymatgen':'2026.10.24','pycalphad':'0.13.0',python:'Python 3.12 · pandas 3.1.2 · Matplotlib 3.11.2'}
 const tips=[
 'Use the same atomic dataset, cell and functional. Refine one grid at a time. Compare energy per atom, forces and occupations.|পরমাণুর ডেটা, কোষ ও ফাংশনাল স্থির রাখুন। একবারে একটি গ্রিড ঘন করুন। পরমাণুপিছু শক্তি, বল ও দখলসংখ্যা তুলনা করুন।',
@@ -291,6 +427,9 @@ const lineRules=[
 [/kpoint|K_POINTS|ngkpt|kgrid/i,'Choose reciprocal space sampling.|বিপরীত জালকে নমুনা ঠিক করে।'],
 [/^dt|nsteps|integrator/,'Choose the update rule or duration for this segment.|এই পর্বের পদ্ধতি বা সময় নির্ধারণ করে।']]
 function inspectLine(name,i,r){
+if(name==='in.pull')return l(['Build the periodic FCC crystal and prepare the log and dump.|পর্যায়বৃত্ত FCC জালক, লগ ও ডাম্প প্রস্তুত করুন।','Every step, increase x at a constant engineering strain rate and move sites with the box.|প্রতি ধাপে নির্দিষ্ট হারে x বাড়ান এবং বাক্সের সঙ্গে পরমাণু সরান।','1000 × 0.005 × 0.004 = 0.02 strain.|১০০০ × ০.০০৫ × ০.০০৪ = ০.০২ বিকৃতি।'][i])
+if(name==='Run')return t('Run this in the folder containing all required inputs. Check your local executable name.','সব ইনপুট ফাইলের ফোল্ডারে চালান। আপনার সিস্টেমের executable-এর নাম মিলিয়ে নিন।')
+if(['Terminal','MPI'].includes(name))return t('Run from the extracted folder. -in selects the input script.','ফোল্ডারটি খুলে চালান। -in দিয়ে ইনপুট ফাইল বাছাই করা হয়।')
 const keyed={
 'water.sh':`Stop on errors or unset variables.|ত্রুটি বা অনির্ধারিত চলকে থামুন।
 Start writing a topology in this empty folder.|খালি ফোল্ডারে টপোলজি লেখা শুরু।
@@ -398,22 +537,23 @@ return r+' · '+l(tips[a.g])
 
 function snippet(f,code,txt=false){
  const rows=code.split('\n')
- return '<div class="code"><div class="row">'+mark(e(f))+btn(t('Copy','কপি'),'copy',0)+'</div><pre>'+rows.map((r,i)=>'<button type="button" data-line="'+i+'"><i aria-hidden="true">'+num(i+1)+'</i><code>'+e(r).replace(/^(\s*)(\S+)/,'$1<strong>$2</strong>').replace(/\b(\d+(?:\.\d+)?)\b/g,'<u>$1</u>')+'</code></button>').join('')+'</pre><p aria-live="polite">'+t('Select a line to inspect it.','ব্যাখ্যার জন্য লাইন বাছুন।')+'</p></div>'
+ return '<div class="code"><div class="row">'+mark(e(f))+(files[f]?.trim().split('\n').length>8?mark(t('Excerpt only','আংশিক')):btn(t('Copy','কপি'),'copy',0))+'</div><pre>'+rows.map((r,i)=>'<button type="button" data-line="'+i+'"><i aria-hidden="true">'+num(i+1)+'</i><code>'+e(r).replace(/^(\s*)(\S+)/,'$1<strong>$2</strong>').replace(/\b(\d+(?:\.\d+)?)\b/g,'<u>$1</u>')+'</code></button>').join('')+'</pre><p aria-live="polite">'+t('Select a line to inspect it.','ব্যাখ্যার জন্য লাইন বাছুন।')+'</p></div>'
 }
 const download=f=>'<a download href="assets/lab113/'+f+'">↓ '+f+'</a>'
 const navGuide=()=>'<nav class="row">'+link('computational.html#major',t('← Computational Hub','← কম্পিউটেশনাল হাব'))+select('switch',t('Software','সফটওয়্যার'),ids.map(k=>[k,D[k].name]),id)+'</nav>'
 function welcome(){
- const v=a.info
- lead.innerHTML='<div>'+mark(l(cat[a.g]))+'<h1>'+a.name+'</h1>'+(a.name===a.full?'':'<strong>'+a.full+'</strong>')+p(desc(a))+wrap(mark(a.type)+mark(level(a))+mark(v[0]),'row')+'</div>'+logo(id)
- view.innerHTML=navGuide()+wrap([['Research application|গবেষণায় ব্যবহার',l(studyQuestions[ids.indexOf(id)])],['Key capabilities|কী করা যায়',a.method+' · '+v[1]],['Setup|যা লাগবে',v[2]],['Limitations|সীমাবদ্ধতা',v[10+Number(bn)]]].map(([title,text])=>'<article><h3>'+l(title)+'</h3>'+p(text)+'</article>').join(''),'grid duo')+'<section>'+h(t('Useful links','প্রয়োজনীয় লিংক'))+resources(a)+'<a href="#module-1" class="cta">'+t('Start learning','শেখা শুরু করুন')+' →</a></section>'
+ const v=a.info,i=ids.indexOf(id)
+ lead.innerHTML='<div>'+mark(num(i+1)+'　/　'+l(cat[a.g]))+'<h1>'+a.name+'</h1>'+(a.name===a.full?'':'<strong>'+a.full+'</strong>')+p(desc(a))+wrap(mark(a.type)+mark(level(a))+mark(v[0]),'row')+wrap('<a class="cta" href="#module-1">'+t('Start learning','শেখা শুরু করুন')+' →</a>'+link('#module-5',t('First project','প্রথম প্রকল্প'))+savedPath(),'row jump116')+'</div>'+logo(id)
+ view.innerHTML=navGuide()+'<section class="brief116"><div>'+mark(t('Research question','গবেষণার প্রশ্ন'))+h(l(studyQuestions[i]))+p(l(observe116[i]))+link('#module-5',v[3])+'</div>'+art(a.g)+'</section>'+wrap([['Key capabilities|কী করা যায়',a.method+' · '+v[1],4],['Setup|যা লাগবে',v[2],2],['Limitations|সীমাবদ্ধতা',v[10+Number(bn)],1]].map(([title,text,n])=>'<article><h3>'+l(title)+'</h3>'+p(text)+link('#module-'+n,l(steps[n-1]))+'</article>').join(''),'facts116')+'<section>'+h(t('Learning <em>path</em>','<em>পাঠের</em> ধাপ'))+wrap([[1,3,'Foundations|ভিত্তি'],[4,7,'Build a model|মডেল তৈরি'],[8,11,'Run & analyse|গণনা ও বিশ্লেষণ'],[12,14,'Review|পর্যালোচনা']].map(([x,y,label])=>'<div>'+mark(l(label))+steps.slice(x-1,y).map((s,j)=>'<a href="#module-'+(x+j)+'"><span>'+num(x+j)+'</span>'+l(s)+'</a>').join('')+'</div>').join(''),'path116')+'</section><section>'+h(t('Useful links','প্রয়োজনীয় লিংক'))+resources(a)+'</section>'
 }
 function setup(){
  const v=a.info,py=v[0]==='Python',gui=v[0]==='GUI'
  return chart([v[2],l(setup113[ids.indexOf(id)]),a.type+' · '+(a.links[2]?link(a.links[2],t('Installation','ইনস্টলেশন')):resources(a)),py?t('Create a virtual environment with python -m venv lab. Use lab/Scripts/python.exe on Windows or lab/bin/python on Linux and macOS in place of python below.','python -m venv lab দিয়ে আলাদা পরিবেশ তৈরি করুন। নিচে python-এর বদলে Windows-এ lab/Scripts/python.exe আর Linux বা macOS-এ lab/bin/python দিন।'):gui?t('Choose your supported OS and edition. Install from the vendor. Connect the campus licence if required and open the project workspace.','সমর্থিত সিস্টেম ও সংস্করণ নিন। নির্মাতার প্যাকেজ ইনস্টল করে প্রয়োজনে প্রতিষ্ঠানের লাইসেন্স যুক্ত করুন। প্রকল্পের উইন্ডো খুলুন।'):t('Use the project binary or cluster module. For a source build follow the listed compiler and library requirements. Use WSL only where a Linux build is supported.','প্রকল্পের বাইনারি বা ক্লাস্টার মডিউল নিন। নিজে তৈরি করলে নির্দেশিকার কম্পাইলার ও লাইব্রেরি নিন। Linux সমর্থিত হলেই WSL-এর কথা ভাবুন।'),py?'python -m pip install '+(id==='python'?'pandas matplotlib':id):gui?v[5]:v[5].split(' ')[0]+' · '+t('Check the executable in PATH and run the smallest supplied example in its own folder.','PATH-এ প্রোগ্রামটি আছে কি না দেখে ছোট উদাহরণ আলাদা ফোল্ডারে চালান।'),t('Verify the first result','প্রথম ফল যাচাই করুন')+' · '+v[8+Number(bn)]])
 }
 function first(){
+ if(id==='lammps')return tension()
  const v=a.info,k=v[4].split(' ').filter(Boolean)
- return mark(t('MI 360 teaching exercise','MI 360 অনুশীলন')+' · ')+mark(ver[id]?t('Run checked','চালিয়ে দেখা হয়েছে')+' · '+ver[id]:t('Guided exercise · not run here. Match the manual for your release.','অনুশীলনটি এখানে চালানো হয়নি। নিজের সংস্করণের নির্দেশিকা মেলান।'))+'<h3>'+v[3]+'</h3>'+p(v[6+Number(bn)])+(a.g===0?p(t('Starting settings only. Match the potential to its functional and recommended cutoff. Obtain atom data separately.','শুরুর মান দেওয়া হয়েছে। পটেনশিয়ালের সঙ্গে ফাংশনাল ও কাটঅফ মেলান। পরমাণুর ডেটা আলাদা সংগ্রহ করুন।')+' '+({'quantum-espresso':link('https://www.quantum-espresso.org/pseudopotentials/','UPF'),vasp:link('https://www.vasp.at/wiki/index.php/POTCAR','POTCAR'),abinit:link('https://www.pseudo-dojo.org/','PSP8'),siesta:link('https://www.pseudo-dojo.org/','PSML') }[id]||'')):'')+wrap(k.map(download).join(''),'row')+(id==='lammps'?p(download('atoms.lammpstrj')+' · '+download('log.lammps')):'')+k.map(f=>files[f]?'<details name="code113"><summary>'+f+'</summary>'+snippet(f,files[f].trim())+'</details>':'').join('')+p('<b>'+t('Run','চালান')+'</b> · '+e(v[5]))+p(v[8+Number(bn)])+p(v[10+Number(bn)])
+ return mark(t('MI 360 teaching exercise','MI 360 অনুশীলন')+' · ')+mark(ver[id]?t('Run checked','চালিয়ে দেখা হয়েছে')+' · '+ver[id]:t('Guided exercise · not run here. Match the manual for your release.','অনুশীলনটি এখানে চালানো হয়নি। নিজের সংস্করণের নির্দেশিকা মেলান।'))+'<h3>'+v[3]+'</h3>'+p(v[6+Number(bn)])+(a.g===0?p(t('Starting settings only. Match the potential to its functional and recommended cutoff. Obtain atom data separately.','শুরুর মান দেওয়া হয়েছে। পটেনশিয়ালের সঙ্গে ফাংশনাল ও কাটঅফ মেলান। পরমাণুর ডেটা আলাদা সংগ্রহ করুন।')+' '+({'quantum-espresso':link('https://www.quantum-espresso.org/pseudopotentials/','UPF'),vasp:link('https://www.vasp.at/wiki/index.php/POTCAR','POTCAR'),abinit:link('https://www.pseudo-dojo.org/','PSP8'),siesta:link('https://www.pseudo-dojo.org/','PSML') }[id]||'')):'')+wrap(k.map(download).join(''),'row')+(id==='lammps'?p(download('atoms.lammpstrj')+' · '+download('log.lammps')):'')+k.map(f=>files[f]?'<details name="code113"><summary>'+f+(files[f].trim().split('\n').length>8?t(' · Preview',' · নমুনা'):'')+'</summary>'+(files[f].trim().split('\n').length>8?snippet(f,files[f].trim().split('\n').slice(0,5).join('\n'))+p(t('Preview only. Download the complete file above to run.','শুধু প্রথম অংশ। চালাতে উপরের সম্পূর্ণ ফাইল ডাউনলোড করুন।')):snippet(f,files[f].trim()))+'</details>':'').join('')+(k.length&&v[0]!=='GUI'?snippet('Run',v[5]):p('<b>'+t('Run','চালান')+'</b> · '+e(v[5])))+p(v[8+Number(bn)])+p(v[10+Number(bn)])
 }
 const studyQuestions=[
 'How small must the final forces be for the Si bond length to stop changing?|কত ছোট অবশিষ্ট বলে Si বন্ধনের দৈর্ঘ্য আর উল্লেখযোগ্যভাবে বদলায় না?',
@@ -421,7 +561,7 @@ const studyQuestions=[
 'Does the silicon total energy converge as the cutoff rises?|কাটঅফ বাড়ালে সিলিকনের মোট শক্তি কি স্থির হয়?',
 'How does the basis size affect the energy of silicon?|বেসিসের আকারে সিলিকনের শক্তি কতটা বদলায়?',
 'What changes when the numerical integration mesh is refined?|ইন্টিগ্রেশন গ্রিড ঘন হলে কী বদলায়?',
-'How does local FCC order change during thermal relaxation?|তাপীয় সাম্যে আসার সময় স্থানীয় FCC বিন্যাস কীভাবে বদলায়?',
+'How does axial stress change as the crystal stretches?|স্ফটিক টানলে অক্ষীয় পীড়ন কীভাবে বদলায়?',
 'Does the mean water temperature stay near the thermostat target?|পানির গড় তাপমাত্রা কি নির্ধারিত মানের কাছে থাকে?',
 'Which phases are stable at the chosen Cu content?|নির্দিষ্ট তামার পরিমাণে কোন দশা স্থিতিশীল?',
 'How does copper content change the liquidus temperature?|তামার পরিমাণের সঙ্গে লিকুইডাস তাপমাত্রা কীভাবে বদলায়?',
@@ -453,37 +593,42 @@ root.addEventListener('submit',ev=>{
 
 function lesson(){
  const g=a.g,v=a.info,b=Number(bn),pr=v[6+b],out=v[8+b],limit=v[10+b],title=v[3],file=v[1],cmd=e(v[5])
- const custom=id==='lammps'?p(t('Initialization → box → pair law → settings → minimize if needed → equilibrate → sample → save. This demo starts on a regular lattice and combines warm-up and sampling.','শুরু → বাক্স → বলের সূত্র → সেটিং → প্রয়োজনে শক্তি কমানো → সাম্য → নমুনা → সংরক্ষণ। এই উদাহরণে নিয়মিত জালক থেকে শুরু করে একই রানে প্রস্তুতি ও নমুনা নেওয়া হয়েছে।'))+p(t('Defaults here include dimension 3, boundary p p p, atom_style atomic and LJ timestep 0.005. Use read_data instead of building sites when a configuration exists. neighbor controls the extra list distance. A larger skin trades fewer rebuilds for more pairs.','এখানে ডিফল্ট dimension 3, boundary p p p, atom_style atomic ও LJ timestep 0.005। আগে তৈরি গঠন থাকলে নতুন পরমাণু তৈরির বদলে read_data নিন। neighbor-এ অতিরিক্ত দূরত্ব বাড়ালে তালিকা কমবার বানাতে হয় তবে বেশি জোড়া দেখতে হয়।')):id==='gromacs'?p(t('The water template supplies coordinates. The topology includes SPC/E constraints and parameters. Each MDP sets one stage. Use an NPT stage when density must relax at controlled pressure. Continue only after checking density and temperature.','পানির টেমপ্লেট থেকে স্থানাঙ্ক, টপোলজি থেকে SPC/E প্যারামিটার ও বাধা নিন। প্রতি MDP একটি পর্বের জন্য। নির্দিষ্ট চাপে ঘনত্ব স্থির করতে NPT পর্ব যোগ করুন। ঘনত্ব ও তাপমাত্রা দেখে এগোন।')):''
+ const inspect=l(observe116[ids.indexOf(id)])
+ const custom=id==='lammps'?snippet('in.pull',pullCode)+p(t('The included file sets the FCC lattice, LJ attraction and repulsion, and output. The timestep is 0.005. The strain rate is 0.004 per unit time.','সহায়ক ফাইলটি FCC জালক, LJ আকর্ষণ ও বিকর্ষণ এবং আউটপুট ঠিক করে। সময়ের ধাপ ০.০০৫। প্রতি একক সময়ে বিকৃতির হার ০.০০৪।'))+pullLinks(['tensile.zip']):id==='gromacs'?p(t('The water template supplies coordinates. The topology includes SPC/E constraints and parameters. Each MDP sets one stage. Use an NPT stage when density must relax at controlled pressure. Continue only after checking density and temperature.','পানির টেমপ্লেট থেকে স্থানাঙ্ক, টপোলজি থেকে SPC/E প্যারামিটার ও বাধা নিন। প্রতি MDP একটি পর্বের জন্য। নির্দিষ্ট চাপে ঘনত্ব স্থির করতে NPT পর্ব যোগ করুন। ঘনত্ব ও তাপমাত্রা দেখে এগোন।')):''
  const viz=['Compare the original and relaxed structures in VESTA after converting to CIF. Check forces alongside visible displacements.|CIF-এ রূপান্তর করে VESTA-তে আদি ও শিথিল গঠন দেখুন। সরণের সঙ্গে বল মিলিয়ে নিন।','Use the same box and particle identifiers across frames.|প্রতি ফ্রেমে একই কণার আইডি মেলান।','Label phase fields and check a tie line against equilibrium compositions.|দশা চিহ্নিত করে টাই লাইনের প্রান্তে সংযুতি মেলান।','Overlay the original and deformed mesh. Report the displacement scale and probe away from supports.|মূল ও বিকৃত মেশ একসঙ্গে দেখুন। সরণের স্কেল লিখুন ও বাধা থেকে দূরে মান নিন।','Compare original and modified cells in VESTA. For ASE inspect each trial spacing.|VESTA-তে দুই কোষ তুলনা করুন। ASE-তে প্রতি দূরত্ব দেখুন।','Inspect neighbours with fixed display settings.|একই সেটিংয়ে প্রতিবেশী দেখুন।','Overlay illuminated curves on the same axes. Change only one layer property for the next sweep.|একই অক্ষে আলোকিত অবস্থার গ্রাফ আঁকুন। পরের বার স্তরের একটি ধর্ম বদলান।','Show markers for actual rows and a separate line for any fit.|ডেটার বিন্দু ও ফিটের রেখা আলাদা রাখুন।']
- const recipe=[l(studyQuestions[ids.indexOf(id)]),title,a.method,pr,file,t('Verify input units and source data.','ইনপুটের একক ও উৎস যাচাই করুন।'),cmd,out,l(viz[g]),l(analysis[g]),limit,t('Report settings, uncertainty and comparison with a reference.','সেটিং, অনিশ্চয়তা ও রেফারেন্সের সঙ্গে তুলনা লিখুন।')]
+ const recipe=[l(studyQuestions[ids.indexOf(id)]),title,a.method,pr,file,t('Verify input units and source data.','ইনপুটের একক ও উৎস যাচাই করুন।'),cmd,out,l(viz[g]),(id==='lammps'?inspect:l(analysis[g])),limit,t('Report settings, uncertainty and comparison with a reference.','সেটিং, অনিশ্চয়তা ও রেফারেন্সের সঙ্গে তুলনা লিখুন।')]
  const gl=id==='ovito'?modifiers:terms[g]+(id==='lammps'?'\n'+potentials+'\nDump / log|Dump stores snapshots, log records the thermodynamic history. A data file initializes a system.|ডাম্পে পরমাণুর ফ্রেম, লগে তাপগতীয় ইতিহাস আর ডেটা ফাইলে প্রাথমিক গঠন থাকে।':id==='gromacs'?'\nTopology / MDP|Topology defines molecules and includes force-field data. MDP chooses the numerical experiment. grompp checks their consistency with the coordinates.|টপোলজি অণুর গঠন ও বলের তথ্য দেয়। MDP গণনার ধরন ঠিক করে। grompp স্থানাঙ্কের সঙ্গে মিল দেখে।':'')
  const body=[
  ()=>p(a.full)+p(desc(a))+p(l(focus[g]))+h(l(studyQuestions[ids.indexOf(id)]))+p(pr)+p(limit),
  setup,()=>glossary(gl),
  ()=>mark(file)+p(l(tips[g]))+p(pr)+custom+p(t('These controls apply to this exercise. Defaults and required fields vary by model.','নিয়ন্ত্রণগুলো এই অনুশীলনের জন্য। মডেলভেদে ডিফল্ট মান ও প্রয়োজনীয় ইনপুট বদলায়।')),
  first,
- ()=>p(t('Replace the example with one measurable question. Choose a baseline and a second case that changes just one quantity.','উদাহরণের জায়গায় এমন একটি প্রশ্ন নিন যার ফল মাপা যায়। একটি মূল মডেল ও একটি মাত্র মান বদলানো আরেকটি মডেল নিন।'))+planner()+p(l(analysis[g])),
+ ()=>p(t('Replace the example with one measurable question. Choose a baseline and a second case that changes just one quantity.','উদাহরণের জায়গায় এমন একটি প্রশ্ন নিন যার ফল মাপা যায়। একটি মূল মডেল ও একটি মাত্র মান বদলানো আরেকটি মডেল নিন।'))+planner()+p((id==='lammps'?inspect:l(analysis[g]))),
  ()=>p(t('Replace the brackets first. Verify commands in the manual and reproduce a small baseline. When debugging share the first error, version and smallest non-private input.','আগে বন্ধনীর তথ্য পূরণ করুন। ম্যানুয়ালে কমান্ড মিলিয়ে ছোট উদাহরণ চালান। সমস্যা হলে প্রথম ত্রুটি, সংস্করণ ও গোপন তথ্যবিহীন ছোট ইনপুট দিন।'))+snippet('Prompt',`Help me reproduce ${title} in ${a.name} [version].\nObjective and target observable: [quantity, units]. Method: ${a.method}.\nSystem: [composition, geometry]. Model: [validated parameters and source].\nConstraints: [boundaries, temperature, pressure or applicable settings].\nInputs and outputs: ${file}. Explain every choice.\nAsk for missing information. Cite the manual and propose one validation check.\nSuggest an analysis and report limitations. Never invent data.`)+p(t('Search by software and example name. Read README, licence, release tag and linked paper. Check the source of parameters separately. Save the commit, input, environment and original output before editing.','সফটওয়্যার ও উদাহরণের নামে খুঁজুন। README, লাইসেন্স, রিলিজ ও গবেষণাপত্র পড়ুন। প্যারামিটারের উৎস যাচাই করুন। পরিবর্তনের আগে কমিট, ইনপুট, পরিবেশ ও মূল ফল রাখুন।'))+resources(a),
- ()=>p(cmd)+p(pr)+p(t('Start on CPU unless the workflow specifies otherwise. GPU and MPI require compatible builds. Watch the first warning and last completed step. Compare with the serial result within numerical tolerance before scaling up.','বিশেষ নির্দেশ না থাকলে CPU দিয়ে শুরু করুন। GPU ও MPI-এর জন্য সমর্থিত সংস্করণ লাগে। প্রথম সতর্কতা ও শেষ ধাপ দেখুন। প্রসেস বাড়ানোর আগে এক প্রসেসের ফলের সঙ্গে নির্দিষ্ট সহনসীমায় মেলান।'))+p(out),
- ()=>mark(file)+p(out)+p(file)+types.filter(r=>r[0].toLowerCase()===id).map(r=>'<details name="files113"><summary>'+r[1]+'</summary>'+p(l(r[2]))+'</details>').join('')+link('computational.html#files',l(labels[2])),
+ ()=>id==='lammps'?sampleRun()+p(out):p(cmd)+p(pr)+p(t('Start on CPU unless the workflow specifies otherwise. GPU and MPI require compatible builds. Watch the first warning and last completed step. Compare with the serial result within numerical tolerance before scaling up.','বিশেষ নির্দেশ না থাকলে CPU দিয়ে শুরু করুন। GPU ও MPI-এর জন্য সমর্থিত সংস্করণ লাগে। প্রথম সতর্কতা ও শেষ ধাপ দেখুন। প্রসেস বাড়ানোর আগে এক প্রসেসের ফলের সঙ্গে নির্দিষ্ট সহনসীমায় মেলান।'))+p(out),
+ ()=>mark(file)+p(out)+p(inspect)+types.filter(r=>r[0].toLowerCase()===id).map(r=>'<details name="files113"><summary>'+r[1]+'</summary>'+p(l(r[2]))+'</details>').join(''),
  ()=>p(l(viz[g]))+(['ovito','lammps'].includes(id)?p(tool('ovito')+' · '+t('Install Basic first. Import the trajectory, scrub time, add one modifier and inspect the data table before export. Pro adds features such as integrated Python scripting. Confirm availability for your edition.','প্রথমে Basic নিন। ট্র্যাজেক্টরি খুলে সময় বদলান। একটি মডিফায়ার যোগ করে সারণি দেখে রপ্তানি করুন। Pro-তে সরাসরি Python স্ক্রিপ্টের মতো বাড়তি সুবিধা আছে। সংস্করণ মিলিয়ে নিন।'))+download('atoms.lammpstrj')+glossary(modifiers):id==='gromacs'?p('VMD · md.gro → md.xtc · '+download('temperature.xvg')+' · '+download('md.gro')+' · '+download('md.xtc')):p(out))+p(limit),
- ()=>p(l(analysis[g]))+p(t('Export two columns with units. In pandas check missing rows and sort by X. Use Matplotlib for the plot and SciPy for fits. In OriginPro import the text, designate X and Y, plot points and inspect fit residuals. Compare repeat runs with error bars.','এককসহ দুই কলাম নিন। pandas-এ খালি ঘর দেখে X অনুসারে সাজান। Matplotlib-এ গ্রাফ ও SciPy-তে ফিট করুন। OriginPro-তে ফাইল খুলে X ও Y বেছে বিন্দু আঁকুন। ফিটের ত্রুটি দেখুন। একাধিক রানের ফল ত্রুটিসীমাসহ তুলনা করুন।'))+(['lammps','ovito'].includes(id)?wrap(download('trace.py')+'<a download href="assets/lab113/log.lammps">↓ log.lammps</a>','row'):'')+wrap(tool('python')+link('https://www.originlab.com/doc/Origin-Help','OriginPro'),'row'),
- ()=>chart(recipe)+link('computational.html#workflows',l(labels[4])),
- ()=>resources(a)+wrap(({lammps:[['https://github.com/lammps/lammps/blob/develop/bench/in.lj','LJ benchmark'],['https://docs.lammps.org/pair_hybrid.html','Hybrid'],['https://docs.lammps.org/fix_nh.html','NVT / NPT']],ovito:[['https://www.ovito.org/docs/current/reference/pipelines/modifiers/index.html','Modifiers'],['https://www.ovito.org/about/ovito-pro/','Basic / Pro']], 'quantum-espresso':[['https://github.com/QEF/q-e/tree/develop/PW/examples','PW examples']]}[id]||[]).map(x=>link(...x)).join(''),'row')+p(link(a.detailUrl+(a.detailUrl.includes('?')?'':'?tool='+id),t('Original MI 360 lesson','আগের MI 360 পাঠ')))+p(link('methods113.html',t('Method academies','গণনার পদ্ধতি')))]
- lead.innerHTML='<div>'+mark(a.name+'　 /　'+num(section+1)+' of 13')+'<h1>'+l(steps[section])+'</h1>'+p(title)+'</div>'+logo(id)
- view.innerHTML='<nav class="row"><a href="#welcome">← '+a.name+'</a>'+link('computational.html',t('Hub','হাব'))+'</nav>'+wrap(wrap(steps.map((s,i)=>'<a href="#module-'+(i+1)+'" '+(section===i?'aria-current="step"':'')+'>'+num(i+1)+'　'+l(s)+'</a>').join(''),'rail')+'<article>'+select('chapter',t('Jump to a module','ধাপ বেছে নিন'),opts(steps),section)+body[section]()+([2,4,9,10].includes(section)?'<div id="experiment"></div>':'')+wrap('<a href="'+(section?'#module-'+section:'#welcome')+'">← '+t('Back','পেছনে')+'</a><a class="cta" href="'+(section<12?'#module-'+(section+2):'computational.html#major')+'">'+(section<12?t('Next','পরের ধাপ'):t('All tools','সব টুল'))+' →</a>','row pager')+'</article>','course')
+ ()=>id==='lammps'?p(t('Read Step, Lx and Pxx from the log. Plot strain (%) against tensile stress with strain on X. In OriginPro import curve.csv as X,Y. In Python run plot.py with NumPy and Matplotlib.','লগ থেকে Step, Lx ও Pxx নিন। X অক্ষে বিকৃতি (%) ও Y অক্ষে টানজনিত পীড়ন রাখুন। OriginPro-তে curve.csv খুলুন বা NumPy ও Matplotlib দিয়ে plot.py চালান।'))+pullLinks(['curve.csv','plot.py'])+p(out):p((id==='lammps'?inspect:l(analysis[g])))+p(t('Export two columns with units. In pandas check missing rows and sort by X. Use Matplotlib for the plot and SciPy for fits. In OriginPro import the text, designate X and Y, plot points and inspect fit residuals. Compare repeat runs with error bars.','এককসহ দুই কলাম নিন। pandas-এ খালি ঘর দেখে X অনুসারে সাজান। Matplotlib-এ গ্রাফ ও SciPy-তে ফিট করুন। OriginPro-তে ফাইল খুলে X ও Y বেছে বিন্দু আঁকুন। ফিটের ত্রুটি দেখুন। একাধিক রানের ফল ত্রুটিসীমাসহ তুলনা করুন।'))+(['lammps','ovito'].includes(id)?wrap(download('trace.py')+'<a download href="assets/lab113/log.lammps">↓ log.lammps</a>','row'):'')+wrap(tool('python')+link('https://www.originlab.com/doc/Origin-Help','OriginPro'),'row'),
+ ()=>chart(recipe),
+ ()=>resources(a)+wrap(({lammps:[['https://docs.lammps.org/fix_deform.html','Fix deform'],['https://docs.lammps.org/pair_hybrid.html','Hybrid'],['https://docs.lammps.org/fix_nh.html','NVT / NPT']],ovito:[['https://www.ovito.org/docs/current/reference/pipelines/modifiers/index.html','Modifiers'],['https://www.ovito.org/about/ovito-pro/','Basic / Pro']], 'quantum-espresso':[['https://github.com/QEF/q-e/tree/develop/PW/examples','PW examples']]}[id]||[]).map(x=>link(...x)).join(''),'row')]
+ body.push(check116);try{localStorage.setItem('mi116progress',JSON.stringify([id,section+1]))}catch{}
+ lead.innerHTML='<div>'+mark(a.name+'　 /　'+num(section+1)+' of 14')+'<h1>'+l(steps[section])+'</h1>'+p(title)+'</div>'+logo(id)
+ view.innerHTML='<nav class="row"><a href="#welcome">← '+a.name+'</a>'+link('computational.html',t('Hub','হাব'))+'</nav>'+wrap(wrap(steps.map((s,i)=>({0:mark(t('Understand','বোঝা')),3:mark(t('Build','মডেল তৈরি')),5:mark(t('Investigate','অনুসন্ধান')),8:mark(t('Interpret','বিশ্লেষণ'))}[i]||'')+'<a href="#module-'+(i+1)+'" '+(section===i?'aria-current="step"':'')+'>'+num(i+1)+'　'+l(s)+'</a>').join(''),'rail')+'<article><div class="meter116" style="--pct:'+((section+1)/14*100)+'%"></div>'+select('chapter',t('Jump to a module','ধাপ বেছে নিন'),opts(steps),section)+body[section]()+([2,4,9,10].includes(section)?'<div id="experiment"></div>':'')+wrap('<a href="'+(section?'#module-'+section:'#welcome')+'">← '+t('Back','পেছনে')+'</a><a class="cta" href="'+(section<13?'#module-'+(section+2):'computational.html#major')+'">'+(section<13?t('Next','পরের ধাপ'):t('All tools','সব টুল'))+' →</a>','row pager')+'</article>','course')
  if($('#experiment'))stop=window.lab113($('#experiment'),id,g,t,trace)
 }
 function paint(){
  stop();stop=()=>{};bn=document.documentElement.lang==='bn'
  const m=location.hash.match(/^#module-(\d+)$/)
- if(a){if(m&&+m[1]>=1&&+m[1]<=13){section=+m[1]-1;lesson()}else welcome()}
- else{if(location.hash==='#files')pane=2;if(location.hash==='#workflows')pane=4;home()}
+ if(a){if(m&&+m[1]>=1&&+m[1]<=14){section=+m[1]-1;lesson()}else welcome()}
+ else{home()}
  document.title=(a?a.name:t('Computational Hub','কম্পিউটেশনাল হাব'))+' | MI 360'
 }
 function aim(el){el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
 root.addEventListener('click',async ev=>{
+ if(ev.target.closest('a')?.hash===location.hash&&location.hash.startsWith('#minor-'))anchor()
  const q=ev.target.closest('button');if(!q)return;const z=q.dataset
+ if('deck'in z){goDeck(q.getAttribute('aria-expanded')==='true'?-1:+z.deck);return}if('fold'in z){fold();return}if('clear'in z){filter=group=$('#query').value=$('#category').value='';directory();$('#query').focus();return}
+ if('field'in z){setField(+z.field);return}
  if('goal'in z){chosen=+z.goal;answers[1]=chosen;if(!pane)desk();root.querySelectorAll('[data-goal]').forEach(b=>b.setAttribute('aria-pressed',b===q));recommend(false);aim($('#result'))}
  if('pane'in z){pane=+z.pane;root.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b===q));desk();aim($('#panel h3'))}
  if('file'in z){$('#filename').value=types[+z.file][1];decode(+z.file);aim($('#meaning'))}
@@ -498,10 +643,12 @@ root.addEventListener('click',async ev=>{
  }
 })
 root.addEventListener('input',({target:x})=>{
+ if(x.hasAttribute('data-trial')){let [u,v]=Array.from(root.querySelectorAll('[data-trial]'),n=>n.valueAsNumber);$('#delta116').textContent=Number.isFinite(u+v)?'Δ = '+Number((v-u).toPrecision(5))+(u?' · '+Number((100*(v-u)/Math.abs(u)).toPrecision(4))+'%':''):''}
  if(x.id==='query'){filter=x.value;directory()}
- if(x.id==='filename'){let s=x.value.toLowerCase().trim();decode(types.findIndex(r=>s===r[1].toLowerCase()||r[1].startsWith('.')&&s.endsWith(r[1])||r[1]==='dump.lammpstrj'&&s.endsWith('.lammpstrj')))}
+ if(x.id==='filename'){let s=x.value.toLowerCase().trim();if(s==='pull.lammpstrj')s='dump.lammpstrj';decode(types.findIndex(r=>s===r[1].toLowerCase()||r[1].startsWith('.')&&s.endsWith(r[1])||r[1]==='dump.lammpstrj'&&s.endsWith('.lammpstrj')))}
 })
 root.addEventListener('change',({target:x})=>{
+ if(x.id==='topic116')setField(+x.value)
  if(x.id==='category'){group=x.value;directory()}
  if(x.id.startsWith('ans')){answers[+x.id.slice(-1)]=+x.value;recommend(true)}
  if(x.id.startsWith('pair')){pair[+x.id.slice(-1)]=x.value;compare()}
@@ -510,11 +657,17 @@ root.addEventListener('change',({target:x})=>{
 })
 function anchor(){
  if(a)return
+ if(location.hash.startsWith('#minor-')&&M.flat().includes(location.hash.slice(7))){
+ if(filter||group){filter=group=$('#query').value=$('#category').value='';directory()}
+ const d=document.getElementById(location.hash.slice(1))
+ d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'});return
+ }
+ const match=location.hash.match(/^#deck\/([0-7])$/);openDeck(match?+match[1]:-1,!!match);if(match)return
  if(['#tools111','#research-route-guide'].includes(location.hash))return location.replace('methods113.html'+location.hash)
  const el=document.getElementById(['#files','#workflows'].includes(location.hash)?'desk':location.hash.slice(1))
  if(el)el.scrollIntoView()
 }
-window.addEventListener('hashchange',()=>{if(a){paint();window.scrollTo(0,0)}else if(['#files','#workflows'].includes(location.hash)){paint();anchor()}})
-new MutationObserver(()=>{if(bn!==(document.documentElement.lang==='bn'))paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+window.addEventListener('hashchange',()=>{if(a){paint();window.scrollTo(0,0)}else if(['#files','#workflows'].includes(location.hash)){pane=0;desk();root.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pane===pane));anchor()}else anchor()})
+new MutationObserver(()=>{if(bn!==(document.documentElement.lang==='bn'))keep116()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 paint();anchor()
 })()

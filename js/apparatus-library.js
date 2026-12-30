@@ -24,6 +24,7 @@ const MI360_APPARATUS_GROUPS = [{"key":"microscopy","en":"Microscopy & Imaging",
     category.value=selected||"all";
     safety.textContent=labels[language].safety;
   }
+  const opened122=new Set();
   function render(){
     const q=(search.value||"").trim().toLocaleLowerCase();const selected=category.value||"all";
     root.innerHTML="";let shown=0;
@@ -32,7 +33,11 @@ const MI360_APPARATUS_GROUPS = [{"key":"microscopy","en":"Microscopy & Imaging",
       const cards=g.items.filter(x=>!q||[x.en,x.bn,x.whatEn,x.whatBn,x.useEn,x.useBn,g.en,g.bn].join(" ").toLocaleLowerCase().includes(q));
       if(!cards.length)return;
       const section=el("section","apparatus-category-group");
-      const heading=el("h3","apparatus-category-title",language==="bn"?g.bn:g.en);
+      const heading=el("h3","apparatus-category-title");
+      const trigger=el("button","open122",language==="bn"?g.bn:g.en);
+      trigger.type="button";
+      trigger.insertAdjacentHTML("beforeend",'<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      heading.append(trigger);
       if(g.key==="mechanical"){
         const link=el("a","lab1101",language==="bn"?"ভার্চুয়াল ম্যাটেরিয়ালস ল্যাব ↗":"Virtual Materials Lab ↗")
         link.href="virtual-lab.html";heading.append(link)
@@ -53,6 +58,20 @@ const MI360_APPARATUS_GROUPS = [{"key":"microscopy","en":"Microscopy & Imaging",
         link.setAttribute("aria-label",(language==="bn"?x.bn:x.en)+"  -  "+labels[language].details);
         card.append(title,what,use,link);grid.append(card);shown++;
       });
+      grid.id="deck122-"+g.key;
+      trigger.setAttribute("aria-controls",grid.id);
+      const show=(animate)=>{
+        grid.hidden=false;trigger.setAttribute("aria-expanded","true");
+        if(!animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+        const first=grid.firstElementChild.getBoundingClientRect();
+        const rects=Array.from(grid.children,c=>c.getBoundingClientRect());
+        rects.forEach((r,i)=>grid.children[i].animate([
+         {opacity:0,transform:"translate("+(first.left-r.left)+"px,"+(first.top-r.top+14)+"px) rotate("+(-5+i%5)+"deg) scale(.88)"},
+         {opacity:1,transform:"none"}],{duration:510,delay:Math.min(80,960/rects.length)*i,fill:"backwards",easing:"cubic-bezier(.18,.74,.22,1)"}));
+      };
+      grid.hidden=true;trigger.setAttribute("aria-expanded","false");
+      if(q||selected!=="all"||opened122.has(g.key))show(false);
+      trigger.onclick=()=>{opened122.add(g.key);if(grid.hidden)show(true)};
       section.append(heading,grid);root.append(section);
     });
     count.textContent=language==="bn"?`${shown} ${labels[language].count}`:`${shown} ${labels[language].count}`;

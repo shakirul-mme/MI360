@@ -318,10 +318,11 @@
       "</svg>"
     );
   }
+  const outlook117=[["গ্রাফিন", "Some conductive inks use overlapping graphene flakes to carry current. Flexible displays need more uniform films that stay conductive after repeated bending.", "কিছু পরিবাহী কালিতে গ্রাফিনের পাতগুলো পরস্পর ছুঁয়ে বিদ্যুৎ চলার পথ তৈরি করে। ভাঁজ করা যায় এমন পর্দায় ব্যবহারের জন্য বারবার বাঁকালেও পরিবাহিতা ধরে রাখে এমন সমান স্তর দরকার।"], ["কার্বন ন্যানোনল", "Battery makers use nanotubes to connect active particles electrically. In lightweight structural cables, alignment and load transfer between tubes remain key challenges.", "ব্যাটারির ইলেকট্রোডে সক্রিয় কণাগুলোর মধ্যে বিদ্যুৎ চলার পথ তৈরি করে এই নল। হালকা অথচ শক্ত তার তৈরির জন্য নলগুলোকে একই দিকে সাজানো ও এক নল থেকে অন্য নলে ভার সঞ্চালন জরুরি।"], ["ম্যাক্সিন", "Laboratory films screen electromagnetic interference. Wearable sensors could exploit changes in resistance under strain if oxidation can be controlled.", "গবেষণাগারে পাতলা স্তর দিয়ে তড়িৎচুম্বকীয় বিঘ্ন কমানো হয়েছে। জারণ ঠেকানো গেলে টানে রোধের পরিবর্তন মেপে পরিধানযোগ্য যন্ত্রে শরীরের নড়াচড়া শনাক্ত করা যেতে পারে।"], ["উচ্চ এনট্রপির সংকর ধাতু", "Researchers test wear-resistant coatings on tools. Alloys for hot turbine parts must also resist oxidation and slow deformation over thousands of hours.", "যন্ত্রের ঘর্ষণজনিত ক্ষয় কমাতে এসব ধাতুর প্রলেপ নিয়ে পরীক্ষা চলছে। টারবাইনে ব্যবহারের আগে দেখতে হবে দীর্ঘ সময় উচ্চ তাপে জারণ ও ধীর বিকৃতি কতটা ঠেকানো যায়।"], ["ধাতব ও জৈব এককের ছিদ্রযুক্ত কাঠামো", "Selected porous frameworks already store specialty gases. Tailored pores could capture carbon dioxide from humid exhaust if regeneration takes little energy.", "বিশেষ কিছু গ্যাস সংরক্ষণে এই কাঠামোর ক্ষুদ্র ছিদ্র কাজে লাগে। কম শক্তিতে আটকে থাকা গ্যাস ছাড়ানো গেলে আর্দ্র ধোঁয়া থেকে কার্বন ডাইঅক্সাইড পৃথক করার সুযোগ বাড়বে।"], ["নিজে থেকে ক্ষত সারাতে সক্ষম ম্যাটেরিয়ালস", "Some protective films smooth out fine scratches when warmed. Structural composites would need to recover load capacity after deeper or repeated damage.", "কিছু সুরক্ষাস্তরে তাপ পেলে সরু আঁচড় মিলিয়ে যায়। ভারবাহী যৌগিক পদার্থে গভীর ক্ষতের পরও আগের মতো ভার নেওয়ার ক্ষমতা ফেরানো যায় কি না, তা নিয়ে গবেষণা চলছে।"], ["কঠিন ইলেকট্রোলাইটের ব্যাটারি", "Small thin-film cells power low-energy electronics. Scaling to vehicles requires reliable contact between solid layers through many charging cycles.", "পাতলা স্তরের ক্ষুদ্র ব্যাটারি কম শক্তির বৈদ্যুতিন যন্ত্রে ব্যবহৃত হয়। গাড়িতে ব্যবহারের জন্য বহুবার চার্জ দেওয়ার পরও কঠিন স্তরগুলোর সংযোগ অটুট রাখা দরকার।"], ["বিশেষ নকশায় গড়া কৃত্রিম ম্যাটেরিয়ালস", "Patterned surfaces steer radio waves in antenna systems. Tuned acoustic structures could suppress low-frequency noise in thinner panels.", "অ্যান্টেনায় বিশেষ নকশার পৃষ্ঠ বেতার তরঙ্গের দিক নিয়ন্ত্রণ করে। একই নীতিতে পাতলা দেয়ালেও কম কম্পাঙ্কের গুঞ্জন কমানোর গবেষণা চলছে।"], ["কোয়ান্টাম ম্যাটেরিয়ালস", "Superconducting magnets produce strong fields in MRI scanners. New quantum devices need materials that preserve delicate electronic states despite noise.", "এমআরআই যন্ত্রে অতিপরিবাহী চুম্বক শক্তিশালী চৌম্বকক্ষেত্র তৈরি করে। ভবিষ্যতের কোয়ান্টাম যন্ত্রে বাইরের বিঘ্ন থেকে ইলেকট্রনের সংবেদনশীল অবস্থা রক্ষা করা জরুরি।"], ["হ্যালাইড পেরোভস্কাইট", "Tandem cells pair a perovskite layer with silicon to use different parts of sunlight. Long outdoor lifetimes require protection from moisture and heat.", "যুগল সৌরকোষে পেরোভস্কাইট ও সিলিকন সূর্যালোকের ভিন্ন অংশ শোষণ করে। ছাদে দীর্ঘদিন ব্যবহার করতে হলে তাপ ও আর্দ্রতায় স্তরগুলো যেন নষ্ট না হয় তা নিশ্চিত করতে হবে।"], ["প্রকৃতির আদলে তৈরি স্তরিত ম্যাটেরিয়ালস", "Shell-inspired test panels deflect advancing cracks at interfaces. Lightweight protective panels could benefit if large sheets retain this structure.", "ঝিনুকের খোলসের আদলে তৈরি পরীক্ষামূলক পাতের সংযোগতলে ফাটল দিক বদলায়। বড় পাতেও এই গঠন বজায় রাখা গেলে হালকা সুরক্ষাবর্মে কাজে লাগতে পারে।"], ["আগের আকৃতি ফিরে পায় এমন সংকর ধাতু", "Nickel-titanium stents expand after delivery into a vessel. Compact robotic actuators could use thermal shape recovery if heating and cooling become faster.", "রক্তনালিতে পৌঁছানোর পর নিকেল ও টাইটানিয়ামের তৈরি স্টেন্ট প্রসারিত হয়। দ্রুত গরম ও ঠান্ডা করা গেলে তাপে আকৃতি ফিরে পাওয়ার ধর্মটি ছোট রোবটের অঙ্গ সঞ্চালনে কাজে লাগতে পারে।"], ["উন্নত সিরামিক", "Silicon nitride balls reduce rotating mass in hybrid bearings. Ceramic composites could serve hotter engines if coatings limit damage from steam.", "বিয়ারিংয়ে সিলিকন নাইট্রাইডের বল ঘূর্ণায়মান অংশের ভর কমায়। জলীয় বাষ্পের ক্ষতি ঠেকানো গেলে আরও বেশি তাপমাত্রার ইঞ্জিনে সিরামিকের যৌগিক অংশ ব্যবহার করা যাবে।"], ["অতি উচ্চ তাপমাত্রা সহনশীল সিরামিক", "Researchers expose zirconium diboride composites to intense heat flux. Sharp leading edges on high-speed vehicles also need resistance to oxidation and thermal shock.", "জিরকোনিয়াম ডাইবোরাইডের যৌগিক নমুনায় প্রবল তাপপ্রবাহের প্রভাব পরীক্ষা করা হয়। অতিদ্রুত যানের সামনের ধারালো অংশে ব্যবহারের জন্য জারণ ও হঠাৎ তাপমাত্রা বদলের ধাক্কাও সহ্য করতে হবে।"], ["দ্বিমাত্রিক অর্ধপরিবাহী", "Atomically thin channels switch current in experimental transistors. Dense circuits will require low-resistance contacts and uniform growth across a wafer.", "পরীক্ষামূলক ট্রানজিস্টরে কয়েক পরমাণু পুরু স্তর দিয়ে বিদ্যুৎপ্রবাহ নিয়ন্ত্রণ করা হয়। ক্ষুদ্র পরিসরে অনেক বর্তনী বসাতে পুরো ওয়েফারে সমান স্তর ও কম রোধের সংযোগ দরকার।"], ["তাপ সুরক্ষা", "Re-entry capsules use sacrificial shields that carry heat away as they erode. Reusable vehicles need surfaces that survive repeated heating with little repair.", "বায়ুমণ্ডলে ফেরার সময় মহাকাশযানের সুরক্ষাস্তর ক্ষয়ে গিয়ে তাপ সরিয়ে নেয়। পুনর্ব্যবহারযোগ্য যানের জন্য এমন আবরণ প্রয়োজন যা বারবার উত্তপ্ত হলেও সামান্য মেরামতেই আবার ব্যবহার করা যায়।"]];
   window.IHmodule = (A) => {
     cancelAnimationFrame(A.raf);
     const { work, S, L, sel, btn, tabs, split, render, result, range, $ } = A,
-      n = topics.map((d) => d[0]),
+      n = topics.map((d,i) => d[0].split("|")[0]+"|"+outlook117[i][0]),
       k = S.topic ?? 0,
       j = S.compare ?? (k + 1) % n.length,
       t = S.t ?? 55;
@@ -339,9 +340,9 @@
     const q = S.quiz ?? k,
       opts = [(q + 3) % 16, q, (q + 7) % 16].sort((a, b) => a - b);
     let [title, question, why, doi] = reading[k];
-    const links = `<div class="read106"><small>${L("READ MORE · ENGLISH|আরও পড়ো · ইংরেজি")}</small>
+    const links = `<div class="read106"><small>${L("READ MORE · ENGLISH|আরও পড়ুন · ইংরেজি")}</small>
 <a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">${title} ↗</a>
-<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(n[k].split("|")[0] + " " + topics[k][2].split("|")[0] + " review")}" target="_blank" rel="noopener noreferrer">${L("Find review articles on Google Scholar|Google Scholar-এ পর্যালোচনা খোঁজো")} ↗</a></div>`;
+<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(n[k].split("|")[0] + " " + topics[k][2].split("|")[0] + " review")}" target="_blank" rel="noopener noreferrer">${L("Find review articles on Google Scholar|Google Scholar-এ পর্যালোচনা খুঁজুন")} ↗</a></div>`;
     work.innerHTML =
       `<style>
 #ih .nav106{display:flex;align-items:center;gap:9px;margin:20px 0;flex-wrap:wrap}
@@ -393,19 +394,20 @@
               "</small><br>" +
               L(topics[k][2]),
           ) +
+          "<h3>"+L("Where it works and what comes next|আজকের ব্যবহার ও আগামীর সম্ভাবনা")+"</h3><p>"+L(outlook117[k].slice(1).join("|"))+"</p>"+
           "<h3>" +
           L("Research challenge|গবেষণার চ্যালেঞ্জ") +
           "</h3>" +
           L(topics[k][3]) +
-          `<details class="compare106" ${S.compare != null ? "open" : ""}><summary>${L("Compare materials|তুলনা করো")}</summary>` +
+          `<details class="compare106" ${S.compare != null ? "open" : ""}><summary>${L("Compare materials|তুলনা করুন")}</summary>` +
           sel("Compare with|তুলনা করুন", n, "compare", j) +
           L(topics[j][1]) +
           "<br>" +
           L(topics[j][2]) +
           "</details>",
       ) +
-      '<div class="panel"><small>' +
-      L("Discovery quiz|কুইজ") +
+      '<div class="panel" style="position:relative;top:6pt"><small>' +
+      L("Discovery quiz|আবিষ্কারের কুইজ") +
       "</small><h3>" +
       L("Which example fits this use?|এই ব্যবহারের সঙ্গে কোনটি মেলে?") +
       " " +

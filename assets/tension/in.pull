@@ -1,0 +1,3 @@
+include fcc.inc
+fix pull all deform 1 x erate 0.004 remap x
+run 1000

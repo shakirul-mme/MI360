@@ -1343,3 +1343,61 @@
   #research .rax-journal-card, #research .rax-journal-metric, #research .rax-journal-tool { padding:14px; }
   #research .rax-journal-route > div { font-size:12px; }
 }
+
+/* Research Arena entrance */
+#research .rd119{padding:36px 4px 56px;isolation:isolate}
+#research .rd119 [hidden]{display:none!important}
+.rd119 button{font:inherit;color:#ffefd9;cursor:pointer;border:1px solid #a9744b;border-radius:19px;scroll-margin:106px}
+.rd119 button:focus-visible{outline:3px solid #ffd291;outline-offset:4px}
+.rd119 .rdCover{width:min(92%,630px);display:grid;justify-items:center;text-align:center;position:relative;margin:auto;padding:36px 20px;gap:21px;background:radial-gradient(ellipse at top,#7d3342,transparent 80%),#370e1c;box-shadow:inset 0 0 0 6px #39101c,inset 0 0 0 7px #ce985951,0 16px 38px #16000960}
+.rdCover:before,.rdCover:after{content:"";position:absolute;inset:2px 7px -7px;border-radius:inherit;z-index:-1;background:#582030;border:1px solid #996542;transform:rotate(-3deg);transition:transform .4s}
+.rdCover:after{transform:rotate(3deg);background:#2c1018}
+.rdCover:hover:before{transform:rotate(-5deg)}
+.rdCover:hover:after{transform:rotate(5deg)}
+.rdCover strong,#rdHand h3{font:italic 500 clamp(27px,3.3vw,42px)/1.17 Cambria,Georgia,serif;color:#ffeacf;margin:0;max-width:18em;text-wrap:balance}
+.rdIndex,.rdTop{color:#f0c388;font:600 13px/1.5 Cambria,serif;letter-spacing:.12em}
+.rdAction{background:#f3cc93;color:#320b18;font-weight:700;padding:10px 25px;border-radius:50px;transition:transform .24s}
+.rdCover:hover .rdAction{transform:translateY(-3px)}
+#rdHand{scroll-margin-top:106px;background:#1a0811;border:1px solid #eab5784a;padding:clamp(14px,2vw,30px);border-radius:22px}
+.rdTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rdTop .rdFold{font-size:15px;letter-spacing:0;white-space:nowrap;background:#481924;padding:10px 15px}
+.rdGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:23px;perspective:1200px}
+.rdGrid .rdChoice{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0;background:linear-gradient(147deg,#592033,#2e0e19);border-color:#eaba752e;padding:20px;transition:translate .3s,border-color .3s,box-shadow .3s}
+.rdChoice .rdTop{width:100%}
+.rdChoice svg{width:30px;height:30px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.4;fill:none}
+.rdChoice b{font:600 23px/1.18 Cambria,Georgia,serif}
+.rdChoice small{font:400 16px/1.45 Cambria,Georgia,serif;color:#ead6cd}
+.rdNext{margin-top:auto;align-self:flex-end;color:#ffcc88;font-size:22px}
+.rdChoice:is(:hover,:focus-visible){translate:0 -5px;border-color:#efc281;box-shadow:0 10px 25px #0005}
+html[lang=bn] .rd119 *{letter-spacing:normal;line-height:1.55}
+@media(max-width:990px){.rdGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.rdGrid{grid-template-columns:1fr}.rdGrid .rdChoice{padding:15px;gap:7px}.rdChoice .rdNext{position:absolute;right:16px;top:48px}.rdChoice b{padding-right:25px}.rdChoice{position:relative}.rdCover strong{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){
+.rdChoice{animation:deal119 .48s cubic-bezier(.21,.75,.26,1) calc(var(--j)*60ms) both}
+@keyframes deal119{from{opacity:0;transform:translate(clamp(-7vw,calc((3.5 - var(--j))*30%),7vw),-26px) scale(.85) rotate(-5deg)}to{opacity:1;transform:none}}
+}
+
+body[data-page=research] #pageIntro[hidden]{display:none!important}
+#research .rax-hero #pageIntroTitle{font:500 clamp(34px,5.2vw,64px)/1.08 Cambria,Georgia,serif;letter-spacing:-.03em;margin:0 0 18px;color:#f7eadc}
+#research .rax-hero #pageIntroText{font:inherit;font-size:15px;line-height:1.6;color:#d8bfb7;margin:8px 0 0;max-width:660px}
+#research .rdBack{display:inline-block;margin-top:16px}
+#research .rdStart{padding:10px 16px;min-height:40px;font-size:14px;margin:0 0 18px}
+#rdDock{position:relative;scroll-margin-top:calc(var(--nav-height,88px) + 6px);padding:15px 0;z-index:12}
+#rdDock[hidden]{display:none!important}
+#rdDock .rdGrid{margin:0;display:flex;align-items:stretch;gap:6px;perspective:none}
+#rdDock .rdChoice{animation:none;transform-origin:0 0;flex:1 1 auto;align-items:center;justify-content:center;text-align:center;border-radius:11px;min-height:50px;white-space:nowrap;padding:10px 7px;cursor:pointer;line-height:1.25;position:relative;transform-style:flat;color:#ffefd9;border:1px solid #eaba7540}
+#rdDock .rdChoice>:not(b){display:none}
+#rdDock .rdChoice b{font:600 clamp(13px,1.06vw,16px)/1.35 Cambria,Georgia,serif;padding:0}
+#rdDock .rdChoice[aria-current=page],#rdDock .rdChoice:hover{background:linear-gradient(145deg,#82354a,#491423);border-color:#eab675;color:#ffdaa1}
+#rdDock .rdChoice:focus-visible{outline:2px solid #ffc979;outline-offset:-3px}
+@media(max-width:1220px){#rdDock{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#aa7759 transparent}#rdDock .rdChoice{flex:1 0 auto;padding-inline:14px}}
+@media(prefers-reduced-motion:no-preference){#rdDock:has(.rdChoice:active) .rdChoice{translate:none}}
+#rdDock.dealing .inTransit{translate:none;transition:none}
+#rdDock.dealing .inTransit>.rdFace{position:absolute;display:flex;inset:0;flex-direction:column;align-items:stretch;gap:12px;text-align:left;padding:20px;white-space:normal;transform-origin:0 0;pointer-events:none;box-sizing:border-box}
+#rdDock .rdFace b{font-size:23px;line-height:1.18}
+#rdDock .rdChoice>b{transform-origin:left top}
+#research .rax-hero{margin-top:20px}
+@media(max-width:1220px){#rdDock.dealing{overflow:hidden;padding-bottom:calc(100vh + 15px);margin-bottom:-100vh;pointer-events:none}}
+@media(max-width:570px){#rdDock.dealing .inTransit>.rdFace{padding:15px;gap:7px}}
+
+.rd119 .rdCover{zoom:.83;width:min(76.36%,630px)}

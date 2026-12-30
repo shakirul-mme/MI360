@@ -1313,13 +1313,20 @@ part(0,-1.39,-.17,0,true)
 profile([[-4,.11],[-2.66,.21],[-2.28,.12],[-1.58,.18],[-1.58,-.24],[-2.29,-.39],[-3.97,-.86]],.36,wood)
 box(-4.04,-.36,0,.09,1.04,.44,dark,.035)
 part(1,0,.54,0)
-box(-.48,.03,0,2.35,.58,.45,gray,.047)
-repeat(5,i=>disk(-1.43+i*.43,.04,.24,.048,.016,dark))
+// Illustrative section through a steel shell. Slide the front skin away.
+box(-.48,.03,-.194,2.35,.58,.062,gray,.015)
+for(let y of [-.23,.29])box(-.48,y,0,2.35,.06,.4,steel,.012)
+for(let x of [-1.62,.66])box(x,.03,0,.07,.49,.4,steel,.01)
+box(-.48,.03,-.13,2.15,.35,.055,black,.018)
+for(let i=0;i<9;i++)box(-1.43+.237*i,.03,-.086,.011,.31,.01,gray,0,[0,0,-.42])
+const face=box(-.48,.03,.209,2.35,.55,.042,gray,.014)
+face.userData.skin122=true
+repeat(5,i=>{disk(-1.43+i*.43,.04,.24,.048,.016,dark);g.children.at(-1).userData.skin122=true})
 pipe([[-1,-.25,0],[-.87,-.58,0],[-.33,-.57,0],[-.22,-.24,0]],.035,gray)
 part(2,0,1.08,0,true)
 rod([-1.62,.32,0],[.58,.32,0],.21,dark)
 for(let x of [-1.34,-1.21,-1.08])ring(x,.32,0,.205,.018,gray,[0,pi/2,0])
-part(3,1.1,.54,0)
+part(3,1.73,.54,0)
 rod([.54,.13,0],[4,.13,0],.105,gray,.084)
 rod([1.41,.35,0],[2.3,.35,0],.117,dark)
 rod([2.3,.35,0],[2.59,.14,0],.111,dark)
@@ -1331,6 +1338,10 @@ box(-1.35,-.79,0,.39,1.14,.32,wood,.087,[0,0,-.28])
 part(5,.16,-.93,0,true)
 profile([[-.23,-.21],[.5,-.21],[.67,-.85],[.93,-1.28],[1.34,-1.65],[.79,-2.14],[.24,-1.58],[-.06,-1.01]],.32,dark)
 repeat(4,i=>pipe([[-.11+.143*i,-.4,.19],[.15+.14*i,-1.15,.19],[.85+.109*i,-1.98+.1*i,.19]],.026,gray))
+if(n>6){
+ part(6,1.51,1.28,.54)
+ lathe(.26,-.61,0,[[0,-.26],[.091,-.26],[.092,.015],[.078,.1],[.048,.18],[.009,.254],[0,.26]],copper,[0,0,-Math.PI/2])
+}
 }
 if(k===15){
 angle=[.55,.19]
@@ -1943,10 +1954,16 @@ ball(0,-1.97,-.64,.58,.42,.47,dark);rod([0,-2.16,-.64],[0,-1.82,-.64],.53,black)
                   : V();
           g.position.lerpVectors(a.position, end, p);
           let alpha =
-            mode === 2 && d.outer ? 0.13 : mode === 3 && i !== index ? 0 : 1;
+            mode === 2 && d.outer ? (tech===14&&i===5?.065:.13) : mode === 3 && i !== index ? 0 : 1;
           d.opacity = a.opacity + (alpha - a.opacity) * p;
           g.visible = d.opacity > 0.002;
           g.children.forEach((o) => {
+            if(o.userData.skin122){
+              const pull=animation.pull+(Number(mode===1)-animation.pull)*p;
+              o.position.y=(o.geometry.type==="CylinderGeometry"?.04:.03)-pull*.86;
+              o.position.z=(o.geometry.type==="CylinderGeometry"?.24:.209)+pull*.93;
+              o.userData.pull=pull;
+            }
             let m = o.material;
             m.opacity = m.userData.alpha * d.opacity;
             if (mode === 3 && i === index)
@@ -2034,6 +2051,7 @@ ball(0,-1.97,-.64,.58,.42,.47,dark);rod([0,-2.16,-.64],[0,-1.82,-.64],.53,black)
       tip.hidden = true;
       animation = {
         layer,
+        pull: tech===14 ? (model.groups[1].children.find(o=>o.userData.skin122)?.userData.pull||0) : 0,
         camera: diff ? null : viewState,
         start: performance.now(),
         duration: diff || reduce() ? 1 : mode === 3 ? 480 : 730,

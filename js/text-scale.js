@@ -37,10 +37,10 @@
         if (Number.isFinite(computed)) node.dataset.miBodyBaseSize = String(Math.max(node.matches("p,.topic-body") && node.closest("main") ? 15 : MIN_BODY_PX, computed));
       }
       const base = Number.parseFloat(node.dataset.miBodyBaseSize);
-      if (Number.isFinite(base)) changes.push([node,Math.max(MIN_BODY_PX,base*steps[index])]);
+      if (Number.isFinite(base)) changes.push([node,Math.max(MIN_BODY_PX, (matchMedia('(max-width: 759px)').matches?Math.max(Math.min(base,14),base*(base>=18?.85:.9)):base)*steps[index])]);
     });
     changes.forEach(([node,size])=>{
-      node.style.fontSize = size+'px';
+      node.style.fontSize = (node.matches('#ih[data-module="0"] .gridI .tile p')?size*.9:size)+'px';
     });
   }
 

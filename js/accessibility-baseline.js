@@ -8,7 +8,7 @@
     while ((node = walker.nextNode())) {
       if (!node.nodeValue.trim()) continue;
       const el = node.parentElement;
-      if (!el || el.closest(SKIP)) continue;
+      if (!el || el.closest(SKIP) || ((matchMedia("(max-width:759px)").matches && el.closest(".footer-right,.footer-brand,.brand-copy")) || (matchMedia("(max-height:520px) and (pointer:coarse)").matches && el.closest(".site-footer")))) continue;
       if (el.matches('p,li,blockquote,dd,dt') || el.closest('p,li,blockquote,dd,dt')) continue;
       touched.add(el);
     }

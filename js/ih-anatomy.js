@@ -200,6 +200,25 @@ Doors|দরজা;Stainless steel;Chromium forms a protective surface film.|ক
 Condenser|কনডেনসার;Copper;Conducts heat and electricity efficiently.|তাপ ও বিদ্যুৎ সহজে চলে।;Aluminium;Lighter but less conductive.|হালকা, পরিবাহিতা কম।
 Compressor casing|কম্প্রেসর;Steel;High stiffness helps preserve alignment.|দৃঢ়তায় আকার বজায় থাকে।;Al alloy;Lower mass and stiffness.|হালকা ও কম দৃঢ়।`,
   );
+  kit[14][2].push(["Bullet · projectile|বুলেট · প্রক্ষিপ্ত অংশ","Copper alloy jacket|তামার সংকর ধাতুর আবরণ","A bullet is the projectile, not the whole cartridge. This enlarged illustration shows its metal jacket, which covers a separate core.|বুলেট হলো কার্তুজের যে অংশটি ছুটে যায়। বড় করে দেখানো এই নমুনার বাইরের ধাতব আবরণটি ভেতরের কোরকে ঢেকে রাখে।","Unjacketed material|আবরণবিহীন নমুনা","Without a jacket the core surface is exposed. This model illustrates material layers only.|আবরণ না থাকলে কোরের পৃষ্ঠ উন্মুক্ত থাকে। মডেলটি শুধু ম্যাটেরিয়ালসের স্তর বোঝায়।"]);
+  const roles122=[
+  "A phone needs a clear screen that resists cracking and a thin body that sheds heat. Materials engineers tune the surface compression in the cover glass and compare heat spreaders by mapping temperatures around the processor. They also check how repeated charging affects battery capacity and swelling.|ফোনের পর্দা স্বচ্ছ রাখতে হয়, আবার হাত থেকে পড়লে যেন সহজে না ফাটে সেদিকেও নজর দিতে হয়। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা কাচের পৃষ্ঠে সংকোচনজনিত পীড়ন নিয়ন্ত্রণ করেন এবং প্রসেসরের চারপাশে তাপমাত্রা মেপে তাপ ছড়ানোর উপযোগী স্তর বাছেন। বারবার চার্জ দিলে ব্যাটারির ধারণক্ষমতা কতটা কমে বা সেল ফুলে ওঠে কি না, তাও পরীক্ষা করেন।",
+  "In an electric car, a lighter enclosure can save energy, but it still has to protect the battery in a crash. Engineers compare how candidate alloys deform under impact and how effectively the cooling plate draws heat from the cells.|বৈদ্যুতিক গাড়ির ব্যাটারির খোলস হালকা হলে শক্তি সাশ্রয় হয়, তবে সংঘর্ষেও সেলগুলো সুরক্ষিত থাকা চাই। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা আঘাতে বিভিন্ন সংকর ধাতু কীভাবে বিকৃত হয় তা তুলনা করেন। শীতলকারী পাত সেলগুলো থেকে কত দ্রুত তাপ সরায়, তাও মাপেন।",
+  "Engineers orient carbon fibres along the loads in a wing to keep it stiff without excess mass. Inside the engine, they test how slowly a nickel superalloy deforms under sustained heat and load, and whether its ceramic coating survives repeated heating and cooling.|কম ওজনে ডানা দৃঢ় রাখতে ম্যাটেরিয়ালস ইঞ্জিনিয়াররা বলের দিক অনুযায়ী কার্বন তন্তু সাজান। ইঞ্জিনের ভেতরে দীর্ঘ সময় তাপ ও ভারের প্রভাবে নিকেলভিত্তিক সুপারঅ্যালয় কত ধীরে বিকৃত হয়, তা মাপেন। বারবার তাপমাত্রা বদলালেও সিরামিক প্রলেপ অক্ষত থাকে কি না দেখেন।",
+  "Engineers control impurities in silicon so transistors switch predictably. They measure leakage through very thin insulating layers and check that metal connections remain intact as the chip heats up and cools down.|ট্রানজিস্টর যেন নির্ভরযোগ্যভাবে কাজ করে, সে জন্য ম্যাটেরিয়ালস ইঞ্জিনিয়াররা সিলিকনে মেশানো অন্যান্য মৌলের পরিমাণ নিয়ন্ত্রণ করেন। অতি পাতলা অন্তরক ভেদ করে কতটা বিদ্যুৎ চলে যায় তা মাপেন এবং তাপমাত্রা বদলালে ধাতব সংযোগ অক্ষত থাকে কি না দেখেন।",
+  "In a hip replacement, the stem must withstand repeated steps while the joint surfaces slide against each other. Engineers test titanium for fatigue, measure wear particles from the joint and assess how surrounding tissue responds to the materials.|কৃত্রিম নিতম্বের দণ্ডে প্রতি পদক্ষেপে ভার পড়ে, আর অস্থিসন্ধির দুটি পৃষ্ঠ পরস্পরের ওপর দিয়ে সরে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা বারবার ভার দিলে টাইটানিয়ামে ফাটল ধরে কি না এবং ঘর্ষণে কত কণা বের হয় তা পরীক্ষা করেন। আশপাশের টিস্যুতে এসব ম্যাটেরিয়ালসের প্রভাবও মূল্যায়ন করেন।",
+  "In a tandem cell, a perovskite layer absorbs higher-energy light while silicon uses much of the light that passes through. Engineers adjust the top layer’s composition and test whether moisture, heat or sunlight reduces power output over time.|ট্যান্ডেম সৌরকোষে ওপরের পেরোভস্কাইট স্তর বেশি শক্তির আলো শোষণ করে। সেই স্তর পেরিয়ে আসা আলোর একটা বড় অংশ কাজে লাগায় সিলিকন। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা ওপরের স্তরের সংযুতি ঠিক করেন এবং আর্দ্রতা, তাপ ও রোদে বিদ্যুৎ উৎপাদন কতটা কমে তা যাচাই করেন।",
+  "A wind turbine blade flexes with each change in wind load. Engineers choose the fibre orientation and resin, then use repeated bending and ultrasound to find separation between layers or damage in bonded joints.|বাতাসের চাপ বদলালে টারবাইনের ব্লেড বারবার বাঁকে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা তন্তুর বিন্যাস ও রেজিন বাছেন। পরীক্ষাগারে ব্লেড বারবার বাঁকিয়ে অতিশব্দের সাহায্যে দেখেন স্তরগুলো আলাদা হচ্ছে কি না বা জোড় ক্ষতিগ্রস্ত হচ্ছে কি না।",
+  "A re-entry shield can protect a spacecraft by gradually losing material as it heats up. Engineers expose samples to intense heat, measure how much of the shield is consumed and check the temperature on the protected side.|বায়ুমণ্ডলে ফেরার সময় মহাকাশযানের তাপঢালের বাইরের স্তর ধীরে ধীরে ক্ষয়ে গিয়ে ভেতরটা রক্ষা করে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা নমুনায় প্রবল তাপ প্রয়োগ করে কতটা স্তর ক্ষয়ে যায় এবং সুরক্ষিত পাশের তাপমাত্রা কতটা বাড়ে তা মাপেন।",
+  "In a lithium-ion cell, ions must move through the electrolyte while the separator keeps the electrodes apart. Engineers adjust electrode porosity and compare cells at different charging rates to see how much capacity they retain and how much heat they release.|লিথিয়াম আয়ন সেলে ইলেকট্রোলাইটের মধ্য দিয়ে আয়ন চলাচল করে, আর বিভাজক দুটি ইলেকট্রোডকে সরাসরি স্পর্শ করতে দেয় না। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা ইলেকট্রোডে ছিদ্রের অনুপাত ঠিক করেন। ভিন্ন গতিতে চার্জ দিয়ে দেখেন সেল কতটা ধারণক্ষমতা ধরে রাখে ও কতটা তাপ ছাড়ে।",
+  "A bicycle frame must resist twisting when the rider pedals hard. Engineers vary the direction of carbon fibre layers, measure frame stiffness and check for hidden impact damage around the joints.|জোরে প্যাডেল চালালে সাইকেলের ফ্রেমে মোচড় লাগে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা কার্বন তন্তুর স্তরগুলো বিভিন্ন দিকে সাজিয়ে ফ্রেমের দৃঢ়তা মাপেন। আঘাতে জোড়ের ভেতরে ক্ষতি হয়েছে কি না তাও পরীক্ষা করেন।",
+  "Engineers compare lightweight structural alloys and composites under vibration and changing temperatures. They inspect tank welds for flaws and evaluate how hot surfaces resist oxidation during flight.|ম্যাটেরিয়ালস ইঞ্জিনিয়াররা কম্পন ও তাপমাত্রার পরিবর্তনে রকেটের হালকা সংকর ধাতু ও কম্পোজিটের আচরণ তুলনা করেন। ট্যাংকের জোড়ে ত্রুটি খোঁজেন এবং উড্ডয়নের সময় উত্তপ্ত পৃষ্ঠ কতটা জারণ প্রতিরোধ করতে পারে তা পরীক্ষা করেন।",
+  "A thin laptop has little room for cooling or structural reinforcement. Engineers compare the bending stiffness of lightweight cases and measure how well the thermal interface carries heat from the processor into the cooling system.|পাতলা ল্যাপটপে তাপ সরানোর ব্যবস্থা ও কাঠামো মজবুত করার জন্য জায়গা কম থাকে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা হালকা খোলসগুলো চাপে কতটা বাঁকে তা তুলনা করেন। প্রসেসর ও শীতলকারী ব্যবস্থার মাঝের স্তর কতটা কার্যকরভাবে তাপ সঞ্চালন করে তাও মাপেন।",
+  "A speaker cone should follow the electrical signal without bending in ways that colour the sound. Engineers compare cone mass, stiffness and damping across frequencies, then check how the flexible surround ages with repeated motion.|স্পিকারের কোন অনাকাঙ্ক্ষিতভাবে বেঁকে গেলে শব্দ বদলে যায়। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা বিভিন্ন কম্পাঙ্কে কোনের ভর, দৃঢ়তা ও কম্পন প্রশমনের প্রভাব তুলনা করেন। দীর্ঘ ব্যবহারে চারপাশের নমনীয় অংশ কতটা শক্ত হয়ে যায় তাও দেখেন।",
+  "Thin insulated steel sheets reduce circulating currents that waste energy in a motor core. Engineers measure magnetic losses at the operating frequency and check whether winding insulation withstands prolonged heating.|মোটরের কেন্দ্রে অন্তরক প্রলেপযুক্ত পাতলা ইস্পাতের পাত ব্যবহার করলে ঘূর্ণি তড়িৎপ্রবাহে শক্তির অপচয় কমে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা মোটরের কাজের কম্পাঙ্কে চৌম্বকীয় শক্তির ক্ষয় মাপেন এবং দীর্ঘ সময় তাপে কয়েলের নিরোধক টেকে কি না দেখেন।",
+  "A preserved rifle brings steel, protective finishes and laminated wood into the same environment. Materials engineers distinguish active corrosion from the original finish and document how humidity affects metal surfaces and the bonds between wood layers.|সংরক্ষিত রাইফেলের ইস্পাত, পৃষ্ঠের প্রলেপ ও স্তরিত কাঠ একই পরিবেশে ভিন্নভাবে বদলায়। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা মূল প্রলেপ থেকে সক্রিয় ক্ষয় আলাদা করে শনাক্ত করেন। আর্দ্রতায় ধাতব পৃষ্ঠ ও কাঠের স্তরগুলোর বন্ধনে কী পরিবর্তন হয়, তা নথিভুক্ত করেন।",
+  "A refrigerator has a cold interior and a condenser that must release heat into the room. Engineers test the plastic liner for cracking at low temperature, compare corrosion-resistant finishes and check the tubing for leaks after repeated temperature changes.|রেফ্রিজারেটরের ভেতরটা ঠান্ডা থাকে, আর কনডেনসার ঘরে তাপ ছাড়ে। ম্যাটেরিয়ালস ইঞ্জিনিয়াররা ঠান্ডায় ভেতরের প্লাস্টিক ফাটে কি না দেখেন এবং ক্ষয়রোধী প্রলেপ বাছেন। বারবার তাপমাত্রা বদলানোর পর নলে ফুটো হয়েছে কি না তাও পরীক্ষা করেন।"
+];
   let viewer;
   window.IHmodule = (A) => {
     const { work, L, S, $, all, btn, tabs, sel, result } = A;
@@ -233,7 +252,7 @@ Compressor casing|কম্প্রেসর;Steel;High stiffness helps preserv
       L(
         "Drag to rotate · Pinch or scroll to zoom · Tap a part|টেনে ঘোরান · দুই আঙুল বা স্ক্রলে জুম করুন · অংশে চাপ দিন",
       ) +
-      '</div><div class="mvParts"></div></section><aside class="panel" id="mvDetail"></aside></div><p class="note">' +
+      '</div><details id="specimen122" hidden><summary></summary><svg viewBox="0 0 230 78" width="185" aria-hidden="true"><defs><linearGradient id="cu122" x2="0" y2="1"><stop stop-color="#713315"/><stop offset=".23" stop-color="#ffe1af"/><stop offset=".46" stop-color="#c67941"/><stop offset=".83" stop-color="#69301c"/><stop offset="1" stop-color="#e9995b"/></linearGradient></defs><path d="M32 18H113Q154 18 202 39Q154 60 113 60H32Z" fill="url(#cu122)"/><ellipse cx="32" cy="39" rx="6" ry="21" fill="#9f5e3a" stroke="#f4bb86"/></svg><p><span class="mi-en">Illustrative cutaway of the metal shell. The separate projectile shows a copper-coloured jacket. Not to scale.</span><span class="mi-bn">ধাতব খোলসের ভেতরের অংশ বোঝাতে সরলীকৃত ছেদচিত্র। আলাদা বুলেটের ছবিতে তামাটে আবরণ দেখানো হয়েছে। আকার আনুপাতিক নয়।</span></p></details><div class="mvParts"></div></section><div class="roleStack"><aside class="panel" id="mvDetail"></aside><aside id="role121" aria-live="polite"></aside></div></div><p class="note">' +
       L(
         "Interactive 3D study models. Layer thickness and small internal parts are enlarged for visibility.|শেখার জন্য তৈরি ইন্টার‍্যাক্টিভ 3D মডেল। বোঝার সুবিধায় পাতলা স্তর ও ভেতরের ছোট অংশ বড় করে দেখানো হয়েছে।",
       ) +
@@ -339,6 +358,14 @@ Compressor casing|কম্প্রেসর;Steel;High stiffness helps preserv
           b.onmouseleave = () => viewer?.close();
         });
       }
+      const specimen=$("#specimen122");
+      specimen.hidden=k!==14||(S.mode!==1&&i!==6);
+      if(!specimen.hidden) specimen.querySelector("summary").textContent=L("Bullet · material sample|বুলেট · ম্যাটেরিয়ালসের নমুনা");
+      else specimen.open=false;
+      if($("#role121").dataset.tech!==k+L("en|bn")){
+      $("#role121").dataset.tech=k+L("en|bn");
+      $("#role121").innerHTML="<strong>"+L("The materials engineer’s role|ম্যাটেরিয়ালস ইঞ্জিনিয়ারের ভূমিকা")+"</strong><p>"+L(roles122[k])+"</p>";
+      }
       $("#mvDetail").innerHTML =
         "<small>" +
         L(name) +
@@ -408,7 +435,7 @@ Compressor casing|কম্প্রেসর;Steel;High stiffness helps preserv
         let n = kit[S.tech][2].length;
         S.part = (S.part + v + n) % n;
         S.mode = 3;
-      } else S[a] = v;
+      } else { S[a] = v; if(S.tech===14&&a==="part"&&v===6&&S.mode===0)S.mode=3; }
       update(a === "part");
     }
     A.act = act;

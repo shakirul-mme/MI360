@@ -285,12 +285,19 @@ function lens(){
  }]
 }
 const [width,height,render]=({cell,microscope,scope:microscope,book,lens})[name]()
+let bookWidth=0,bookHeight=0
 function size(){
  const w=el.clientWidth,h=el.clientHeight
  if(!w||!h)return
+ if(name==='book'){
+  if(w===bookWidth&&h===bookHeight)return
+  bookWidth=w;bookHeight=h
+ }
  const r=w/h,b=Math.max(height,width/r)/2
  Object.assign(cam,{left:-b*r,right:b*r,top:b,bottom:-b});cam.updateProjectionMatrix()
  renderer.setSize(w,h,false);dirty=true
+ // Resizing resets the backing buffer. Repaint before the next display refresh.
+ if(name==='book'&&canvas.classList.contains('ready112'))renderer.render(scene,cam)
 }
 new ResizeObserver(size).observe(el);size()
 if(name==='book' && el.clientWidth && el.clientHeight){

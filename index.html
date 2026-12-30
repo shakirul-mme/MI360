@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#210810">
   <meta name="description" content="Explore Materials and Metallurgical Engineering through a structured 8-term roadmap, research discovery, computational modelling, laboratory instruments and materials phenomena.">
   <title>MATERIALS infinity | Materials & Metallurgical Engineering Learning</title>
-  <link rel="icon" href="assets/mi360-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/infinity-125.png" type="image/png" sizes="512x512">
   <link rel="manifest" href="manifest.json">
   
   
@@ -25,7 +25,16 @@
   <script defer src="js/controls.js"></script>
 <noscript><style>#welcomeScreen{display:none}</style></noscript>  <link rel="stylesheet" href="css/site-amendments.css">
 <link rel="stylesheet" href="css/visuals97.css">
-<link rel="stylesheet" href="css/start109.css"><script defer src="js/three101.min.js"></script><script defer src="js/models101.js"></script><script defer src="js/deck110.js"></script><script defer src="js/font111.js"></script></head>
+<link rel="stylesheet" href="css/start109.css"><script defer src="js/three101.min.js"></script><script defer src="js/models101.js"></script><script defer src="js/deck110.js"></script><script defer src="js/font111.js"></script><script defer src="js/film121.js"></script><style>html.mi-start[lang=bn] #portalSection{visibility:hidden!important}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ root.classList.add('mi-start');
+ const ready=()=>root.classList.remove('mi-start');
+ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(ready),{once:true});
+ window.addEventListener('pageshow',ready,{once:true});
+})();
+</script></head>
 <body class="welcome-active"><script>if(location.hash==="#home")document.body.classList.remove("welcome-active")</script>
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   
@@ -56,7 +65,7 @@
           <svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
             <defs><linearGradient id="infinityGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
             <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#infinityGold)" stroke-width="3.2" stroke-linecap="round"/>
-            <circle class="infinity-electron" r="4.2" fill="#f4d8a5"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#infinityMotion"/></animateMotion></circle>
+            <g transform="translate(50 27)"><circle class="infinity-electron" r="4.2" fill="#fff5c8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 C-16 -22 -43 -20 -43 0 C-43 20 -16 22 0 0 C16 -22 43 -20 43 0 C43 20 16 22 0 0Z"/></circle></g>
             <path id="infinityMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
           </svg>
         </span>
@@ -92,6 +101,8 @@
 
   <main id="mainContent">
 <section aria-labelledby="heroTitle" class="hero-section">
+<div aria-hidden="true" class="comet"></div>
+
 <div aria-hidden="true" class="space-grid"></div>
 <div aria-hidden="true" class="stars stars-one"></div>
 <div aria-hidden="true" class="stars stars-two"></div>
@@ -99,15 +110,15 @@
 <div aria-hidden="true" class="hero-glow glow-right"></div>
 
 <div class="hero-content">
-<div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">A new perspective on materials science</span></div>
-<h1 id="heroTitle"><span data-i18n="heroLineOne">Everything is made</span><br/><em data-i18n="heroLineTwo">of something.</em></h1>
-<p class="hero-subtitle" data-i18n="heroSubtitle">From the atoms inside a grain of metal to the materials that carry us into space. Discover the science shaping everything around us.</p>
+<div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow"><span class="mi-en">A new perspective on materials science</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস সায়েন্সকে নতুন চোখে দেখুন</span></span></div>
+<h1 id="heroTitle"><span data-i18n="heroLineOne"><span class="mi-en">Everything is made</span><span class="mi-bn" lang="bn">সবকিছুই</span></span><br/><em data-i18n="heroLineTwo"><span class="mi-en">of something.</span><span class="mi-bn" lang="bn">কিছু না কিছু দিয়ে তৈরি।</span></em></h1>
+<p class="hero-subtitle" data-i18n="heroSubtitle"><span class="mi-en">From the atoms inside a grain of metal to the materials that carry us into space. Discover the science shaping everything around us.</span><span class="mi-bn" lang="bn">ধাতুর একটি দানার ভেতরের পরমাণু থেকে শুরু করে মহাকাশযাত্রা সম্ভব করে তোলা ম্যাটেরিয়ালস পর্যন্ত, আবিষ্কার করুন সেই বিজ্ঞান যা আমাদের চারপাশের সবকিছুকে গড়ে তোলে।</span></p>
 <div class="hero-actions">
-<a class="button button-primary" href="roadmap.html"><span data-i18n="exploreRoadmap">Explore the roadmap</span><span aria-hidden="true">↗</span></a>
-<a class="button button-ghost" href="research.html"><span data-i18n="enterArena">Enter Research Arena</span><span aria-hidden="true">✳</span></a>
+<a class="button button-primary" href="roadmap.html"><span data-i18n="exploreRoadmap"><span class="mi-en">Explore the roadmap</span><span class="mi-bn" lang="bn">রোডম্যাপ দেখুন</span></span><span aria-hidden="true">↗</span></a>
+<a class="button button-ghost" href="research.html"><span data-i18n="enterArena"><span class="mi-en">Enter Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনায় যান</span></span><span aria-hidden="true">✳</span></a>
 </div>
 <a class="mi-apk" href="downloads/MI360.apk" download="MI360.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0H3ZM6 5l2.1 3.3M18 5l-2.1 3.3" fill="currentColor" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><g fill="#210810"><circle cx="8" cy="12.5" r="1"/><circle cx="16" cy="12.5" r="1"/></g></svg><span class="mi-en">Download Android APK</span><span class="mi-bn">অ্যান্ড্রয়েড APK ডাউনলোড</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<div class="hero-footnote"><span class="tiny-line"></span><span data-i18n="heroFootnote">26 materials courses · 8 terms · countless directions</span></div>
+<div class="hero-footnote"><span class="tiny-line"></span><span data-i18n="heroFootnote"><span class="mi-en">26 materials courses · 8 terms · countless directions</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস নিয়ে ২৬টি কোর্স · ৮টি টার্ম · অসংখ্য সম্ভাবনা</span></span></div>
 </div>
 <div aria-hidden="true" class="hero-art atom-art">
 <svg aria-label="Three fixed elliptical electron orbits with electrons moving along each orbit" role="img" viewbox="0 0 300 260">
@@ -123,23 +134,9 @@
 <g class="electron-dots"><circle cx="150" cy="55" r="5" fill="#ffe2a5"/><circle cx="214.952" cy="167.5" r="5" fill="#ffe2a5"/><circle cx="85.048" cy="167.5" r="5" fill="#ffe2a5"/></g>
 </svg>
 </div>
-<div class="hero-bottom"><span>MI 360</span><span class="scroll-cue"><i></i><span data-i18n="scrollExplore">SCROLL TO EXPLORE</span></span><span>MME UNIVERSE</span></div>
+<div class="hero-bottom"><span>MI 360</span><span class="scroll-cue"><i></i><span data-i18n="scrollExplore"><span class="mi-en">SCROLL TO EXPLORE</span><span class="mi-bn" lang="bn">আরও জানতে নিচে নামুন</span></span></span><span>MATERIALS UNIVERSE</span></div>
 </section>
-<section class="manifesto-section section-pad">
-<div class="section-kicker" data-i18n="manifestoKicker">THE BIGGER PICTURE</div>
-<div class="manifesto-grid">
-<h2 data-i18n="manifestoTitle">Materials are the <em>hidden technology</em> behind modern life.</h2>
-<div class="manifesto-copy"><p data-i18n="manifestoText">A phone screen, a solar cell, a hip implant, a turbine blade and a spacecraft heat shield all tell a materials story. MI 360 makes those stories visible, understandable and exciting.</p><a class="text-link" href="#portalSection"><span data-i18n="seeWhatMaterialsDo">See what materials can do</span> <b>↗</b></a></div>
-</div>
-<div class="signal-row">
-<div><strong>01</strong><span data-i18n="signalOne">Understand the material</span></div>
-<div><strong>02</strong><span data-i18n="signalTwo">Explore how it behaves</span></div>
-<div><strong>03</strong><span data-i18n="signalThree">Discover where research can take you</span></div>
-</div>
-</section>
-<div aria-hidden="true" class="comet"></div>
-
-<section class="origin109 section-pad" id="story" aria-labelledby="why109"><div class="letter109"><div class="section-kicker"><span class="mi-en" lang="en">A NOTE FROM THE CREATOR</span><span class="mi-bn" lang="bn">নির্মাতার কথা</span></div><h2 id="why109"><span class="mi-en" lang="en">Why I built <em>MI 360</em></span><span class="mi-bn" lang="bn">কেন তৈরি করলাম <em>MI 360</em></span></h2><p><span class="mi-en" lang="en">“What will I study here, and where could it take me?” These are fair questions for any student choosing a university subject. In Bangladesh, even the name Materials and Metallurgical Engineering is unfamiliar to many families. Some know it only as a small department. Without a clear picture of the field, it is natural for students and parents to hesitate.</span><span class="mi-bn" lang="bn">“এই বিভাগে কী পড়ব? পড়াশোনা শেষে কোথায় কাজ করতে পারব?” বিশ্ববিদ্যালয়ে ভর্তির সময় এমন প্রশ্ন আসাই স্বাভাবিক। বাংলাদেশে অনেকের কাছেই ম্যাটেরিয়ালস অ্যান্ড মেটালার্জিক্যাল ইঞ্জিনিয়ারিং নামটি এখনও অপরিচিত। কেউ কেউ একে শুধু ছোট একটা বিভাগ হিসেবেই চেনেন। বিষয়টির বিস্তৃতি সম্পর্কে স্পষ্ট ধারণা না থাকলে শিক্ষার্থী আর মা-বাবার মনে দ্বিধা জাগতেই পারে।</span></p><p><span class="mi-en" lang="en">I wanted to introduce my own department through things we already know. Take the phone in your hand. Why can you see through its screen? How does its battery store energy? Both questions lead straight into materials science.</span><span class="mi-bn" lang="bn">আমার ইচ্ছে ছিল চেনা জিনিসের গল্প দিয়ে নিজের বিভাগটাকে সবার কাছে তুলে ধরি। হাতের ফোনটার কথাই ধরুন। পর্দার কাচের ভেতর দিয়ে দেখতে পাই কেন? ব্যাটারিতে শক্তি জমা থাকে কীভাবে? দুটো প্রশ্নের উত্তর খুঁজতে গেলেই আমরা ঢুকে পড়ি ম্যাটেরিয়ালস সায়েন্সের জগতে।</span></p><p><span class="mi-en" lang="en">MI 360 is my small attempt to open a window onto that infinite world. I will keep working to make it clearer and more useful. If a question still troubles you, or an example helped something click, I would love to hear from you.</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস সায়েন্সের এই অসীম জগতের সঙ্গে আপনাদের পরিচয় করিয়ে দেওয়ার ছোট্ট চেষ্টা আমার এই MI 360। একে আরও সহজ আর কাজে লাগার মতো করে তুলতে আমি সাধ্যমতো চেষ্টা করে যাব। কোন প্রশ্নের উত্তর এখনও পাননি, কিংবা কোন উদাহরণে বিষয়টা পরিষ্কার হয়েছে, আমাকে জানালে খুব ভালো লাগবে।</span></p><div class="sign109"><span>MD. SHAKIRUL ISLAM</span><a href="mailto:shakirul.mme@gmail.com?subject=MI%20360%20Feedback"><span class="mi-en" lang="en">Send feedback</span><span class="mi-bn" lang="bn">মতামত জানান</span> ↗</a></div></div><aside id="deck110" aria-label="Materials in everyday life">
+<section class="origin109 section-pad" id="story" aria-labelledby="why109"><div class="letter109"><div class="section-kicker"><span class="mi-en" lang="en">A NOTE FROM THE CREATOR</span><span class="mi-bn" lang="bn">নির্মাতার কথা</span></div><h2 id="why109"><span class="mi-en" lang="en">Why I built <em>MI 360</em></span><span class="mi-bn" lang="bn">কেন তৈরি করলাম <em>MI 360</em></span></h2><p><span class="mi-en" lang="en">“What will I study here, and where could it take me?” These are fair questions for any student choosing a university subject. In Bangladesh, even the name Materials and Metallurgical Engineering is unfamiliar to many families. Some know it only as a small department. Without a clear picture of the field, it is natural for students and parents to hesitate.</span><span class="mi-bn" lang="bn">“এই বিভাগে কী পড়ব? পড়াশোনা শেষে কোথায় কাজ করতে পারব?” বিশ্ববিদ্যালয়ে ভর্তির সময় এমন প্রশ্ন আসাই স্বাভাবিক। বাংলাদেশে অনেকের কাছেই ম্যাটেরিয়ালস অ্যান্ড মেটালার্জিক্যাল ইঞ্জিনিয়ারিং নামটি এখনও অপরিচিত। কেউ কেউ একে শুধু ছোট একটা বিভাগ হিসেবেই চেনেন। বিষয়টির বিস্তৃতি সম্পর্কে স্পষ্ট ধারণা না থাকলে শিক্ষার্থী আর মা-বাবার মনে দ্বিধা জাগতেই পারে।</span></p><p><span class="mi-en" lang="en">In Bangladesh, people often ask me whether Materials and Metallurgical Engineering (MME) is all about steel and rebar. I like to start with the phone in their hand. The way atoms are arranged in its chip helps it process a photo. The same curiosity drives Materials Science and Engineering (MSE), from designing a better battery to protecting a spacecraft on its journey home.</span><span class="mi-bn" lang="bn">বাংলাদেশে অনেকেই আমাকে জিজ্ঞেস করেন, ম্যাটেরিয়ালস অ্যান্ড মেটালার্জিক্যাল ইঞ্জিনিয়ারিং (MME) পড়লে কি শুধু রড আর ইস্পাত নিয়েই কাজ করতে হয়? আমি তখন তাঁদের হাতের ফোনটির কথা বলি। একটা ছবি তুললে ফোনের চিপ কীভাবে সেই ছবি প্রক্রিয়া করে, তার পেছনেও আছে পরমাণুর বিন্যাসের ভূমিকা। আরও ভালো ব্যাটারি তৈরি থেকে শুরু করে পৃথিবীতে ফেরার পথে মহাকাশযানকে প্রচণ্ড তাপ থেকে রক্ষা করা পর্যন্ত বিস্তৃত ম্যাটেরিয়ালস সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ের (MSE) জগৎ।</span></p><p><span class="mi-en" lang="en">MI 360 is my small attempt to open a window onto that infinite world. I will keep working to make it clearer and more useful. If a question still troubles you, or an example helped something click, I would love to hear from you.</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস সায়েন্সের এই অসীম জগতের সঙ্গে আপনাদের পরিচয় করিয়ে দেওয়ার ছোট্ট চেষ্টা আমার এই MI 360। একে আরও সহজ আর কাজে লাগার মতো করে তুলতে আমি সাধ্যমতো চেষ্টা করে যাব। কোন প্রশ্নের উত্তর এখনও পাননি, কিংবা কোন উদাহরণে বিষয়টা পরিষ্কার হয়েছে, আমাকে জানালে খুব ভালো লাগবে।</span></p><div class="sign109"><span>MD. SHAKIRUL ISLAM</span><a href="mailto:shakirul.mme@gmail.com?subject=MI%20360%20Feedback"><span class="mi-en" lang="en">Send feedback</span><span class="mi-bn" lang="bn">মতামত জানান</span> ↗</a></div></div><aside id="deck110" aria-label="Materials in everyday life">
 <div class="face110">
 <div class="deckTop"><span class="section-kicker"></span><span class="count110"></span></div>
 <h3></h3>
@@ -148,6 +145,18 @@
 </div>
 <div class="bar110"><i></i></div>
 <div class="controls110"><button data-step="-1" aria-label="Previous card">←</button><button id="hold110"></button><button data-step="1" aria-label="Next card">→</button></div></aside></section>
+<section class="manifesto-section section-pad">
+<div class="section-kicker" data-i18n="manifestoKicker"><span class="mi-en">THE BIGGER PICTURE</span><span class="mi-bn" lang="bn">বৃহত্তর প্রেক্ষাপট</span></div>
+<div class="manifesto-grid">
+<h2 data-i18n="manifestoTitle"><span class="mi-en">Materials are the <em>hidden technology</em> behind modern life.</span><span class="mi-bn" lang="bn">আধুনিক জীবনের <em>নেপথ্যের প্রযুক্তি</em> হলো ম্যাটেরিয়ালস।</span></h2>
+<div class="manifesto-copy"><p data-i18n="manifestoText"><span class="mi-en">A phone screen, a solar cell, a hip implant, a turbine blade and a spacecraft heat shield all tell a materials story. MI 360 makes those stories visible, understandable and exciting.</span><span class="mi-bn" lang="bn">ফোনের পর্দা, সৌরকোষ, কৃত্রিম নিতম্বসন্ধি, টারবাইনের ব্লেড আর মহাকাশযানের তাপরক্ষী আবরণ, প্রতিটির পেছনেই আছে ম্যাটেরিয়ালসের একেকটি গল্প। MI 360 সেই গল্পগুলো চোখের সামনে তুলে ধরে সহজ ও আকর্ষণীয়ভাবে।</span></p><a class="text-link" href="#portalSection"><span data-i18n="seeWhatMaterialsDo"><span class="mi-en">See what materials can do</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস দিয়ে কী কী করা যায় দেখুন</span></span> <b>↗</b></a></div>
+</div>
+<div class="signal-row">
+<div><strong>01</strong><span data-i18n="signalOne"><span class="mi-en">Understand the material</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস চিনুন</span></span></div>
+<div><strong>02</strong><span data-i18n="signalTwo"><span class="mi-en">Explore how it behaves</span><span class="mi-bn" lang="bn">এগুলোর আচরণ বুঝুন</span></span></div>
+<div><strong>03</strong><span data-i18n="signalThree"><span class="mi-en">Discover where research can take you</span><span class="mi-bn" lang="bn">গবেষণার সম্ভাবনাগুলো আবিষ্কার করুন</span></span></div>
+</div>
+</section>
 <section class="portal-section section-pad" id="portalSection">
 <div class="section-heading"><div><div class="section-kicker">EXPLORE THE UNIVERSE OF MATERIALS</div><h2>Choose a <em>direction</em></h2></div><p>Start with a course, a question or a hands-on experiment.</p></div>
 <div class="portal-grid">

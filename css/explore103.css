@@ -119,3 +119,10 @@
     position: static;
   }
 }
+
+#ih[data-module="0"] .heroI{padding-block:1.9%}
+#ih[data-module="0"] .heroI p{font-size:clamp(19.8px,2.34vw,30.6px)}
+#ih[data-module="0"] .heroI .render103{height:clamp(207px,21.6vw,319.5px)}
+#ih[data-module="0"] .heroI #stage103{width:90%;justify-self:center}
+@media(max-width:760px){#ih[data-module="0"] .heroI{padding-block:14px;gap:0}}
+#ih[data-module="0"] .heroI .tag{font-size:12.6px}

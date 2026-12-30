@@ -142,7 +142,7 @@
     selectedNicheId:null, scopeAnchorId:null, deepAnswers:[]
   });
   const state = {
-    tab:'why', step:0, answers:defaults(),
+    tab:'deck', step:0, answers:defaults(),
     signalSearch:'', openGroups:[], scopeMode:'families', scopeSearch:'',
     passportBuilt:false, passport:null, openNicheId:null, passportNicheEntries:[]
   };
@@ -301,7 +301,7 @@
     document.documentElement.lang = language;
   }
   function viewSnapshot() {
-    return {tab:state.tab,openNicheId:state.openNicheId || null,scrollY:window.scrollY || 0};
+    return {spread:!$('rdHand').hidden,tab:state.tab,openNicheId:state.openNicheId || null,scrollY:window.scrollY || 0};
   }
   function updateCurrentHistoryEntry() {
     const current=window.history.state || {};
@@ -316,7 +316,25 @@
     const currentMeta=current[HISTORY_KEY] || {index:0};
     window.history.pushState({...current,[HISTORY_KEY]:{index:(currentMeta.index||0)+1,...target}},'');
   }
+  function arrange119(tab) {
+    const dock=$('rdDock'),grid=root.querySelector('.rdGrid');
+    dock.querySelectorAll('.inTransit').forEach(b=>b.getAnimations({subtree:true}).forEach(a=>a.cancel()))
+    dock.querySelectorAll('.inTransit').forEach(b=>b.classList.remove('inTransit'))
+    dock.querySelectorAll('.rdFace').forEach(b=>b.remove())
+    const active=grid.querySelector('[data-rax-go="'+tab+'"]')
+    if(active){
+      dock.hidden=false;
+      if(grid.parentNode!==dock)dock.append(grid);
+      for(const card of grid.children)card.setAttribute('aria-current',card===active?'page':'false');
+      dock.scrollLeft=active.offsetLeft-(dock.clientWidth-active.offsetWidth)/2;
+    }else{
+      if(grid.parentNode!==$('rdHand'))$('rdHand').append(grid)
+      dock.hidden=true;
+      for(const card of grid.children)card.removeAttribute('aria-current')
+    }
+  }
   function setActiveTab(tab) {
+    arrange119(tab);
     state.tab=tab;
     root.querySelectorAll('[data-rax-tab]').forEach(button => {
       const active=button.dataset.raxTab===tab;
@@ -371,7 +389,7 @@
   function goBackWithinArena() {
     const meta=(window.history.state||{})[HISTORY_KEY];
     if (meta && (meta.index||0)>0) { window.history.back(); return; }
-    if(state.tab!=='overview'){goTab('overview',{history:false});updateCurrentHistoryEntry();return;}
+    if(state.tab!=='deck'){goTab('deck',{history:false});updateCurrentHistoryEntry();return;}
     if (window.history.length>1) { window.history.back(); return; }
     window.location.href='index.html';
   }
@@ -379,6 +397,7 @@
     if (!meta || !root.querySelector(`[data-rax-panel="${meta.tab}"]`)) return;
     historyRestoring=true;
     state.openNicheId=meta.tab==='scope'?(meta.openNicheId||null):null;
+    if(meta.tab==='deck')showHand(Boolean(meta.spread),false);
     setActiveTab(meta.tab);
     if (meta.tab==='discover') renderQuestion();
     if (meta.tab==='scope') {
@@ -421,7 +440,7 @@
   }
   function addPanelBackControls() {
     root.querySelectorAll('[data-rax-panel]').forEach(panel=>{
-      if (panel.dataset.raxPanel==='discover') return;
+      if (['discover','deck'].includes(panel.dataset.raxPanel)) return;
       const makeRow=(position)=>{
         const row=document.createElement('div');
         row.className=`rax-panel-back-row rax-panel-back-${position}`;
@@ -444,7 +463,39 @@
       row.hidden=panel?.dataset.raxPanel==='scope' && Boolean(state.openNicheId);
     });
   }
+  function showHand(open,move=true){
+    const cover=root.querySelector('.rdCover'), hand=$('rdHand');
+    cover.hidden=open;hand.hidden=!open;
+    cover.setAttribute('aria-expanded',String(open));
+    if(!move)return;
+    updateCurrentHistoryEntry();
+    const target=open?hand:cover;
+    (open?hand.querySelector('.rdChoice'):cover).focus({preventScroll:true});
+    if(target.getBoundingClientRect().bottom>innerHeight || target.getBoundingClientRect().top<95)
+      target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
   function initTabs() {
+    for(const key of ['discover','scope']){
+      const start=document.createElement('button')
+      start.type='button';start.className='button button-primary rdStart'
+      start.dataset.raxEn='Explore Research Arena ↗';start.dataset.raxBn='রিসার্চ এরিনা ঘুরে দেখুন ↗'
+      start.onclick=()=>{
+        goTab('deck',{scroll:false});showHand(false);
+        root.querySelector('.rdCover').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+      }
+      $('rax-panel-'+key).prepend(start)
+    }
+    root.querySelector('.rdCover').onclick=()=>showHand(true);
+    root.querySelector('.rdFold').onclick=()=>showHand(false);
+    $('rdHand').onkeydown=e=>{if(e.key==='Escape')showHand(false)};
+    root.querySelectorAll('.rdChoice').forEach(b=>{
+      const panel=root.querySelector('[data-rax-panel="'+b.dataset.raxGo+'"]');
+      panel.id='rax-panel-'+b.dataset.raxGo;
+      panel.tabIndex=-1;
+      b.setAttribute('aria-controls',panel.id);
+      b.id='rax-tab-'+b.dataset.raxGo;panel.setAttribute('aria-labelledby',b.id)
+    });
+
     // Discovery and Scope remain standalone destinations reached by the two hero actions,
     // rather than duplicate entries in the main Research Arena tab strip.
     root.querySelectorAll('[data-rax-go="discover"], [data-rax-go="scope"]').forEach((button) => {
@@ -454,7 +505,49 @@
       const tab=event.target.closest('[data-rax-tab]');
       if (tab) goTab(tab.dataset.raxTab);
       const go=event.target.closest('[data-rax-go]');
-      if (go) goTab(go.dataset.raxGo);
+      if(go){
+        if(!go.matches('.rdChoice')){goTab(go.dataset.raxGo);return}
+        const rail=$('rdDock'),items=[...go.parentNode.children],deal=rail.hidden
+        const start=items.map(b=>b.getBoundingClientRect())
+        const titles=items.map(b=>b.querySelector('b').getBoundingClientRect())
+        const faces=deal?items.map(b=>{
+          const face=document.createElement('span')
+          face.className='rdFace'
+          face.setAttribute('aria-hidden','true')
+          for(const child of b.children)face.append(child.cloneNode(true))
+          return face
+        }):[]
+        goTab(go.dataset.raxGo,{scroll:false})
+        const panel=$(go.getAttribute('aria-controls'))
+        panel.focus({preventScroll:true})
+        const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+        rail.scrollIntoView({block:'start',behavior:'instant'})
+        if(deal&&!reduce){
+          const end=items.map(b=>b.getBoundingClientRect())
+          const finalTitles=items.map(b=>b.querySelector('b').getBoundingClientRect())
+          rail.classList.add('dealing')
+          const anims=items.map((b,i)=>{
+            const a=start[i],z=end[i],dx=a.left-z.left,dy=a.top-z.top
+            const w=z.width,h=z.height
+            const options={duration:560,delay:i*54,easing:'cubic-bezier(.22,.72,.27,1)',fill:'backwards'}
+            b.style.setProperty('--slot',w+'px')
+            b.classList.add('inTransit')
+            const face=faces[i]
+            face.style.cssText='width:'+a.width+'px;height:'+a.height+'px;transform:scale('+w/a.width+','+h/a.height+')'
+            b.append(face)
+            face.animate([{opacity:1},{opacity:0,offset:.45},{opacity:0}],options).finished.then(()=>face.remove(),()=>face.remove())
+            const title=b.querySelector('b'),q=titles[i],f=finalTitles[i]
+            title.animate([{transform:'translate('+(q.x-f.x-dx)+'px,'+(q.y-f.y-dy)+'px) scale('+w/a.width+','+h/a.height+')',opacity:0},
+              {opacity:0,offset:.28},{opacity:1,transform:'none'}],options)
+            const anim=b.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/w+','+a.height/h+')',borderRadius:'8px'},
+              {transform:'translate('+dx*.42+'px,'+dy*.43+'px) scale(1.16,1.45)',offset:.56},
+              {transform:'none'}],options)
+            anim.finished.then(()=>b.classList.remove('inTransit'),()=>b.classList.remove('inTransit'))
+            return anim.finished
+          })
+          Promise.allSettled(anims).then(()=>rail.classList.remove('dealing'))
+        }
+      }
     });
     root.addEventListener('keydown', (event) => {
       const current=event.target.closest('[data-rax-tab]');

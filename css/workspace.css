@@ -174,3 +174,11 @@ textarea.ws-input { resize:vertical; }
   .ws-workspace-nav .ws-tab { flex:0 0 auto; padding:10px 11px; font-size:10px; }
   .ws-dashboard { padding-top:24px; }
 }
+.desk118{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);align-items:center;border-bottom:1px solid #dcb68340;background:radial-gradient(ellipse at 78% 50%,#79304155,transparent 55%);gap:1rem;padding:12px 0 22px}
+.desk118 .ws-workspace-title{margin:0}
+.desk118 h2{font:400 clamp(26px,3.1vw,48px)/1.17 Cambria,Georgia,serif;margin:18px 0 12px}
+.desk118 em{color:#edca95}
+.desk118 .ws-workspace-title p,.lead118 p{font-size:clamp(14px,1.12vw,17px);line-height:1.68;color:#dfcfc9}
+.lead118 p{margin:20px 0 12px}
+#folder118{width:100%;max-width:510px;aspect-ratio:1.32;justify-self:center;cursor:pointer;touch-action:pan-y}
+@media(max-width:740px){.desk118{grid-template-columns:1fr}.desk118 #folder118{max-width:310px}.desk118 .ws-hero-actions{margin-top:16px}}

@@ -6,7 +6,7 @@ const file=location.pathname.split('/').pop().replace('.html','');
 const make=(cls,html='')=>{const el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');el.innerHTML=html;return el};
 if(file==='materials-impact'){
  const intro=$('#pageIntro');intro.classList.add('v97host');
- intro.append(make('v97art impactFan','<div class="v97fan" aria-hidden="true"><div class="v97rotor"><img src="assets/v97/rotor.webp" alt=""><img class="v97blur" src="assets/v97/blur.webp" alt=""></div><img src="assets/v97/intake.webp" alt=""></div>'))
+ if(!intro.querySelector('.impactFan'))intro.append(make('v97art impactFan','<div class="v97fan" aria-hidden="true"><div class="v97rotor"><img src="assets/v97/rotor.webp" alt=""><img class="v97blur" src="assets/v97/blur.webp" alt=""></div><img src="assets/v97/intake.webp" alt=""></div>'))
 }
 const fan=$('.v97fan'),atom=$('.atom-art');
 if(fan||atom){
@@ -115,8 +115,63 @@ if(file==='computational'){
 
  })
 }
-if(file==='workspace'){
- const mark=$('.ws-hero-mark');if(mark)mark.replaceChildren(make('v97panel',photo('folder')));
- const title=$('.ws-workspace-title');if(title)title.prepend(make('v97mini',photo('folder')))
-}
 })();
+;(()=>{
+const c=document.getElementById('folder118'),T=window.MI3D
+if(!c||!T)return
+let r
+try{r=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true})}catch{c.hidden=true;return}
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(33,1.32,.1,40),folder=new T.Group()
+scene.add(folder);cam.position.z=7.65
+r.setPixelRatio(Math.min(2,devicePixelRatio));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap
+const key=new T.DirectionalLight(0xffeed7,2.5);key.position.set(-3,5,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0005
+const rim=new T.DirectionalLight(0xffce91,2);rim.position.set(4,2,-2)
+scene.add(key,rim,new T.HemisphereLight(0xfff7ed,0xa97986,1.45))
+const env=document.createElement('canvas');env.width=512;env.height=256
+const ctx=env.getContext('2d'),grad=ctx.createLinearGradient(0,0,0,256)
+;['#ffefd2','#6d3942','#ffebbf','#361724','#efbd82'].forEach((v,i)=>grad.addColorStop(i/4,v));ctx.fillStyle=grad;ctx.fillRect(0,0,512,256);ctx.fillStyle='white';ctx.fillRect(80,0,55,210);ctx.fillRect(380,25,110,110)
+const tex=new T.CanvasTexture(env);tex.mapping=T.EquirectangularReflectionMapping;tex.colorSpace=T.SRGBColorSpace;scene.environment=tex
+const mat=(color,m=.05,rough=.55)=>new T.MeshStandardMaterial({color,metalness:m,roughness:rough})
+const gold=mat(0xe8ad53,.8,.24),leather=mat(0x681a2e,.14,.36),paper=mat(0xfff4db),ink=mat(0x63465a),pale=mat(0xb39389)
+function box(parent,m,w,h,d,x,y,z,rad=.02){
+const obj=new T.Mesh(new T.RoundedBoxGeometry(w,h,d,2,rad),m)
+obj.position.set(x,y,z);obj.castShadow=obj.receiveShadow=true;parent.add(obj);return obj}
+box(folder,leather,3.9,2.6,.13,0,0,-.27,.06)
+box(folder,leather,1.34,.4,.12,-1.28,1.32,-.27,.06)
+box(folder,gold,.92,.052,.016,-1.28,1.39,-.195)
+box(folder,gold,3.88,.13,.63,0,-1.25,0,.06)
+const sheets=[]
+for(let i=0;i<5;i++){
+ const page=new T.Group();folder.add(page);sheets.push(page)
+ box(page,paper,3.48,2.42,.028,0,0,0)
+ box(page,ink,1.25,.085,.009,-.9,.94,.02)
+ for(let j=0;j<8;j++)box(page,pale,1.25+.18*Math.cos(i+j),.024,.008,-.82,.69-j*.155,.02)
+ for(let j=0;j<6;j++){const h=.22+.11*j+.14*Math.sin(i+j);box(page,j%2?gold:leather,.14,h,.008,.22+.225*j,.08+h/2,.02)}
+}
+const flap=new T.Group();folder.add(flap);flap.position.set(0,-1.22,.26)
+box(flap,leather,3.91,2.16,.115,0,1.08,0,.052)
+box(flap,gold,3.83,.039,.023,0,2.11,.061)
+box(flap,gold,3.82,.019,.02,0,.1,.061)
+box(flap,gold,1.25,.58,.054,0,1.16,.068)
+box(flap,leather,1.19,.52,.026,0,1.16,.096)
+const path=new T.CatmullRomCurve3(Array.from({length:80},(_,i)=>{const t=i*Math.PI/40;return new T.Vector3(.39*Math.sin(t),1.16+.14*Math.sin(2*t),.14+.022*Math.cos(t))}),true)
+flap.add(new T.Mesh(new T.TubeGeometry(path,128,.024,10,true),gold))
+let open=false,hover=false,f=0,x=0,y=0,frame=0
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+function draw(){
+ frame=0;const goal=+(open||hover),a=reduced?1:.12;f+=(goal-f)*a
+ const rx=.14+.13*f+y*.13,ry=-.28+.24*f+x*.38
+ folder.rotation.x+=(rx-folder.rotation.x)*a;folder.rotation.y+=(ry-folder.rotation.y)*a
+ folder.rotation.z=-.057+.05*f;folder.position.y=-.12-.18*f
+ flap.rotation.x=.09+.66*f
+ sheets.forEach((o,i)=>{o.position.set((i-2)*.095*f,.05+.055*i+f*(.71-.095*i),-.17+.085*i);o.rotation.z=(2-i)*(.022+.065*f)})
+ r.render(scene,cam)
+ if(Math.abs(goal-f)+Math.abs(rx-folder.rotation.x)+Math.abs(ry-folder.rotation.y)>.001)wake()
+}
+function wake(){if(!frame)frame=requestAnimationFrame(draw)}
+new ResizeObserver(()=>{if(c.clientWidth){r.setSize(c.clientWidth,c.clientHeight,false);wake()}}).observe(c)
+c.onpointermove=e=>{if(e.pointerType==='touch')return;hover=true;x=e.offsetX/c.clientWidth*2-1;y=e.offsetY/c.clientHeight*2-1;wake()}
+c.onpointerleave=()=>{hover=false;x=y=0;wake()}
+c.onclick=()=>{open=!open;hover=false;c.setAttribute('aria-pressed',String(open));wake()}
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}
+})()

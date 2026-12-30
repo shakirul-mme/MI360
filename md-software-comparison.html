@@ -6,7 +6,7 @@
   <script>try{if(localStorage.getItem("mi360-language")==="bn"){document.documentElement.lang="bn";const fontLink112=document.createElement("link");Object.assign(fontLink112,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"assets/fonts/noto-serif-bengali.woff2"});document.head.append(fontLink112)}}catch{}</script><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#210810" name="theme-color"/>
 <meta content="Compare LAMMPS, GROMACS and OpenMM by materials and molecular simulation workflows." name="description"/>
 <title>Molecular Dynamics Software Comparison | MI 360 Computational Hub</title>
-<link href="assets/mi360-icon.svg" rel="icon" type="image/svg+xml"/><link href="manifest.json" rel="manifest"/>
+<link rel="icon" href="assets/infinity-125.png" type="image/png" sizes="512x512"><link href="manifest.json" rel="manifest"/>
 
 
 <link href="css/style.css" rel="stylesheet"/><link href="css/computational-hub.css" rel="stylesheet"/><link href="css/computational-stage2.css" rel="stylesheet"/><link href="css/computational-stage3.css" rel="stylesheet"/>
@@ -16,7 +16,16 @@
 <link rel="stylesheet" href="css/figure-lab.css">
   <link rel="stylesheet" href="css/site-amendments.css">
 <link rel="stylesheet" href="css/visuals97.css">
-<script defer src="js/font111.js"></script></head>
+<script defer src="js/font111.js"></script><style>html.mi-start main,html.mi-start .site-footer{visibility:hidden!important}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ root.classList.add('mi-start');
+ const ready=()=>root.classList.remove('mi-start');
+ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(ready),{once:true});
+ window.addEventListener('pageshow',ready,{once:true});
+})();
+</script></head>
 <body class="ch-detail-body stage2-body stage3-body">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   
@@ -28,7 +37,7 @@
           <svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
             <defs><linearGradient id="infinityGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
             <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#infinityGold)" stroke-width="3.2" stroke-linecap="round"/>
-            <circle class="infinity-electron" r="4.2" fill="#f4d8a5"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#infinityMotion"/></animateMotion></circle>
+            <g transform="translate(50 27)"><circle class="infinity-electron" r="4.2" fill="#fff5c8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 C-16 -22 -43 -20 -43 0 C-43 20 -16 22 0 0 C16 -22 43 -20 43 0 C43 20 16 22 0 0Z"/></circle></g>
             <path id="infinityMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
           </svg>
         </span>
