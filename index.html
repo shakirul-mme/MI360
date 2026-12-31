@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{if(localStorage.getItem('mi360-language')==='bn')document.documentElement.lang='bn'}catch(_){}</script>
   <meta name="theme-color" content="#210810">
-  <meta name="description" content="Explore Materials and Metallurgical Engineering through a structured 8-term roadmap, research discovery, computational modelling, laboratory instruments and materials phenomena.">
-  <title>MATERIALS infinity | Materials & Metallurgical Engineering Learning</title>
+  <meta name="description" content="See how materials shape the world, from atoms to aircraft. Explore interactive 3D labs, an eight-term engineering roadmap and research tools in English and Bangla.">
+  <title>Materials Infinity | Explore Materials Science &amp; Metallurgy</title>
   <link rel="icon" href="assets/infinity-125.png" type="image/png" sizes="512x512">
   <link rel="manifest" href="manifest.json">
   
@@ -19,8 +19,8 @@
   
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MATERIALS infinity">
-<meta property="og:title" content="MATERIALS infinity | Materials & Metallurgical Engineering Learning">
-<meta property="og:description" content="Explore Materials and Metallurgical Engineering through a structured 8-term roadmap, research discovery, computational modelling, laboratory instruments and materials phenomena.">
+<meta property="og:title" content="Materials Infinity | Explore Materials Science &amp; Metallurgy">
+<meta property="og:description" content="See how materials shape the world, from atoms to aircraft. Explore interactive 3D labs, an eight-term engineering roadmap and research tools in English and Bangla.">
   <link rel="stylesheet" href="css/ui.css">
   <script defer src="js/controls.js"></script>
 <noscript><style>#welcomeScreen{display:none}</style></noscript>  <link rel="stylesheet" href="css/site-amendments.css">
@@ -39,21 +39,22 @@
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   
   <div class="welcome-screen" id="welcomeScreen" aria-modal="true" role="dialog" aria-label="Welcome to Materials Infinity">
-    <div class="welcome-stars" aria-hidden="true"></div>
-    <div class="welcome-orbit-mark" aria-hidden="true">
-      <svg viewBox="0 0 180 110">
-        <defs><linearGradient id="welcomeGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cf"/><stop offset="1" stop-color="#b88955"/></linearGradient></defs>
-        <path id="welcomeInfinityPath" d="M90 55 C64 9 12 14 12 55 C12 96 64 101 90 55 C116 9 168 14 168 55 C168 96 116 101 90 55Z" fill="none" stroke="url(#welcomeGold)" stroke-width="5" stroke-linecap="round"/>
-        <circle r="6" fill="#fff0cf"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#welcomeInfinityPath"/></animateMotion></circle>
-      </svg>
+    <div class="veil126"></div>
+    <div class="dial126" aria-hidden="true"><i></i></div>
+    <div class="journey126">
+      <div class="flight126" aria-hidden="true"><svg viewBox="0 0 100 54" role="img" aria-label="Animated infinity atom mark">
+            <defs><linearGradient id="arrivalGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d8a5"/><stop offset="1" stop-color="#a77b4e"/></linearGradient></defs>
+            <path class="infinity-path" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none" stroke="url(#arrivalGold)" stroke-width="3.2" stroke-linecap="round"/>
+            <g transform="translate(50 27)"><circle class="infinity-electron" r="4.2" fill="#fff5c8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 C-16 -22 -43 -20 -43 0 C-43 20 -16 22 0 0 C16 -22 43 -20 43 0 C43 20 16 22 0 0Z"/></circle></g>
+            <path id="arrivalMotion" d="M50 27 C34 5 7 7 7 27 C7 47 34 49 50 27 C66 5 93 7 93 27 C93 47 66 49 50 27Z" fill="none"/>
+          </svg></div>
+      <div class="caption126">
+        <div class="edition126">MI 360</div>
+        <h1>Materials <em>Infinity</em></h1>
+        <p><span class="mi-en">From atoms to the infinite.</span><span class="mi-bn">পরমাণু থেকে অসীমের পথে।</span></p>
+      </div>
     </div>
-    <div class="welcome-copy">
-      <div class="welcome-kicker"><span class="mi-en">A WORLD OF MATERIALS · ONE INFINITE JOURNEY</span><span class="mi-bn">উপাদানের জগতে অন্তহীন যাত্রা</span></div>
-      <h1 class="mi-en">Welcome to <span>Materials Infinity</span></h1><h1 class="mi-bn">স্বাগতম<span lang="en">Materials Infinity</span></h1>
-      <div class="welcome-brandline">MI 360</div>
-      <p><span class="mi-en">Explore every scale. Discover every possibility.</span><span class="mi-bn">পরমাণু থেকে মহাকাশ। খুঁজে দেখুন প্রতিটি সম্ভাবনা।</span></p>
-    </div>
-    <button class="welcome-skip" id="welcomeSkip" type="button"><span class="mi-en">Skip intro</span><span class="mi-bn">এগিয়ে যান</span> <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+    <button id="welcomeSkip" type="button"><span class="mi-en">Enter</span><span class="mi-bn">প্রবেশ করুন</span><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" opacity=".26"/><circle cx="19" cy="19" r="17" pathLength="100"/><path d="M13 19h12m-5-5 5 5-5 5"/></svg></button>
   </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -117,8 +118,8 @@
 <a class="button button-primary" href="roadmap.html"><span data-i18n="exploreRoadmap"><span class="mi-en">Explore the roadmap</span><span class="mi-bn" lang="bn">রোডম্যাপ দেখুন</span></span><span aria-hidden="true">↗</span></a>
 <a class="button button-ghost" href="research.html"><span data-i18n="enterArena"><span class="mi-en">Enter Research Arena</span><span class="mi-bn" lang="bn">রিসার্চ এরিনায় যান</span></span><span aria-hidden="true">✳</span></a>
 </div>
-<a class="mi-apk" href="downloads/MI360.apk" download="MI360.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0H3ZM6 5l2.1 3.3M18 5l-2.1 3.3" fill="currentColor" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><g fill="#210810"><circle cx="8" cy="12.5" r="1"/><circle cx="16" cy="12.5" r="1"/></g></svg><span class="mi-en">Download Android APK</span><span class="mi-bn">অ্যান্ড্রয়েড APK ডাউনলোড</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-<div class="hero-footnote"><span class="tiny-line"></span><span data-i18n="heroFootnote"><span class="mi-en">26 materials courses · 8 terms · countless directions</span><span class="mi-bn" lang="bn">ম্যাটেরিয়ালস নিয়ে ২৬টি কোর্স · ৮টি টার্ম · অসংখ্য সম্ভাবনা</span></span></div>
+<a class="mi-apk" href="downloads/MI%20360.apk" download="MI 360.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0H3ZM6 5l2.1 3.3M18 5l-2.1 3.3" fill="currentColor" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><g fill="#210810"><circle cx="8" cy="12.5" r="1"/><circle cx="16" cy="12.5" r="1"/></g></svg><span class="mi-en">Download Android APK</span><span class="mi-bn">অ্যান্ড্রয়েড APK ডাউনলোড</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+
 </div>
 <div aria-hidden="true" class="hero-art atom-art">
 <svg aria-label="Three fixed elliptical electron orbits with electrons moving along each orbit" role="img" viewbox="0 0 300 260">

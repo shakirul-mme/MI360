@@ -60,3 +60,23 @@ body nav.courseNav99 a{font:500 10pt/1.5 system-ui!important;color:#f0ca94;borde
 .process98:has(canvas){padding:0;overflow:hidden}
 .process98 canvas,#compositeMatrix canvas{display:block;width:100%;height:auto;aspect-ratio:2}
 #compositeMatrix{padding:0;display:block;overflow:hidden;border-radius:12px;box-shadow:0 12px 26px #15081140}
+
+.frame128{position:relative;background:radial-gradient(ellipse,#42202a,#160c15);border-radius:18px;border:1px solid #d4ac7645;overflow:hidden}
+.stage128{width:min(100%,910px);margin:auto}
+.stage128 canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
+.tools128{position:absolute;right:10px;bottom:9px}
+.bench77 .tools128 button{background:#1c0e18d9;padding:5px 11px;margin-left:4px}
+.read128,.actions128{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0}
+.read128 span{flex:1 1 170px;color:#f9dfae;border-left:2px solid #d4a76f;padding:4px 12px;font:600 17px Cambria,serif}
+.read128 span:last-child{color:#8fe4db}
+.note128{font-size:15px;line-height:1.65;color:#d9bfb9}
+@media(max-width:700px){.frame128{padding-bottom:44px}.read128 span{font-size:15px;flex-basis:125px}.actions128 button{padding:8px}.bench77 .stage128 canvas{max-width:100%}}
+
+.bench77 .bias129{position:absolute;inset:6px 0 auto;display:flex;justify-content:center;gap:4px}
+.bench77 .bias129 button,.bench77 .views129 button{background:#24111de8;color:#fce7be;font:600 14px Cambria,"Noto Serif Bengali",serif;padding:5px 9px;border:1px solid #996d51;border-radius:14px}
+.bench77 .bias129 button[aria-pressed=true]{background:#efce8e;color:#321627}
+.frame128:has(.bias129){padding-top:39px}
+.bench77 .views129{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bench77 .new129 canvas{touch-action:none}
+.new129 .stage128{max-width:820px}
+@media(max-width:520px){.new129 .stage128 canvas{aspect-ratio:1.28}}

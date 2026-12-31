@@ -1047,8 +1047,8 @@ html[lang=bn] #roadmap :is(.course-friendly,.course-official,.term-name,.term-su
 html[lang=bn] #roadmap .term-count span+span{margin-inline-start:-.22em}
 
 html[lang=bn] #creator :is(.creator-socials,.thanks-socials){flex-wrap:wrap}
-html[lang=bn] #roadmap .course-official{font-size:max(13px,.85rem)}
-html[lang=bn] #roadmap .term-count{font-size:14px;letter-spacing:normal}
+
+
 
 /* v115: one title entrance, whole portrait groups */
 @keyframes rise115{from{opacity:.06;translate:0 32px;scale:.955;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1;filter:none}}
@@ -1226,3 +1226,121 @@ body[data-page=roadmap] #roadmap.section-pad{padding-top:clamp(40px,5vw,75px)}
  .reel121[style*="paused"] .rot125{animation-play-state:paused}
  @keyframes spin125{to{transform:rotate(360deg)}}
 }
+
+/* One entrance per title and per stable model mount. Canvas swaps are internal. */
+@keyframes miWelcome125{
+ from{opacity:.06;transform:translate3d(0,32px,0) scale(.955)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes miPanel125{from{opacity:.48}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html body main#mainContent#mainContent#mainContent[data-entry125] :is(h1,.hero1101,.welcome-chip125,.impactFan),
+ html:not(.mi-start) body:not([data-page=creator]) main#mainContent#mainContent#mainContent:not([data-entry125]) :is(h1:not(#heroTitle),#lead113>.seal){
+  animation:miWelcome125 .68s cubic-bezier(.2,.76,.24,1) backwards!important
+ }
+ html body main#mainContent#mainContent[data-entry125] :is(#pageIntro,.heroI,#lead113,.rax-hero){
+  animation:miPanel125 .46s ease-out backwards!important
+ }
+ html body #mainContent #pageIntro .impactFan img,#ih .heroI .welcome-chip125 .stage103,#ih .heroI .early1101 p{animation:none!important}
+}
+html body #mainContent #research .rax-hero #pageIntroTitle{font-weight:700!important}
+#mainContent .hero1101[data-model=cell]{--art112:url('../assets/hero1101/entry-cell.webp')}
+#mainContent .hero1101[data-model=scope]{--art112:url('../assets/hero1101/entry-scope.webp')}
+#mainContent .hero1101[data-model=lens]{--art112:url('../assets/hero1101/entry-lens.webp')}
+#mainContent .hero1101:not([data-model=book])::before{filter:drop-shadow(0 11px 10px #0c030965)}
+#mainContent .hero1101 canvas.ready112,#mainContent .hero1101.ready112::before{transition:none}
+#ih .heroI .welcome-chip125{position:relative;width:100%;min-width:0;height:clamp(186px,19.44vw,287.5px)}
+#ih .heroI .welcome-chip125 :is(#stage103,.stage103,.render103){height:100%!important;width:100%!important}
+#ih .heroI .welcome-chip125:not(.live)::after{content:"";position:absolute;inset:0;background:center/contain no-repeat url('../assets/hero1101/entry-chip.webp');pointer-events:none}
+#ih .heroI .welcome-chip125:not(.live) .stage103{visibility:hidden}
+@media(max-width:759px){#ih .heroI .welcome-chip125{height:179px}}
+/* Both translations occupy one grid area. The non-current one only contributes intrinsic size. */
+html body main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(span,em,h1,p,strong,small,.summary122,.section-kicker,.tag):has(> :is(.mi-en,.rm-en):first-child + :is(.mi-bn,.rm-bn):last-child){
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center
+}
+html body main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(span,em,h1,p,strong,small,.summary122,.section-kicker,.tag)>:is(.mi-en,.rm-en,.mi-bn,.rm-bn){
+ display:block!important;grid-area:1/1;min-width:0;overflow-wrap:break-word
+}
+html body main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(.mi-bn,.rm-bn){font-family:"Noto Serif Bengali",serif!important;letter-spacing:normal!important}
+html body main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(.mi-en,.rm-en){font-family:Cambria,"Times New Roman",serif!important}
+html:not([lang=bn]) main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(.mi-bn,.rm-bn),
+html[lang=bn] main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(.mi-en,.rm-en){visibility:hidden!important;pointer-events:none;user-select:none}
+html body main#mainContent .hero-content #heroTitle{font-size:clamp(46px,5.76vw,86px)!important;line-height:1.13!important;letter-spacing:-.045em!important}
+html body main#mainContent #heroTitle br{display:none}
+html body main#mainContent .hero-content{width:100%}
+html body main#mainContent :is(.page-intro,.heroI,#lead113,.rax-hero) h1{line-height:1.16!important}
+html body main#mainContent :is(.page-intro,.heroI,#lead113,.rax-hero) :is(p,.section-kicker,small,.summary122,strong,.text-link){line-height:1.55!important}
+html body main#mainContent .hero-section :is(.hero-subtitle,.eyebrow,.button){line-height:1.65!important}
+html body main#mainContent .hero-section .hero-actions .button{min-width:min(266px,100%)}
+html[lang=bn] body .site-header .nav-shell .nav-group a.nav-link{font-size:clamp(13.33px,calc(.83vw + 1.33px),15px)!important;letter-spacing:0}
+html[lang=bn] body .site-header .mobile-nav a.nav-link{font-size:15.33px!important}
+@media(max-width:759px){
+ html body main#mainContent .hero-content #heroTitle{font-size:clamp(27px,8.1vw,50px)!important}
+}
+
+html body main#mainContent .hero-section #heroTitle [data-i18n]{display:grid!important;grid-template-columns:minmax(0,1fr);width:100%}
+html body main#mainContent .hero-section #heroTitle{width:100%}
+html body main#mainContent :is(.hero-section,.page-intro,.rax-hero,.heroI,#lead113) :is(.mi-en,.rm-en,.mi-en em){letter-spacing:0!important;font-family:Cambria,"Times New Roman",serif!important}
+html body main#mainContent :is(.hero-section,#lead113) h1 :is(.mi-en,.mi-en em){letter-spacing:-.045em!important}
+html body main#mainContent :is(.hero-section,#lead113) h1 .mi-bn em{letter-spacing:normal!important}
+html body main#mainContent #lead113 .pre120>.row a{display:inline-grid!important;grid-template-columns:1fr auto;align-items:center}
+html body main#mainContent #lead113 .pre120>.row a>:is(.mi-en,.mi-bn){display:block!important;grid-area:1/1;line-height:1.5}
+html body main#mainContent .rax-hero .rax-hero-actions .button{line-height:1.5!important}
+html body main#mainContent .hero-section .hero-actions .button{width:min(266px,100%);box-sizing:border-box}
+html body main#mainContent .hero-section .hero-actions .button span{min-width:0}
+html body main#mainContent #pageIntro .text-link{line-height:1.55!important}
+html body .site-header .nav-group .nav-link{min-height:51px}
+
+html body .site-header .nav-group .mi-caption:has(>.mi-en+.mi-bn){display:grid!important;align-items:center;justify-items:center}
+html body .site-header .nav-group .mi-caption:has(>.mi-en+.mi-bn)>span{grid-area:1/1;display:block!important;line-height:1.35}
+html body .site-header .nav-group .mi-caption>.mi-en{font-family:Cambria,serif!important;font-size:clamp(12px,.83vw,13.6px);letter-spacing:0}
+html body .site-header .nav-group .mi-caption>.mi-bn{font-family:'Noto Serif Bengali',serif!important;font-size:clamp(13.33px,calc(.83vw + 1.33px),15px);letter-spacing:0}
+html[lang=bn] body .site-header .nav-group .mi-caption>.mi-en,html:not([lang=bn]) body .site-header .nav-group .mi-caption>.mi-bn{visibility:hidden;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ html.mi-start body:not([data-page=creator]) main#mainContent#mainContent#mainContent:not([data-entry125]) :is(h1:not(#heroTitle),#lead113>.seal){animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body main#mainContent#mainContent#mainContent :is(h1,.hero1101,.welcome-chip125,.impactFan,#lead113>.seal){animation:none!important}
+}
+
+html body main#mainContent .pair125{display:inline-grid;vertical-align:middle;grid-template-columns:minmax(0,1fr);max-width:100%;align-items:center;line-height:1.35}
+html body main#mainContent .pair125>span{grid-area:1/1;min-width:0;letter-spacing:normal}
+html body main#mainContent .pair125>[lang=en]{font-family:Cambria,"Times New Roman",serif!important}
+html body main#mainContent .pair125>[lang=bn]{font-family:"Noto Serif Bengali",serif!important}
+html[lang=bn] .pair125>[lang=en],html:not([lang=bn]) .pair125>[lang=bn]{visibility:hidden;pointer-events:none;user-select:none}
+
+/* MI 360 | arrival */
+#welcomeScreen{background:transparent;cursor:pointer;transition:none;isolation:isolate}
+#welcomeScreen::before,#welcomeScreen::after{display:none}
+.welcome-active .nav-shell .brand-mark svg{opacity:0}
+.veil126,.dial126{position:absolute;pointer-events:none;transition:opacity .8s ease}
+.veil126{inset:0;background:radial-gradient(ellipse at var(--x,50%) var(--y,42%),#67203466,transparent 51%),radial-gradient(ellipse at center,#340d1b,#170710 74%,#10060b)}
+.dial126{width:min(87vw,75vh,650px);aspect-ratio:1;border-radius:50%;border:1px solid #e9b87823;box-shadow:0 0 0 20px #ffc88e04,inset 0 0 70px #ffac7507}
+.dial126:before,.dial126:after,.dial126 i{content:'';position:absolute;border-radius:inherit}
+.dial126:before{inset:1.5%;background:repeating-conic-gradient(#eeca934f 0 .23deg,transparent .23deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97.5%);-webkit-mask:radial-gradient(closest-side,transparent 97%,black 97.5%)}
+.dial126:after{inset:6%;border:1px solid #ffd89d13}
+.dial126 i{inset:-1px;animation:orbit126 22s linear infinite}
+.dial126 i:before{content:'';position:absolute;background:#fff3c7;box-shadow:0 0 8px 2px #ffbd71;width:4px;height:4px;left:50%;top:-2px;border-radius:100%}
+.journey126{position:relative;display:grid;justify-items:center;gap:clamp(8px,2vh,22px)}
+.flight126{width:min(43vw,32vh,222px);aspect-ratio:100/54;will-change:transform;transform-origin:center}
+.flight126 svg{width:100%;height:100%;display:block;overflow:visible}
+.flight126 .infinity-electron{fill:#fffceb;filter:drop-shadow(0 0 2px #fff5b1) drop-shadow(0 0 4px #ffc45e);animation:spark118 1.6s ease-in-out infinite alternate}
+.caption126{text-align:center;transition:opacity .32s,transform .4s}
+#welcomeScreen .edition126{font:600 clamp(11px,1.2vw,14px)/1.5 Cambria,serif!important;letter-spacing:.4em;color:#e2bf87;display:flex;align-items:center;justify-content:center;gap:15px}
+.edition126:before,.edition126:after{content:'';width:37px;height:1px;background:linear-gradient(90deg,transparent,#dcad72)}
+.edition126:after{transform:rotate(180deg)}
+#welcomeScreen .caption126 h1,#welcomeScreen .caption126 em{font:400 min(9.4vw,10vh,78px)/1.16 Cambria,Georgia,serif!important;letter-spacing:-.045em;margin:8px 0 12px;color:#fff2df}
+#welcomeScreen .caption126 em{font-style:italic!important;color:#eaca91}
+.caption126 p{font-size:clamp(14px,1.35vw,18px);color:#dfc7bd;letter-spacing:.03em;line-height:1.6;margin:0}
+#welcomeSkip{position:absolute;bottom:max(5.5vh,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;min-height:46px;padding:4px 10px;background:none;color:#f6dba9;border:0;font-size:15px;transition:opacity .24s}
+#welcomeSkip svg{width:38px;stroke:currentColor;fill:none;transition:transform .4s}
+#welcomeSkip:hover svg{transform:translateX(6px)}
+#welcomeSkip circle+circle{stroke-dasharray:100;transform-origin:center;transform:rotate(-90deg);animation:count126 2.5s linear}
+#welcomeScreen.dock126 :is(.veil126,.dial126,.caption126,#welcomeSkip){opacity:0}
+#welcomeScreen.dock126 .caption126{transform:translateY(12px)}
+#welcomeScreen.fast126 *{transition-duration:.26s!important}
+@keyframes orbit126{to{transform:rotate(360deg)}}
+@keyframes count126{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes appear126{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.journey126>.flight126 svg,.caption126 h1{animation:appear126 .74s cubic-bezier(.2,.76,.24,1)}}
+@media(max-height:510px){#welcomeSkip{right:2%;bottom:2%}.caption126 p{display:none}.flight126{width:26vh}}

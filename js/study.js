@@ -85,3 +85,46 @@ document.addEventListener('DOMContentLoaded',()=>{
  addEventListener('pageshow',refresh);addEventListener('storage',refresh);refresh()
 });
 })();
+
+;(()=>{
+ if(!/(?:roadmap|course|mme111)\.html$/i.test(location.pathname))return
+ const style=document.createElement('style')
+ style.textContent=`
+ html body main .plot77 text{font-size:15px!important}
+ html body main .bench77 :is(.top77,.cap77,.foot77,.legend77,.cap114,.bar114 button){font-size:max(10pt,.9rem)}
+ html body main .phase-diagram-plot-card .key99:before{font-size:10pt}
+
+ html body main .key99{font-size:10pt!important}
+ html body main .key99 span:first-child:before{background:#dcbc8e}
+ html body main .key99 span:nth-child(2):before{background:#407983}
+ html body main .key99 span:nth-child(3):before{background:#502637}
+ #coursePhaseDiagram .phase-diagram-plot-card{overflow-x:auto}
+ #coursePhaseDiagram #courseEutecticDiagram{width:100%;min-width:580px;max-width:none}
+ #courseEutecticDiagram text{font-size:18px!important}
+ #coursePhaseDiagram #micro99{position:sticky;left:0;cursor:zoom-in}
+ #coursePhaseDiagram #micro99.zoom127{width:960px;max-width:none;position:relative;cursor:zoom-out}
+ #coursePhaseDiagram .key99{position:sticky;left:0}
+ `
+ document.head.append(style)
+ function init(){
+  let scheduled=false
+  const main=document.querySelector('main')
+  if(!main)return
+  const scan=()=>{
+   scheduled=false
+   const small=[]
+   for(const el of main.querySelectorAll('*')){
+    if(el.closest('svg')||!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.data.trim()))continue
+    const size=parseFloat(getComputedStyle(el).fontSize)
+    if(size>0&&size<13.33)small.push(el)
+   }
+   for(const el of small)el.style.setProperty('font-size','10pt','important')
+  }
+  const queue=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(scan)}}
+  new MutationObserver(ms=>{if(ms.some(m=>m.target.nodeType===1&&!m.target.closest('svg,.cap114,output')&&[...m.addedNodes].some(n=>n.nodeType===1)))queue()}).observe(main,{childList:true,subtree:true})
+  window.addEventListener('resize',queue)
+  window.addEventListener('mi360:language-change',queue)
+  queue()
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
+})()

@@ -15,7 +15,7 @@ add(121,1,'Inside a cubic cell|ঘনক কোষের ভেতর','cell',['
 add(211,3,'When does ΔG change sign?|কখন ΔG-এর চিহ্ন বদলায়?','balance',['ΔS','J/(mol·K)',60,140,1],temp,['ΔG','kJ/mol',-90,70],'ΔG = ΔH − TΔS  ·  ΔH = 80 kJ/mol',(x,p)=>80-x*p/1000,'Compare ΔH in gold with TΔS in green. When green wins, ΔG is negative. This says nothing about reaction speed. Assume constant ΔH and ΔS.|সোনালি ΔH ও সবুজ TΔS তুলনা করো। সবুজ বড় হলে ΔG ঋণাত্মক। এতে বিক্রিয়ার গতি জানা যায় না। ΔH ও ΔS ধ্রুব।')
 add(211,2,'Heating a solid|কঠিন বস্তুতে তাপ','heat',['Heat capacity|তাপধারণ ক্ষমতা','J/K',10,50,1],heat,['Heat|তাপ','kJ',0,10],'Q = C ΔT',(x,p)=>p*x/1000,'Double the heat capacity. The same temperature rise needs twice the heat if no phase change occurs.|তাপধারণ ক্ষমতা দ্বিগুণ করো। দশা না বদলালে একই তাপমাত্রা বৃদ্ধির জন্য দ্বিগুণ তাপ লাগে।')
 add(223,5,'Tracer diffusion|কণার বিস্তার','cloud',['Diffusivity|ব্যাপন সহগ','µm²/s',1,9,.1],time(50),['RMS distance|গড় বর্গদূরত্বের বর্গমূল','µm',0,30],'ℓ = √(2Dt)',(x,p)=>sqrt(2*p*x),'Watch a narrow band spread in one dimension. Four times the time doubles its RMS distance. D is constant.|একটি সরু স্তর কীভাবে ছড়ায় দেখো। একই D-তে সময় চার গুণ হলে একমাত্রায় গড় বর্গদূরত্বের বর্গমূল দ্বিগুণ হয়।')
-add(223,6,'A freezing front|কঠিনীভবনের সীমানা','front',['Growth coefficient|বৃদ্ধি সহগ','mm/√s',.5,2,.05],time(100),['Solid shell|কঠিন স্তর','mm',0,20],'s = k √t',(x,p)=>p*sqrt(x),'Follow the solid shell from the cold wall. Heat travels farther as the shell thickens, slowing growth. Ideal heat-controlled front.|ঠান্ডা দেয়াল থেকে কঠিন স্তর বাড়ে। স্তর পুরু হলে তাপকে বেশি পথ পাড়ি দিতে হয়, তাই বৃদ্ধি ধীর হয়। এটি তাপপ্রবাহনির্ভর মডেল।')
+add(223,6,'Nucleation & solidification|স্ফটিকের সূচনা ও কঠিনীভবন','front',['Rate constant k|হারের ধ্রুবক k','s⁻¹',.09,.21,.01],['Time|সময়','s',0,20,.05],['Solid fraction|কঠিন অংশ','%',0,100],'X = 1 − exp[−(kt)³]',(t,k)=>100*(1-exp(-((k*t)**3))),'Press Play. Silver nuclei grow into branching crystals. Where their arms meet, grains form a boundary. Increase k to reach the same fraction sooner. Idealized isothermal Avrami kinetics, n = 3. The surface is illustrative.|চালু করলে গলিত ধাতুতে রুপালি স্ফটিকের সূচনা দেখবেন। শাখাগুলো বাড়তে বাড়তে পরস্পরের মুখোমুখি হলে দানার সীমানা তৈরি হয়। k বাড়ালে একই পরিমাণ ধাতু জমতে কম সময় লাগে। এটি স্থির তাপমাত্রায় অ্যাভ্রামি মডেলের একটি উদাহরণ, n = ৩।')
 add(225,1,'Push or pull?|চাপ না টান?','rod',['Elastic modulus|স্থিতিস্থাপক গুণাঙ্ক','GPa',50,200,5],['Strain|বিকৃতি','%',-.1,.1,.002],['Stress|পীড়ন','MPa',-200,200],'σ = E ε',(x,p)=>x*p*10,'Cross zero to switch from compression to tension. A stiffer sample needs more stress for the same strain. Shape change is magnified, elastic regime only.|শূন্য পেরিয়ে চাপ থেকে টানে যাও। একই বিকৃতির জন্য বেশি দৃঢ় নমুনায় বেশি পীড়ন লাগে। শুধু স্থিতিস্থাপক অঞ্চলের পরিবর্তন বড় করে দেখানো হয়েছে।')
 add(225,5,'A sharp crack|তীক্ষ্ণ ফাটল','crack',['Stress|পীড়ন','MPa',40,160,2],['Half crack length|ফাটলের অর্ধদৈর্ঘ্য','mm',0,10,.1],['KⅠ','MPa√m',0,30],'KⅠ = σ √(πa)',(x,p)=>p*sqrt(PI*x/1000),'Double the half-length of a central crack. K rises by √2 at fixed stress. Wide plate, linear elasticity, no fracture threshold assumed.|মাঝের ফাটলের অর্ধদৈর্ঘ্য দ্বিগুণ করো। একই পীড়নে K বাড়ে √২ গুণ। প্রশস্ত পাত ও রৈখিক স্থিতিস্থাপকতা ধরা হয়েছে।')
 add(311,4,'Cooling a casting|ঢালাই ঠান্ডা হওয়া','mould',['Mould constant|ছাঁচ ধ্রুবক','min/cm²',1,4,.1],['V/A','cm',0,3,.03],['Freezing time|জমাট বাঁধার সময়','min',0,36],'t = B (V/A)²',(x,p)=>p*x*x,'Double the casting modulus V/A. The casting takes four times as long to freeze in this Chvorinov model.|আয়তন ও শীতল পৃষ্ঠের অনুপাত দ্বিগুণ করো। এই মডেলে জমাট বাঁধতে চার গুণ সময় লাগে।')
@@ -69,7 +69,15 @@ function art(m,x,p,v){
  case 'balance':return ln(40,134,280,134,S)+metal(73,84,66,50,G)+metal(181,134-x*p/1600,66,x*p/1600,M)+label(106,151,'ΔH')+label(214,151,'TΔS')+ln(42,84,278,84,W,1,'3 4')
  case 'heat':case 'cool':return metal(53,52,172,66,B)+rect(53,52,172,66,H,3,z==='heat'?u:a)+grid(7,3,(i,j,k)=>dot(66+24*i+3*a*sin(k+20*u),64+21*j+3*a*cos(k+20*u),4,W,.8))+rect(250,19,15,117,S,8)+rect(253,131-h,9,h,H,5)+dot(257,135,12,H)
  case 'cloud':return many(76,i=>dot(160+59*a*(sin(9*i)+cos(2*i)),23+(i*39)%112,3.3,i%4?M:G,.8))+ln(160,13,160,148,W,1,'3 5')+dim(160,160+59*a,146)
- case 'front':case 'case':return rect(42,34,236,94,z==='case'?S:H)+metal(25,26,16,110,B)+rect(42,34,236*a,94,M,1,.85)+grid(16,6,(i,j)=>dot(49+i*14.6,44+j*14,3,(i+.5)/16<a?D:W,.48))+ln(42+236*a,24,42+236*a,136,G,3)
+ case 'front':{
+ const f=art.section127??=grains127(241,131,14)
+ const c=document.createElement('canvas');c.width=241;c.height=131
+ const ctx=c.getContext('2d'),im=ctx.createImageData(241,131)
+ for(let j=0;j<f.rank.length;j++){const solid=f.rank[j]<a,r=f.noise[j]*19+(solid?f.boundary[j]*78+(f.grain[j]*27)%45:0)
+ im.data.set(solid?[75+r,80+r,90+r,255]:[251+r,104+r,18+r,255],4*j)}
+ ctx.putImageData(im,0,0)
+ return '<image x="15" y="2" width="290" height="156" href="'+c.toDataURL()+'"/>'}
+ case 'case':return rect(42,34,236,94,z==='case'?S:H)+metal(25,26,16,110,B)+rect(42,34,236*a,94,M,1,.85)+grid(16,6,(i,j)=>dot(49+i*14.6,44+j*14,3,(i+.5)/16<a?D:W,.48))+ln(42+236*a,24,42+236*a,136,G,3)
  case 'rod':{let f=x*10,l=75+36*f,r=19-6*f;return box(85,61,150,38)+metal(160-l,80-r,l*2,r*2,M)+many(2,i=>{let j=i*2-1,X=160+j*l;return metal(X-9,46,18,68,G)+(f?arrow(f>0?X:X+36*j,80,f>0?X+36*j:X,80,H,2+b*2):'')})}
  case 'neck':{
  let l=73+u*37,r=24/sqrt(1+x/100),n=max(0,x-15)*1.55;
@@ -262,15 +270,400 @@ lab124(461,2,8,'Inside a supercapacitor|সুপারক্যাপাসি�
 lab124(465,2,4,'Nanowire growth · VLS|বাষ্প থেকে ন্যানোতার তৈরি','Vapour supplies atoms to a liquid catalyst droplet. Supersaturation drives precipitation at the liquid-solid interface, extending the wire beneath the droplet.|বাষ্প থেকে পরমাণু তরল অনুঘটক বিন্দুতে জমে। অতিসম্পৃক্ত হলে তরল ও কঠিনের সংযোগস্থলে স্ফটিক গড়ে ওঠে। এভাবেই ন্যানোতারটি লম্বা হয়।',u=>metal(24,132,272,13,S)+many(5,i=>rect(47+i*53,130-85*u,13,85*u+2,M)+dot(53+i*53,128-85*u,10,G)+arrow(53+i*53,8,53+i*53,110-85*u,W)))
 lab124(465,3,2,'Surface sites · nanoparticle catalyst|ন্যানোকণার পৃষ্ঠে অনুঘটন','Watch two reactants bind to neighbouring surface sites, combine and leave as a product. The sites become available again. This model shows one possible pathway.|দুটি বিক্রিয়ক পাশাপাশি সক্রিয় স্থানে আটকে বিক্রিয়া করে। উৎপাদটি সরে গেলে স্থান দুটি আবার খালি হয়। এটি অনুঘটনের একটি সম্ভাব্য পথ।',u=>many(4,j=>many(10,i=>dot(52+24*i,85+18*j,10,S)))+many(2,i=>dot(160+(i?1:-1)*(8+35*max(0,1-3*u)),65-45*max(0,abs(2*u-1)-.28),8,i?G:M)))
 
+function model129(host,models,i,show){
+ const T=window.MI3D,fe=models[i].fe,t=(a,b)=>document.documentElement.lang==='bn'?b:a,q=k=>host.querySelector(k)
+ const hint=fe?t('A tetragonal BaTiO₃ domain stays polarized at zero field. Reverse the field beyond the coercive threshold, then remove it. Watch the Ti ion and the direction of polarization.','বাহ্যিক ক্ষেত্র না থাকলেও টেট্রাগোনাল BaTiO₃-এর একটি ডোমেইনে মেরুকরণ থাকে। বিপরীত দিকে যথেষ্ট শক্তিশালী ক্ষেত্র প্রয়োগ করে তা সরিয়ে নিন। টাইটানিয়াম আয়নের অবস্থান ও মেরুকরণের দিক লক্ষ করুন।'):t('Pour into the open sand mould. Heat flows into the moist sand. Water evaporates and escapes through connected pores, forming a mist as it cools in air.','খোলা বালুর ছাঁচে ধাতু ঢালুন। ধাতুর তাপে স্যাঁতসেঁতে বালুর পানি বাষ্প হয়ে কণার ফাঁক দিয়ে বের হয়। বাতাসে ঠান্ডা হলে সেই বাষ্পের কিছু অংশ ক্ষুদ্র জলকণায় পরিণত হয়।')
+ host.innerHTML='<div class="top77"><span>MI 360 / '+t('Visual lab','ভিজ্যুয়াল ল্যাব')+'</span><button class="back77">'+t('Read topic','বিষয়টি পড়ুন')+' ↗</button><button class="reset77">↺ '+t('Reset','শুরুতে ফিরুন')+'</button></div><div class="choices77">'+models.map((m,j)=>'<button aria-pressed="'+(i===j)+'">'+(j+1)+' · '+L(m.name)+'</button>').join('')+'</div><p class="hint77">'+hint+'</p><div class="frame128 new129"><div class="stage128"></div><div class="tools128"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Reset view">⤾</button></div></div><div class="views129"></div><div class="read128"></div><div class="sliders77"><label>'+(fe?t('Electric field E / Ec','বৈদ্যুতিক ক্ষেত্র E / Ec'):t('Casting progress','ঢালাইয়ের অগ্রগতি'))+'<output></output><input type="range" min="'+(fe?-1.5:0)+'" max="'+(fe?1.5:100)+'" step="'+(fe?.01:.1)+'"></label><button class="run77"></button></div><div class="actions128"></div><p class="note128"></p>'
+ host.querySelectorAll('.choices77 button').forEach((b,j)=>b.onclick=()=>show(j))
+ q('.back77').onclick=()=>{const d=document.querySelectorAll('#courseTopics > details')[models[i].topic-1];if(d){d.open=true;d.scrollIntoView({block:'start'})}}
+ q('.note128').textContent=fe?t('Gold Ba · cyan Ti · red O. The large arrow shows spontaneous polarization. Idealized single domain, below the Curie temperature. Ionic shifts are enlarged. Ec is the coercive field.','সোনালি Ba, আকাশি Ti, লাল O। বড় তীরটি স্বতঃস্ফূর্ত মেরুকরণের দিক দেখায়। কুরি তাপমাত্রার নিচে একটি আদর্শ ডোমেইন দেখানো হয়েছে। আয়নের সরণ বড় করে দেখানো হয়েছে। Ec হলো মেরুকরণ উল্টানোর জন্য প্রয়োজনীয় ক্ষেত্রের মান।'):t('Orthographic view · Drag to rotate. Amber shows the heated zone. Sand grains and vapour paths are enlarged for clarity. The casting cools from its edges inward.','সমান্তরাল প্রক্ষেপণ। টেনে ঘোরান। কমলা আভা উত্তপ্ত অংশ নির্দেশ করে। বালুকণা ও বাষ্পের পথ বড় করে দেখানো হয়েছে। ধাতু কিনারা থেকে ভেতরের দিকে ঠান্ডা হয়।')
+ let renderer
+ try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{}
+ const canvas=renderer?.domElement||document.createElement('canvas'),stage=q('.stage128'),s=q('input'),run=q('.run77'),status=q('.read128')
+ stage.append(canvas);canvas.tabIndex=0;canvas.setAttribute('aria-label',hint)
+ let x=fe?0:35,pol=1,dy=1,clock=0,play=false,frame=0,last=0,visible=true,zoom=1,ax=fe?.27:.64,ay=-.48,cut=false,update
+ const bound=v=>max(0,min(1,v))
+ const button=(where,label,action)=>{let b=document.createElement('button');b.textContent=label;b.onclick=action;q(where).append(b);return b}
+ if(renderer){
+ const scene=new T.Scene(),root=new T.Group(),cam=new T.OrthographicCamera(-5,5,3,-3,.1,100)
+ cam.position.z=25;scene.add(root)
+ const key=new T.DirectionalLight(0xffebc8,2.6),rim=new T.DirectionalLight(0xb5defc,3)
+ key.position.set(-3,7,4);rim.position.set(3,3,-5);scene.add(key,rim,new T.HemisphereLight(0xfff8ee,0x956c6a,1.38))
+ const mat=(color,m=.3,r=.38)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r})
+ function mesh(g,m,a=0,b=0,c=0){let obj=new T.Mesh(g,m);obj.position.set(a,b,c);root.add(obj);return obj}
+ const ball=new T.SphereGeometry(1,40,28)
+ function atom(m,r,...p){let o=mesh(ball,m,...p);o.scale.setScalar(r);return o}
+ let move
+ if(fe){
+ const ba=mat(0xe6ac58,.54,.21),ti=mat(0x37cdf3,.38,.16),ox=mat(0xe85746,.28,.22),wire=mat(0xc09872),os=[]
+ const a=1.35,b=1.42
+ for(let j of [-1,1])for(let k of [-1,1]){
+ for(let h of [-1,1])atom(ba,.26,a*j,b*k,a*h)
+ mesh(new T.CylinderGeometry(.014,.014,b*2),wire,a*j,0,a*k)
+ mesh(new T.CylinderGeometry(.014,.014,a*2),wire,0,b*j,a*k).rotation.z=PI/2
+ mesh(new T.CylinderGeometry(.014,.014,a*2),wire,a*k,b*j,0).rotation.x=PI/2
+ }
+ for(let j of [-1,1])for(let p of [[j*a,0,0],[0,j*b,0],[0,0,j*a]])os.push([atom(ox,.21,...p),p[1]])
+ const core=atom(ti,.32,0,0,0)
+ const bonds=os.map(()=>mesh(new T.CylinderGeometry(.032,.032,1,10),mat(0x9bcecf)))
+ const up=new T.Vector3(0,1,0),arrow=new T.ArrowHelper(up,new T.Vector3(2.28,-1,0),2,0xffd683,.44,.32)
+ root.add(arrow)
+ const shaft=mesh(new T.CylinderGeometry(.052,.052,1),mat(0xffcb64),2.28,0,0)
+ move=()=>{
+ core.position.y=dy*.26+.035*x
+ os.forEach(([o,y],j)=>{o.position.y=y-.055*dy;let dir=o.position.clone().sub(core.position),bond=bonds[j];bond.position.copy(core.position).addScaledVector(dir,.5);bond.scale.y=dir.length();bond.quaternion.setFromUnitVectors(up,dir.normalize())})
+ arrow.position.y=-dy*1.18;arrow.setDirection(new T.Vector3(0,dy<0?-1:1,0));arrow.setLength(2.36*abs(dy),.46*abs(dy),.36*abs(dy));shaft.scale.y=1.7*abs(dy);shaft.position.y=-.23*dy
+ }
+ }else{
+ const pts=[[-2.78,-1.12],[-1.65,-1.12],[-1.11,-.49],[1.11,-.49],[1.65,-1.12],[2.78,-1.12],[2.78,1.12],[1.65,1.12],[1.11,.49],[-1.11,.49],[-1.65,1.12],[-2.78,1.12]]
+ const path=(shape,list)=>{for(const [idx,p] of list.entries())idx?shape.lineTo(...p):shape.moveTo(...p);shape.closePath();return shape}
+ const form=path(new T.Shape(),[[-3.55,-2.02],[3.55,-2.02],[3.55,2.02],[-3.55,2.02]])
+ form.holes.push(path(new T.Path(),pts))
+ let seed=243;const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ function map(n,paint){const el=document.createElement('canvas');el.width=el.height=n;paint(el.getContext('2d'),n);const tex=new T.CanvasTexture(el);tex.colorSpace=T.SRGBColorSpace;return tex}
+ const grit=map(512,(c,n)=>{let d=c.createImageData(n,n);for(let j=0;j<d.data.length;j+=4){let k=78+random()*134;d.data.set([k,k*.79,k*.56,255],j)}c.putImageData(d,0,0)})
+ grit.wrapS=grit.wrapT=T.RepeatWrapping;grit.repeat.set(.46,.46)
+ const sand=new T.MeshStandardMaterial({map:grit,bumpMap:grit,bumpScale:.033,roughness:1})
+ const wall=mesh(new T.ExtrudeGeometry(form,{depth:.85,bevelThickness:.02,bevelSize:.025,bevelSegments:3}),sand,0,-.6);wall.rotation.x=-PI/2
+ mesh(new T.BoxGeometry(7.1,.55,4.04),sand,0,-.88)
+ const grains=new T.InstancedMesh(new T.SphereGeometry(.035,6,4),mat(0xc59f72,0,.88),6400),dummy=new T.Group();root.add(grains)
+ let count=0
+ for(let j=0;j<6400;j++){let u=random()*7.06-3.53,w=random()*4-2;if(abs(u)<2.8&&abs(w)<.51+.63*bound((abs(u)-1.11)/.54))continue
+ dummy.position.set(u,.245+random()*.022,w);dummy.scale.setScalar(.44+random()*.64);dummy.updateMatrix();grains.setMatrixAt(count++,dummy.matrix)}
+ grains.count=count
+ const melt=mat(0xffb031,.36,.29),pool=mesh(new T.ExtrudeGeometry(path(new T.Shape(),pts),{depth:.8,bevelEnabled:false}),melt,0,-.595);pool.rotation.x=-PI/2
+ const progress={value:0}
+ melt.onBeforeCompile=sh=>{
+ sh.uniforms.coolProgress=progress
+ sh.vertexShader='varying vec2 localXY;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalXY=position.xy;')
+ sh.fragmentShader='varying vec2 localXY; uniform float coolProgress;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>',`
+ vec2 p=abs(localXY);
+ float d=min(2.78-p.x,0.49+0.63*smoothstep(1.11,1.65,p.x)-p.y);
+ float ripple=sin(p.x*21.+sin(p.y*13.))*sin(p.y*24.+p.x*9.);
+ float skin=smoothstep(-.09,.08,coolProgress-d+.036*ripple);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.295,.27)*(.86+.12*ripple),skin);
+ totalEmissiveRadiance*=(1.-skin)*(.85+.13*ripple);
+ `)
+ }
+ const stream=mesh(new T.CylinderGeometry(.11,.074,1,24),mat(0xffcf63),-2.12,0,0);stream.material.emissive.set(0xff6208)
+ const heat=new T.PointLight(0xff7012,6,6);root.add(heat)
+ const mist=map(128,c=>{let g=c.createRadialGradient(64,64,0,64,64,63);g.addColorStop(0,'white');g.addColorStop(.48,'#e6dcd655');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,128,128)})
+ const vapor=Array.from({length:128},(_,j)=>{let obj=new T.Sprite(new T.SpriteMaterial({map:mist,transparent:true,depthWrite:false}));root.add(obj);let u=random()*5.3-2.65;return [obj,u,(j%2?1:-1)*(.56+.63*bound((abs(u)-1.11)/.54)+random()*.38),random()]})
+ const silver=new T.Color(0x9e9691),gold=new T.Color(0xffa030)
+ move=()=>{
+ const fill=bound(x/27),hot=bound((96-x)/58)*bound(x/10),fog=bound((x-8)/25)*bound((96-x)/46)
+ progress.value=(x-36)*.022;wall.material.transparent=cut;wall.material.depthWrite=!cut;wall.material.opacity=cut?.21:1;grains.visible=!cut
+ pool.visible=x>0;pool.scale.z=max(.001,fill);melt.color.copy(silver).lerp(gold,hot);melt.emissive.set(0xff5705);melt.emissiveIntensity=hot*1.24
+ stream.visible=x>0&&x<27;stream.scale.y=2.8-.8*fill;stream.position.y=2.2-stream.scale.y/2;stream.scale.x=stream.scale.z=bound((27-x)/3)
+ heat.position.set(-2.12+2.12*fill,.51,0);heat.intensity=hot*3
+ vapor.forEach(([obj,u,w,b])=>{let f=(clock*.35+b)%1;obj.position.set(u+.22*f*sin(6*f+27*b),-.29+f*2.76,w+.14*sin(8*f+44*b));obj.scale.setScalar(.095+.86*f);obj.material.opacity=fog*(f<.23?.84:.62)*(1-f)*bound(f*16);obj.visible=fog>0})
+ }
+ }
+ update=()=>{
+ const w=stage.clientWidth||600,h=w/(w<480?1.28:1.8),v=max(fe?2.63:3.14,(fe?3.28:4.35)*h/w)/zoom
+ if(canvas.width!==round(w*1.5)){renderer.setSize(round(w*1.5),round(h*1.5),false)}
+ cam.top=v;cam.bottom=-v;cam.right=v*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();root.rotation.set(ax,ay,0,'XYZ');move();renderer.render(scene,cam)
+ }
+ update.dispose=()=>{root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});renderer.dispose();renderer.forceContextLoss()}
+ }else{
+ canvas.width=900;canvas.height=500
+ const c=canvas.getContext('2d');q('.tools128').hidden=true
+ update=()=>{c.clearRect(0,0,900,500);c.fillStyle='#ffdcab';c.font='24px serif';c.fillText(t('Section · WebGL unavailable','ছেদচিত্র · WebGL অনুপস্থিত'),22,37)
+ if(fe){for(let [a,b,r,color] of [[300,120,24,'gold'],[600,120,24,'gold'],[300,420,24,'gold'],[600,420,24,'gold'],[300,270,22,'salmon'],[600,270,22,'salmon'],[450,120,22,'salmon'],[450,420,22,'salmon'],[450,270-38*dy,36,'cyan']]){c.fillStyle=color;c.beginPath();c.arc(a,b,r,0,2*PI);c.fill()}c.font='96px serif';c.fillText(dy>0?'↑':'↓',710,306)}
+ else{c.fillStyle='#a67c54';c.fillRect(70,230,760,220);c.fillStyle='#21121c';c.fillRect(224,230,450,144);c.fillStyle=x<58?'orange':'silver';c.fillRect(224,374-140*bound(x/27),450,140*bound(x/27));if(x>0&&x<27)c.fillRect(270,80,16,295-140*bound(x/27));if(x>8&&x<96)for(let j=0;j<60;j++){let f=(j/60+clock*.36)%1;c.fillStyle='rgba(255,255,255,'+(1-f)*.6+')';c.beginPath();c.arc((j%2?175:720)+26*sin(f*10+j),305-250*f,3+f*10,0,2*PI);c.fill()}}}
+ }
+ function render(){
+ if(fe&&abs(x)>=1)pol=Math.sign(x)
+ s.value=x;q('output').textContent=x.toFixed(fe?2:1)+(fe?' Ec':'%')
+ let labels=fe?['E / Ec = '+x.toFixed(2),'P '+(pol>0?'↑':'↓'),abs(x)<.005?t('Remanent polarization','অবশিষ্ট মেরুকরণ'):abs(x)>=1?t('Field aligned','ক্ষেত্রের দিকে'):t('Below switching threshold','দিক বদলানোর সীমার নিচে')]:[x===0?t('Empty mould','খালি ছাঁচ'):x<27?t('Pouring','ধাতু ঢালা'):x<96?t('Cooling','শীতল হচ্ছে'):t('Cooled casting','ঠান্ডা ঢালাই'),x>8&&x<96?t('Vapour escapes','বাষ্প বের হচ্ছে'):t('Moist sand mould','ভেজা বালুর ছাঁচ')]
+ status.innerHTML=labels.map(a=>'<span>'+a+'</span>').join('');update()
+ if(visible&&(play||abs(dy-pol)>.002)&&!frame)frame=requestAnimationFrame(step)
+ }
+ function stop(){play=false;run.textContent=t('▷ Play','▷ চালান')}
+ function step(now){
+ frame=0;if(!visible)return
+ const dt=last?min(.09,(now-last)/1000):.016;last=now
+ if(play){clock+=dt;x=fe?-1.5*sin(clock*PI/4):min(100,x+dt*5);if(fe?clock>=8:x>=100){if(fe)x=0;stop()}}
+ dy+=(pol-dy)*(1-exp(-dt*10));render()
+ }
+ function set(n){stop();x=n;clock=fe?0:x/5;render()}
+ run.onclick=()=>{if(play)return stop();if((fe&&clock>=8)||x>=100||x===35)clock=x=0;play=true;last=0;run.textContent=t('Ⅱ Pause','Ⅱ থামান');render()}
+ s.oninput=()=>set(+s.value)
+ for(let [label,n] of fe?[[t('Negative field','ঋণাত্মক ক্ষেত্র'),-1.5],[t('Remove field','ক্ষেত্র সরান'),0],[t('Positive field','ধনাত্মক ক্ষেত্র'),1.5]]:[[t('Empty','খালি'),0],[t('Pour','ঢালা'),15],[t('Vapour','বাষ্প'),38],[t('Cooled','ঠান্ডা'),100]])button('.actions128',label,()=>set(n))
+ function reset(){ax=fe?.27:.64;ay=-.48;zoom=1;render()}
+ q('.reset77').onclick=()=>{pol=dy=1;cut=false;set(fe?0:35);reset()}
+ if(renderer){
+ for(let [label,a,b] of [[t('Front','সামনে'),0,0],[t('Back','পেছনে'),0,PI],[t('Left','বাম'),0,PI/2],[t('Right','ডান'),0,-PI/2],[t('Top','ওপর'),PI/2,0],[t('Bottom','নিচ'),-PI/2,0]])button('.views129',label,()=>{ax=a;ay=b;render()})
+ if(!fe)button('.views129',t('See through sand','বালুর ভেতর দেখুন'),()=>{cut=!cut;render()})
+ const scale=k=>{zoom=max(.56,min(3.4,zoom*k));render()}
+ host.querySelectorAll('.tools128 button').forEach((b,k)=>b.onclick=()=>k===2?reset():scale(k?1.18:1/1.18))
+ let drag
+ canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,ax,ay];canvas.setPointerCapture(e.pointerId)}
+ canvas.onpointermove=e=>{if(drag){ay=drag[3]+.011*(e.clientX-drag[0]);ax=drag[2]+.011*(e.clientY-drag[1]);render()}}
+ canvas.onlostpointercapture=()=>drag=null
+ canvas.onwheel=e=>{e.preventDefault();scale(exp(-e.deltaY*.001))};canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();ay+=e.key==='ArrowRight'?.12:e.key==='ArrowLeft'?-.12:0;ax+=e.key==='ArrowDown'?.12:e.key==='ArrowUp'?-.12:0;render()}}
+ }
+ const resize=new ResizeObserver(render),io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0;if(visible)render()})
+ resize.observe(stage);io.observe(stage);stop();render()
+ return ()=>{resize.disconnect();io.disconnect();cancelAnimationFrame(frame);update.dispose?.()}
+}
+
+function lab128(host,models,i,show){
+ if(models[i].special)return model129(host,models,i,show)
+ const {floor}=Math
+ const pn=models[i].pn,feed=false,chill=i===2&&!pn,cool=false
+ const pick=(en,bn)=>document.documentElement.lang==='bn'?bn:en
+ const start=pn?0:i===0?34:72
+ let pos=start,rate=1,option=true,playing=false,raf=0,prev=0,visible=true,drag,rx=0,ry=0,zoom=1
+ const q=s=>host.querySelector(s),t=pick
+ const copy=pn?t('Set the voltage of P relative to N. Forward bias lowers the barrier and narrows the depleted layer. Reverse bias widens it. The fixed ions stay in the crystal.','N পাশের তুলনায় P পাশের বিভব বদলান। সম্মুখ বায়াসে বিভব বাধা কমে এবং নিঃশেষিত অঞ্চল সরু হয়। বিপরীত বায়াসে অঞ্চলটি চওড়া হয়। আয়নগুলো স্ফটিকের নির্দিষ্ট স্থানেই থাকে।'):[
+ t('Follow the pour through the basin, tapered sprue and bottom gate. Once the cavity fills, metal rises into the feeder. Watch the feeder level fall as the casting freezes.','তরল ধাতু প্রথমে ঢালার পাত্র থেকে সরু হতে থাকা নালি বেয়ে নিচের গেট দিয়ে ছাঁচে ঢোকে। ছাঁচের গহ্বর ভরলে রাইজারে ধাতু ওঠে। ঢালাই জমার সময় রাইজারের স্তর কীভাবে নামে, দেখুন।'),
+ t('Compare an open feed path with a neck that freezes too early. Liquid replaces the volume lost during freezing. If the path closes, a shrinkage cavity can remain.','রাইজারের সংযোগপথ খোলা থাকলে সংকোচনের ফলে কমে যাওয়া আয়তন তরল ধাতু দিয়ে পূরণ হয়। পথ আগেই জমে গেলে ঢালাইয়ের ভেতরে গহ্বর থেকে যেতে পারে।'),
+ t('Change the relative cooling rate at the same elapsed time. Silver marks the solid shell. The last liquid should remain connected to the insulated feeder.','একই সময়ে শীতল হওয়ার হার বদলে দেখুন। রুপালি অংশটুকু জমে গেছে। শেষ পর্যন্ত তরল থাকা অংশের সঙ্গে তাপরোধী রাইজারের সংযোগ থাকা প্রয়োজন।'),
+ t('Switch the external chills on and off at the same time step. Metal inserts draw heat out of the hot spot from three sides, directing the last liquid toward the riser.','একই সময়ে চিল বসিয়ে ও সরিয়ে দেখুন। ছাঁচের তিন পাশে বসানো ধাতব চিল হটস্পট থেকে দ্রুত তাপ সরায়। ফলে রাইজারের দিকের অংশটি শেষে জমে।')][chill?3:i]
+ host.innerHTML='<div class="top77"><span>MI 360 / '+t('Visual lab','ভিজ্যুয়াল ল্যাব')+'</span><button class="back77">'+t('Read topic','বিষয়টি পড়ুন')+' ↗</button><button class="reset77">↺ '+t('Reset','শুরুতে ফিরুন')+'</button></div><div class="choices77">'+models.map((m,j)=>'<button aria-pressed="'+(i===j)+'">'+(j+1)+' · '+L(m.name)+'</button>').join('')+'</div><p class="hint77">'+copy+'</p><div class="frame128"><div class="stage128"></div><div class="tools128"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Reset view">⤾</button></div></div><div class="read128" role="status"></div><div class="sliders77"><label>'+ (pn?t('Applied voltage','প্রয়োগ করা বিভব'):t('Elapsed time','অতিবাহিত সময়'))+'<output></output><input type="range" min="'+(pn?-2:0)+'" max="'+(pn?.55:100)+'" step="'+(pn?.01:.1)+'"></label>'+(pn?'':'<label>'+t('Relative cooling rate','শীতল হওয়ার আপেক্ষিক হার')+'<output></output><input type="range" min=".65" max="1.6" step=".05"></label>')+'<button class="run77"></button></div><div class="actions128"></div><p class="note128"></p>'
+ host.querySelectorAll('.choices77 button').forEach((b,j)=>b.onclick=()=>{show(j);host.querySelectorAll('.choices77 button')[j].focus({preventScroll:true})})
+ q('.back77').onclick=()=>{const d=document.querySelectorAll('#courseTopics > details')[models[i].topic-1];if(d){d.open=true;d.scrollIntoView({block:'start'})}}
+ const stage=q('.stage128'),status=q('.read128'),play=q('.run77'),[s,r]=host.querySelectorAll('input'),[o,v]=host.querySelectorAll('output')
+ const sheet=document.createElement('canvas');sheet.width=1000;sheet.height=500
+ const ctx=sheet.getContext('2d'),T=window.MI3D
+ let renderer,scene,cam,root,tex,fluid,charge=[]
+ try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{}
+ const screen=renderer?.domElement||sheet;stage.append(screen)
+ const clamp=x=>min(1,max(0,x)),pct=(x,a,b)=>clamp((x-a)/(b-a))
+ const poly=[[0,0],[54,0],[115,96],[130,414],[315,414],[315,405],[340,405],[340,435],[885,435],[885,190],[792,190],[792,152],[842,124],[842,0],[1000,0],[1000,500],[0,500]]
+ const inner=[[260,0],[691,0],[691,124],[741,152],[741,190],[340,190],[340,376],[315,376],[315,384],[158,384],[172,96]]
+ const outlines=[poly,inner]
+ const sand=document.createElement('canvas');sand.width=1000;sand.height=500
+ const dust=sand.getContext('2d'),data=dust.createImageData(1000,500)
+ let seed=388
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ for(let j=0;j<data.data.length;j+=4){
+  const x=j/4%1000,y=floor(j/4000),k=109+66*rnd()+12*sin(x*.05)*cos(y*.08)-y*.068+(y===288||y===289?-68:0)
+  data.data.set([k,k*.86,k*.68,255],j)
+ }
+ dust.putImageData(data,0,0)
+ if(!pn){
+  dust.textAlign='center';dust.font='bold 25px "Noto Serif Bengali",Cambria,serif'
+  function tag(s,x,y,X,Y){
+   const w=dust.measureText(s).width+22
+   dust.strokeStyle='#ffedc4';dust.lineWidth=2;dust.beginPath();dust.moveTo(x,y);dust.lineTo(X,Y);dust.stroke()
+   dust.fillStyle='#29191be0';dust.fillRect(x-w/2,y-19,w,38);dust.fillStyle='#ffedc4';dust.fillText(s,x,y+8)
+  }
+  tag(t('Sprue','স্প্রু'),248,146,166,184)
+  tag(t('Runner','রানার'),218,462,191,415)
+  tag(t('Riser','রাইজার'),918,80,843,95)
+  tag(t('Casting','ঢালাই'),644,476,689,436)
+  if(chill)tag(t('Chills','চিল'),423,75,442,139)
+  else tag(t('Gate','গেট'),255,335,316,375)
+ }
+ const shape=(pts)=>{ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath()}
+ if(renderer){
+  scene=new T.Scene();root=new T.Group();scene.add(root)
+  cam=new T.OrthographicCamera(-600,600,335,-335,.5,3200);cam.position.z=1800
+  renderer.setPixelRatio(min(2,devicePixelRatio));renderer.setSize(1080,600,false)
+  const light=new T.DirectionalLight(0xffe6c3,2.45);light.position.set(-4,8,6);scene.add(light,new T.HemisphereLight(0xf4faff,0x865e4b,1.45))
+  const mesh=(g,m,x,y,z)=>{const a=new T.Mesh(g,m);a.position.set(x-500,250-y,z);root.add(a);return a}
+  function block(x,y,z,w,h,d,color,metal=.45){return mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,metalness:metal,roughness:.46}),x,y,z)}
+  tex=new T.CanvasTexture(sheet);tex.colorSpace=T.SRGBColorSpace
+  mesh(new T.PlaneGeometry(1000,500),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.1}),500,250,0)
+  if(!pn){
+   block(500,250,-195,999,499,64,0x69503b,.1)
+   const stone=new T.CanvasTexture(sand);stone.colorSpace=T.SRGBColorSpace
+   for(const pts of outlines){
+    const form=new T.Shape(pts.map(([x,y])=>new T.Vector2(x,-y)))
+    const geo=new T.ExtrudeGeometry(form,{depth:180,bevelSize:2,bevelThickness:2,bevelSegments:3})
+    const uv=geo.attributes.uv
+    for(let n=0;n<uv.count;n++)uv.setXY(n,uv.getX(n)/1000,1+uv.getY(n)/500)
+    stone.wrapS=stone.wrapT=T.RepeatWrapping
+    mesh(geo,new T.MeshStandardMaterial({map:stone,bumpMap:stone,bumpScale:2,roughness:.88}),0,0,-163)
+   }
+   fluid=mesh(new T.CylinderGeometry(12,16,76,24),new T.MeshStandardMaterial({color:0xffae39,emissive:0xff7711,emissiveIntensity:1.2,metalness:.38,roughness:.23}),155,-21,-35)
+   if(chill)for(const [x,y,w,h] of [[452,165,174,48],[452,460,174,48],[311,278,56,148]])charge.push(block(x,y,-57,w,h,168,0x659fc2))
+  }else{
+   block(500,250,-74,880,238,142,0x39485a)
+   for(let x of [47,953])block(x,250,-60,26,249,167,0xd5a472,.72)
+   const sphere=new T.SphereGeometry(8,22,16)
+   for(let n=0;n<64;n++)charge.push(mesh(n<32?new T.TorusGeometry(7,2.6,10,24):sphere,new T.MeshStandardMaterial({color:n<32?0xffbe75:0x61e2ff,metalness:.29,roughness:.21}),0,0,12))
+  }
+ }else q('.tools128').hidden=true
+ const fill=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ function text(str,x,y,size=21,color='#fff4dc'){
+  ctx.font='600 '+size+'px "Noto Serif Bengali",Cambria,serif';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(str,x,y)
+ }
+ function gradient(x,y,w,h,...stops){const g=ctx.createLinearGradient(x,y,x+w,y+h);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));return g}
+ const gold=gradient(0,0,0,100,'#fffab9','#ffb332','#eb550c'),steel=gradient(0,195,0,230,'#77818c','#d5dfe9','#858990','#434b56')
+ const n=273,m=123,field=new Float32Array(n*m),speck=new Float32Array(n*m)
+ const layer=document.createElement('canvas');layer.width=n;layer.height=m
+ const lc=layer.getContext('2d'),image=lc.createImageData(n,m)
+ function cooling(){
+  let last=0
+  for(let j=0;j<field.length;j++){
+   const x=j%n*2,y=floor(j/n)*2
+   const distance=min(x,545-x,245-y,Math.hypot(max(0,26-abs(x-426)),y))
+   const hot=exp(-(((x-101)/98)**2+((y-122)/90)**2))
+   const sink=chill&&option?1+1.65*exp(-((x/175)**2)):1
+   const neck=exp(-(((x-426)/99)**2+(y/90)**2))
+   const noise=sin(x*.22+sin(y*.29))*cos(y*.31)+sin(x*.07+y*.06)
+   field[j]=max(.001,((distance/128)**1.7*(.56+.24*x/545+(chill?.55:.19)*hot)+neck*.91+.024*noise)/sink)
+   last=max(last,field[j]);speck[j]=rnd()-.5
+  }
+  for(let j=0;j<field.length;j++)field[j]/=last
+ }
+ cooling()
+ function casting(){
+  const time=pos/100,progress=clamp((time-.44)*rate/.55),level=pct(time,.12,.36),rise=pct(time,.36,.44)
+  const open=!feed||option
+  if(fluid){fluid.visible=time>0&&time<.44;fluid.scale.x=.93+.065*sin(217*time);fluid.position.x=-345+sin(time*99)*2}
+  let count=0
+  for(let j=0;j<field.length;j++){
+   const a=field[j],solid=progress>=a
+   count+=Number(solid)
+   const x=j%n,y=floor(j/n),b=4*j,glint=speck[j]*26+8*sin(.24*x+y*.05)+5*cos(y*.45)
+   const heat=clamp((a-progress)*6)
+   const s=107+glint+54*(1-progress)+24*cos(.1*x+.06*y)
+   image.data[b]=solid?s:255;image.data[b+1]=solid?s+6:76+heat*81+glint;image.data[b+2]=solid?s+14:10+heat*26+glint*.38;image.data[b+3]=255
+  }
+  lc.putImageData(image,0,0)
+  const fraction=count/field.length
+  const drop=open?fraction*545*245*.05/.95/151:0
+  ctx.clearRect(0,0,1000,500);fill('#29191a',0,0,1000,500)
+  const channel=progress>.13?steel:gradient(117,0,55,0,'#f16c12','#ffde68','#ff821d')
+  if(time>0){
+   fill(channel,0,0,315,min(416,416*time/.075))
+   fill(channel,130,384,186*pct(time,.075,.114),30)
+   if(time>.114)fill(channel,315,376,26*pct(time,.114,.12),30)
+   if(progress>.17)fill(steel,0,0,340,415)
+   if(time>.44)ctx.clearRect(55,0,202,19)
+   if(time<.44){
+    ctx.fillStyle='#fff4a0'
+    for(let j=0;j<7;j++){const d=(time*1390+j*81)%566
+      if(d<390&&d<416*time/.075)ctx.fillRect(143,d,4,12)
+      else if(d>=390&&d-390<184*pct(time,.075,.114))ctx.fillRect(138+d-390,394,10,3)}
+   }
+   if(level>0){
+    const h=245*level;ctx.drawImage(layer,0,m*(1-level),n,m*level,340,435-h,545,h)
+    if(level<1)fill('#ffef98',340,435-h,545,4)
+   }
+   if(rise>0){
+    const top=190-163*rise+drop
+    fill(gradient(690,0,153,0,'#de4914','#ffb629','#fff086','#f58b11','#db4214'),690,top,153,191-top)
+    fill('#fff8aa',691,top,151,4)
+    if(progress>=1)fill(steel,741,152,51,39)
+    if(!open&&time>.44)fill(steel,741,152,51,39)
+    if(open&&progress>0&&progress<1){
+     ctx.fillStyle='#fff3b4'
+     for(let j=0;j<4;j++){const y=94+(progress*380+j*34)%135;shape([[756,y],[766,y+9],[776,y],[766,y+16]]);ctx.fill()}
+    }
+   }
+  }
+  if(!open&&fraction>0){
+   ctx.beginPath()
+   for(let j=0;j<80;j++){const a=j*PI/40,r=sqrt(fraction)*(1+.105*sin(9*a)+.07*sin(19*a));ctx.lineTo(766+54*r*cos(a),244+35*r*sin(a))}
+   ctx.closePath();ctx.fillStyle='#26141a';ctx.fill();ctx.strokeStyle='#9e613a';ctx.lineWidth=3;ctx.stroke()
+  }
+  if(renderer){
+   for(const pts of outlines){ctx.save();shape(pts);ctx.clip();ctx.clearRect(0,0,1000,500);ctx.restore()}
+   for(const o of charge)o.visible=option
+  }else{
+   for(const pts of outlines){ctx.save();shape(pts);ctx.clip();ctx.drawImage(sand,0,0);ctx.restore()}
+   if(chill&&option){fill('#75acc8',365,141,174,49);fill('#75acc8',365,435,174,49);fill('#75acc8',283,204,57,148)}
+  }
+  return [time<.12?t('Sprue & runner','স্প্রু ও রানার'):time===.36?t('Cavity full','ছাঁচ পূর্ণ'):time<.36?t('Cavity filling','ছাঁচ ভরছে'):time<.44?t('Riser filling','রাইজার ভরছে'):progress>=1?t('Casting solid','ঢালাই জমেছে'):open?t('Feeding','ঘাটতি পূরণ'):t('Shrinkage cavity','সংকোচন গহ্বর'),t('Solid','কঠিন')+' '+(100*fraction).toFixed(1)+'%',t('Riser drop','রাইজারের স্তর নেমেছে')+' '+(drop/97*100).toFixed(1)+'%']
+ }
+ function junction(){
+  const voltage=pos,N=1e16,vt=.02585,barrier=vt*Math.log((N/1e10)**2)-voltage
+  const W=1e4*sqrt(4*11.7*8.854e-14*barrier/(1.602e-19*N)),half=W*295
+  ctx.clearRect(0,0,1000,500)
+  fill(gradient(0,130,0,240,'#c27156','#63313a','#9e5247'),60,130,440,240)
+  fill(gradient(0,130,0,240,'#367eaa','#163652','#26698f'),500,130,440,240)
+  fill('#331c2d',500-half,130,half,240);fill('#102438',500,130,half,240)
+  for(let sign of [-1,1]){
+   const x=500+sign*half
+   fill('#ffdb96',x,106,2,281)
+   for(let k=0;k<floor(half/35);k++)for(let j=0;j<5;j++)text(sign<0?'−':'+',500+sign*(k*35+19),166+46*j,27,sign<0?'#ffbd85':'#94e9ff')
+   const terminal=voltage===0?'':sign*voltage>0?' −':' +'
+   text((sign<0?'P':'N')+terminal,500+sign*389,92,34)
+   if(!renderer)fill('#d6a873',sign<0?35:940,130,25,240)
+  }
+  fill('#ffdb96',500-half,108,half*2,2);text('W = '+W.toFixed(3)+' µm',500,73,26)
+  text(t('Holes','হোল'),182,429,25,'#ffc995');text(t('Electrons','ইলেকট্রন'),818,429,25,'#93edff')
+  text(t('Fixed ions','স্থির আয়ন'),500,429,23)
+  for(let j=0;j<64;j++){
+   const sign=j<32?-1:1,phase=j*2.399
+   const x=500+sign*(half+14+(j*73%101)/101*(407-half)),y=149+(j*79%196)+5*sin(phase+pos*4)
+   if(renderer)charge[j].position.set(x-500,250-y,13+9*(1+sin(phase)))
+   else{ctx.beginPath();ctx.arc(x,y,8,0,2*PI);ctx.fillStyle='#69dffa';ctx.strokeStyle='#ffbc73';ctx.lineWidth=4;sign<0?ctx.stroke():ctx.fill()}
+  }
+  return [voltage===0?t('Equilibrium','সাম্যাবস্থা'):voltage>0?t('Forward bias','সম্মুখ বায়াস'):t('Reverse bias','বিপরীত বায়াস'),t('Barrier','বিভব বাধা')+' '+barrier.toFixed(3)+' V', 'W = '+W.toFixed(3)+' µm']
+ }
+ function paint(){
+  if(!renderer)return
+  root.rotation.set((pn?.08:.17)+rx,(pn?-.08:-.22)+ry,0,'YXZ')
+  cam.zoom=zoom;cam.updateProjectionMatrix();renderer.render(scene,cam)
+ }
+ function draw(){
+  if(!pn)s.max=Math.max(100,Math.ceil(44+55/rate));pos=min(+s.max,pos)
+  s.value=pos;o.textContent=pos.toFixed(pn?2:1)+(pn?' V':' s')
+  if(r){r.value=rate;v.textContent=rate.toFixed(2)+'×'}
+  const a=pn?junction():casting()
+  if(pn)Array.from(row.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===Math.sign(pos)+1))
+  status.innerHTML=a.map(s=>'<span>'+s+'</span>').join('')
+  screen.setAttribute('aria-label',a.join(' · '))
+  if(renderer)tex.needsUpdate=true
+  paint()
+ }
+ function pause(){playing=false;cancelAnimationFrame(raf);raf=0;play.textContent=t('▷ Play','▷ চালান')}
+ function tick(now){
+  if(!playing||!visible)return
+  if(prev)pos=min(+s.max,pos+min(120,now-prev)*(pn?.00023:.005))
+  prev=now;draw()
+  if(pos>=+s.max)pause();else raf=requestAnimationFrame(tick)
+ }
+ play.onclick=()=>{if(playing)return pause();if(pos>=+s.max||pos===start)pos=+s.min;prev=0;playing=true;play.textContent=t('Ⅱ Pause','Ⅱ থামান');raf=requestAnimationFrame(tick)}
+ s.oninput=()=>{pause();pos=+s.value;draw()}
+ if(r)r.oninput=()=>{rate=+r.value;draw()}
+ const row=q('.actions128')
+ if(pn){row.className='bias129';q('.frame128').append(row)}
+ function btn(label,click){const b=document.createElement('button');b.textContent=label;b.onclick=click;row.append(b);return b}
+ const preset=pn?[[t('Reverse','বিপরীত'),-1],[t('Zero','শূন্য'),0],[t('Forward','সম্মুখ'),.5]]:[[t('Pour','ঢালা'),6],[t('Full cavity','পূর্ণ ছাঁচ'),36],[t('Feed','ঘাটতি পূরণ'),62],[t('End','শেষ'),100]]
+ for(let [name,value] of preset)btn(name,()=>{pause();pos=value===100?+s.max:value;draw()})
+ let toggle
+ function update(){
+  if(toggle){toggle.textContent=feed?(option?t('Neck open','সংযোগ খোলা'):t('Neck frozen','সংযোগ জমেছে')):(option?t('Chills on','চিল আছে'):t('Chills off','চিল নেই'));toggle.setAttribute('aria-pressed',option)}
+  draw()
+ }
+ if(feed||chill)toggle=btn('',()=>{option=!option;cooling();update()})
+ q('.note128').textContent=pn?t('Abrupt silicon junction at 300 K · Nₐ = Nᴅ = 10¹⁶ cm⁻³. Depletion approximation. Ring and sphere counts are illustrative.','৩০০ কেলভিনে সিলিকনের আকস্মিক সংযোগ। দুই পাশে ডোপিং ১০¹⁶ cm⁻³। নিঃশেষন সন্নিকটন ব্যবহার করা হয়েছে। কণার সংখ্যা প্রতীকী।'):t('Left to right: basin, sprue, runner, gate, casting and riser. Amber = liquid, silver = solid. Insulated feeder, 5% volumetric shrinkage. Drop is relative to the initial liquid column above the neck. Time and heat flow are illustrative.','বাঁ থেকে ঢালার পাত্র, স্প্রু, রানার, গেট, ঢালাই ও রাইজার। সোনালি অংশ তরল, রুপালি অংশ কঠিন। তাপরোধী রাইজার ও ৫% আয়তন সংকোচন ধরা হয়েছে। স্তরের পতন সংযোগপথের ওপরের প্রাথমিক তরল স্তম্ভের তুলনায় দেখানো হয়েছে। সময় ও তাপপ্রবাহ উদাহরণমাত্র।')
+ function reset(){rx=ry=0;zoom=1;paint()}
+ q('.reset77').onclick=()=>{pause();pos=start;rate=1;option=true;cooling();reset();update()}
+ screen.tabIndex=0
+ screen.onpointerdown=e=>{drag=[e.clientX,e.clientY,rx,ry];screen.setPointerCapture(e.pointerId)}
+ screen.onpointermove=e=>{if(drag){rx=clamp(.5+(e.clientY-drag[1])*.004+drag[2])-.5;ry=clamp(.5+(e.clientX-drag[0])*.004+drag[3])-.5;paint()}}
+ screen.onlostpointercapture=()=>drag=null
+ screen.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();ry=clamp(.5+ry+(e.key==='ArrowRight'?.08:e.key==='ArrowLeft'?-.08:0))-.5;rx=clamp(.5+rx+(e.key==='ArrowDown'?.08:e.key==='ArrowUp'?-.08:0))-.5;paint()}}
+ host.querySelectorAll('.tools128 button').forEach((b,k)=>b.onclick=()=>{if(k===2)return reset();zoom=min(1.65,max(.75,zoom+(k?.1:-.1)));paint()})
+ const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;cancelAnimationFrame(raf);if(visible&&playing){prev=0;raf=requestAnimationFrame(tick)}})
+ observer.observe(host);pause();update()
+ return ()=>{pause();observer.disconnect();if(renderer){root.traverse(a=>{a.geometry?.dispose();a.material?.map?.dispose();a.material?.dispose()});renderer.dispose();renderer.forceContextLoss()}}
+}
+
+catalog[311]=['Mould filling & feeding|ছাঁচ ভরাট ও ঘাটতি পূরণ','Sand mould · heat & vapour|বালুর ছাঁচে তাপ ও বাষ্প','Chills & hot spots|চিল ও হটস্পট'].map((name,i)=>({name,topic:i===0?5:4,custom:true,paint:true}))
+catalog[311][1].special=true
+catalog[317][1]={name:'Ferroelectricity · switching polarization|ফেরোইলেকট্রিক পদার্থে মেরুকরণের দিক বদল',custom:true,special:true,fe:true,paint:true,topic:3}
+catalog[313][1]={name:'P-N junction · depletion width|পি-এন সংযোগ ও নিঃশেষিত অঞ্চল',topic:3,custom:true,pn:true,paint:true}
 function mount(host,models,code){
+ let dispose128;
+
  let index=0,timer=0,engine;
  const q=s=>host.querySelector(s);
  host.classList.add('bench77');
- const states=models.map(m=>m.paint?[500]:[mid(m.param),m.art==='rod'?.06:mid(m.xaxis)]);
+ const states=models.map(m=>m.paint?[500]:[mid(m.param),m.art==='front'?5:m.art==='rod'?.06:mid(m.xaxis)]);
  function pause(){cancelAnimationFrame(timer);timer=0;if(q('.run77'))q('.run77').textContent=L('▷ Play|▷ চালাও')}
  function show(i){
-  engine?.detach();
+  dispose128?.();dispose128=null;engine?.detach();
   pause();host.removeAttribute('data-paused');index=i;const m=models[i],state=states[i],X=m.xaxis,Y=m.yaxis,P=m.param;
+  if(m.custom){dispose128=lab128(host,models,i,show);return}
   const control=(k,j)=>'<label><span>'+L(k[0])+'</span><output></output><input type="range" aria-label="'+unit(k)+'" min="'+k[2]+'" max="'+k[3]+'" step="'+k[4]+'" value="'+fmt(state[j])+'"></label>';
   const topic=" · "+L("Topic|টপিক")+" "+m.topic;
   if(m.paint){
@@ -347,12 +740,12 @@ function mount(host,models,code){
    result.textContent=fmt(+y.toPrecision(4))+' '+Y[1];
    trace.setAttribute('d',curve(p,x));point.innerHTML=ln(X0,147,X0,Y0,M,1,'3 3')+ln(45,Y0,X0,Y0,M,1,'3 3')+dot(X0,Y0,9,M,.17)+dot(X0,Y0,5,M)+dot(X0,Y0,2,D);
    engine?.change(ins(x,X),ins(p,P),0);
-   scene.innerHTML=art(m,x,p,y);
+   if(m.art!=='front'||!engine||!scene.classList.contains('hide114'))scene.innerHTML=art(m,x,p,y);
    scene.setAttribute('aria-label',L(m.name)+' · '+L(X[0])+' '+o2.textContent+' · '+L(Y[0])+' '+result.textContent);
    par.setAttribute('aria-valuetext',o1.textContent);slider.setAttribute('aria-valuetext',o2.textContent);
   }
-  slider.oninput=()=>{pause();draw()};par.oninput=draw;pause();draw();
-  q('.reset77').onclick=()=>{pause();host.removeAttribute("data-paused");slider.value=m.art==='rod'?.06:mid(X);par.value=mid(P);draw()};
+  if(m.art==='front')scene.redraw992=draw;slider.oninput=()=>{pause();draw()};par.oninput=draw;pause();draw();
+  q('.reset77').onclick=()=>{pause();host.removeAttribute("data-paused");slider.value=m.art==='front'?0:m.art==='rod'?.06:mid(X);par.value=mid(P);draw()};
   if(code!=='111'){
    const link=document.createElement('button');link.className='back77';link.textContent=L('Read topic|টপিক পড়ো')+' '+m.topic+' ↓';
    link.onclick=()=>{pause();const d=document.querySelectorAll('#courseTopics > details')[m.topic-1];d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'})};
@@ -364,7 +757,7 @@ function mount(host,models,code){
    let frac=ins(+slider.value,X);
    if(frac>=.999||!host.hasAttribute('data-paused'))frac=0;host.removeAttribute('data-paused');
    function step(t){
-    let u=min(1,frac+max(0,t-start)/6500);
+    let u=min(1,frac+max(0,t-start)/(m.art==="front"?11500:6500));
     if(t-last>=32||u===1){last=t;let before=slider.value;slider.value=X[2]+(X[3]-X[2])*u;if(before!==slider.value)draw()}
     if(u<1)timer=requestAnimationFrame(step);else pause();
    }

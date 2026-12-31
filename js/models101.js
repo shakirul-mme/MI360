@@ -1922,6 +1922,7 @@ ball(0,-1.97,-.64,.58,.42,.47,dark);rod([0,-2.16,-.64],[0,-1.82,-.64],.53,black)
       });
       camera.updateProjectionMatrix();
       renderer.render(scene, camera);
+      if(host.parentElement?.parentElement?.classList.contains('welcome-chip125'))host.parentElement.parentElement.classList.add('live');
     }
     let spin = false,
       previous = 0;

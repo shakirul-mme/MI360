@@ -1,3 +1,34 @@
+// Deterministic dendrite arrival ranks and colony orientations in a polished section.
+function grains127(w,h,count){
+ const N=w*h,rank=new Float32Array(N),grain=new Uint8Array(N),boundary=new Float32Array(N),band=new Float32Array(N),noise=new Float32Array(N)
+ let seed=127
+ const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const seeds=[]
+ for(let i=0;i<count;i++){
+  let x,y
+  for(let j=0;j<40;j++){x=r()*w;y=r()*h;if(seeds.every(s=>(x-s.x)**2+(y-s.y)**2>0.37*N/count))break}
+  const a=r()*6.283
+  seeds.push({x,y,c:Math.cos(a),s:Math.sin(a),v:.86+.3*r(),delay:r()*.14})
+ }
+ for(let y=0,n=0;y<h;y++)for(let x=0;x<w;x++,n++){
+  let X=x+h*.012*Math.sin(y*22/h+x*8/h),Y=y+h*.014*Math.cos(x*28/h-y*9/h)
+  let best=9,second=9,arrival=9
+  noise[n]=r()-.5
+  for(let k=0;k<count;k++){
+   const s=seeds[k],dx=(X-s.x)/h,dy=(Y-s.y)/h,d=(dx*dx+dy*dy)*s.v
+   if(d<best){second=best;best=d;grain[n]=k;band[n]=(dx*s.c+dy*s.s)*s.v*24+.17*Math.sin(d*98+k)}
+   else if(d<second)second=d
+   if(d>.86)continue
+   const a=Math.abs(dx*s.c+dy*s.s),b=Math.abs(dy*s.c-dx*s.s),u=Math.max(a,b),v=Math.min(a,b)
+   const m=u*18+1.5*v+k*.7,branch=Math.min(v,Math.abs(m-Math.round(m))/18)
+   arrival=Math.min(arrival,s.delay+s.v*(u+1.64*v+Math.min(5*v,branch*5))+.006*noise[n])
+  }
+  rank[n]=arrival;boundary[n]=Math.min(1,(second-best)*240)
+ }
+ const order=Uint32Array.from({length:N},(_,i)=>i).sort((a,b)=>rank[a]-rank[b])
+ order.forEach((i,j)=>rank[i]=(j+.5)/N)
+ return {rank,grain,boundary,band,noise}
+}
 (() => {
   const params = new URLSearchParams(location.search);
   const code = (params.get('code') || '').replace(/\s+/g, ' ').trim().toUpperCase();
@@ -146,47 +177,100 @@
   }
 
   let phaseDiagramListenersBound=false;
+  let relief127
+  function view127(canvas,key){
+    const T=window.MI3D
+    if(!T&&document.readyState!=='complete'){window.addEventListener('load',()=>view127(canvas,key),{once:true});return}
+    if(!T)return
+    const toggle=document.createElement('button')
+    toggle.type='button';toggle.id='relief127';key.after(toggle)
+    toggle.style.cssText='background:#421723;color:#ffe0ac;border:1px solid #b49164;border-radius:16px;padding:8px 15px;position:sticky;left:0;cursor:pointer;font-size:11pt'
+    toggle.textContent=currentLang==='bn'?'৩ডি পৃষ্ঠ দেখুন':'Inspect surface in 3D';toggle.onclick=()=>{
+      if(!relief127){
+        let renderer
+        try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{toggle.textContent=currentLang==='bn'?'থ্রিডি দেখতে WebGL প্রয়োজন':'WebGL required for 3D';return}
+        const el=renderer.domElement
+        el.style.cssText='width:100%;display:block;touch-action:pan-y;cursor:grab;position:sticky;left:0'
+        el.tabIndex=0
+        renderer.setSize(1000,460,false)
+        canvas.after(el)
+        const scene=new T.Scene(),cam=new T.OrthographicCamera(-4.4,4.4,2.024,-2.024,.1,40)
+        cam.position.z=10
+        const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
+        const slab=new T.Group()
+        const body=new T.Mesh(new T.BoxGeometry(7.6,2.69,.24),new T.MeshStandardMaterial({color:0x626871,metalness:.45,roughness:.35}))
+        const skin=new T.Mesh(new T.PlaneGeometry(7.6,2.69),new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.008,roughness:.54,metalness:.14}))
+        skin.position.z=.121;slab.add(body,skin)
+        const sun=new T.DirectionalLight(0xfff3dd,2.15)
+        sun.position.set(-4,6,5);scene.add(slab,sun,new T.HemisphereLight(0xfffaff,0xa5b4d4,1.55))
+        slab.rotation.set(.42,-.23,0)
+        const render=()=>renderer.render(scene,cam)
+        let drag
+        el.onpointerdown=e=>{drag=[e.clientX,e.clientY,slab.rotation.y,slab.rotation.x];el.setPointerCapture(e.pointerId)}
+        el.onlostpointercapture=()=>drag=null
+        const pose=(x,y)=>{slab.rotation.set(Math.max(-.65,Math.min(.65,x)),Math.max(-.85,Math.min(.85,y)),0,'YXZ');render()}
+        el.onpointermove=e=>{if(drag)pose(drag[3]+(e.clientY-drag[1])*.009,drag[2]+(e.clientX-drag[0])*.009)}
+        el.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pose(slab.rotation.x+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),slab.rotation.y+(e.key==='ArrowRight'?.1:e.key==='ArrowLeft'?-.1:0))}}
+        relief127={on:false,update(){map.needsUpdate=true;if(this.on)render()},el}
+      }
+      const r=relief127;r.on=!r.on
+      canvas.style.display=r.on?'none':'block';r.el.style.display=r.on?'block':'none'
+      canvas.classList.remove('zoom127')
+      updatePhaseDiagram()
+    }
+  }
+  let specimen127,paint127
   function micro99(field,fa,C){
-    const card=document.querySelector('.phase-diagram-plot-card');
-    let canvas=$('micro99');
+    const card=document.querySelector('.phase-diagram-plot-card'),bn=currentLang==='bn'
+    let canvas=$('micro99')
+    const w=960,h=340
     if(!canvas){
-      canvas=document.createElement('canvas');canvas.id='micro99';canvas.width=720;canvas.height=210;
-      const key=document.createElement('div');key.className='key99';key.innerHTML='<span>α</span><span>β</span><span>L</span>';
-      card.append(canvas,key)
+      canvas=document.createElement('canvas');canvas.id='micro99';canvas.width=w;canvas.height=h
+      const key=document.createElement('div');key.className='key99';key.innerHTML='<span>α</span><span>β</span><span>L</span>'
+      card.append(canvas,key);view127(canvas,key)
+      canvas.tabIndex=0;canvas.setAttribute('role','button')
+      canvas.onclick=()=>{canvas.setAttribute('aria-pressed',canvas.classList.toggle('zoom127'));card.scrollLeft=0}
+      canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();canvas.click()}}
     }
-    canvas.setAttribute('aria-label',(currentLang==='bn'?'মাইক্রোস্ট্রাকচার · ':'Microstructure · ')+field);
-    const ctx=canvas.getContext('2d'),a='#e4b071',b='#63c8c5',l='#502843',solid=!field.includes('L'),eut=field==='L + α + β';
-    const primary=C<40?a:b;
-    ctx.fillStyle=field==='α'?a:field==='β'?b:l;ctx.fillRect(0,0,720,210);
-    if(field==='α + β'||eut){
-      const fraction=eut ? .625 : Math.min(.98,Math.max(.02,fa));
-      for(let j=0;j<3;j++)for(let i=0;i<9;i++){
-        ctx.save();ctx.beginPath();
-        for(const [a,b] of [[i,j],[i+1,j],[i+1,j+1],[i,j+1]]){
-          ctx.lineTo(a*80+(a>0&&a<9?19*Math.sin(7*a+3*b):0),b*70+(b>0&&b<3?17*Math.cos(6*a+4*b):0));
-        }
-        ctx.closePath();ctx.clip();ctx.translate(i*80+40,j*70+35);ctx.rotate(Math.sin(i*32+j*19)*1.6);
-        ctx.fillStyle=b;ctx.fillRect(-90,-90,180,180);ctx.fillStyle=a;
-        for(let n=-90;n<90;n+=9)ctx.fillRect(n,-90,9*fraction,180);
-        ctx.restore()
+    const three=field==='L + α + β',both=field==='α + β',A=C<=40
+    const primary=three||both?Math.min(1,Math.abs(C-40)/(A?30:50)):field==='α + L'?fa:field==='β + L'?1-fa:0
+    const key=canvas.nextElementSibling
+    key.dataset.caption=three?(bn?'ইউটেকটিক বিক্রিয়ার একটি সম্ভাব্য মুহূর্ত':'One possible stage of the eutectic reaction'):(bn?'অণুগঠনের সম্ভাব্য ছেদচিত্র · রং দশা নির্দেশ করে':'Illustrative section · false colour, not measured')
+    canvas.setAttribute('aria-label',key.dataset.caption+' · '+field)
+    cancelAnimationFrame(paint127)
+    paint127=requestAnimationFrame(()=>{
+      specimen127??=grains127(w,h,38)
+      const {rank,grain,boundary,band,noise}=specimen127
+      const ctx=canvas.getContext('2d'),im=ctx.createImageData(w,h),d=im.data,pix=new Uint8Array(w*h)
+      const lam=three?.625:Math.max(0,Math.min(1,(fa-primary*Number(A))/Math.max(1-primary,.0001)))
+      for(let i=0;i<pix.length;i++){
+        const stripe=band[i]+.047*noise[i],q=stripe-Math.floor(stripe)
+        let t=field==='α'?1:field==='β'?2:0
+        if(both||three){
+          if(rank[i]<primary){
+            const precip=both&&((A?1-fa:fa)>(1-primary)*(A?.375:.625))&&rank[i]>primary-(A?1-fa:fa)+(1-primary)*(A?.375:.625)
+            t=A!==Boolean(precip)?1:2
+          }else t=three&&rank[i]>primary+.55*(1-primary)?0:q<lam?1:2
+        }else if(rank[i]<primary)t=field==='α + L'?1:2
+        pix[i]=t
       }
-    }
-    const f=eut ? .36 : solid?(field==='α + β'?Math.min(.85,Math.abs(C-40)/55):0):field==='L'?0:field==='α + L'?fa:1-fa;
-    for(let n=0;n<48;n++){
-      const x=30+n%12*60+19*Math.sin(n*4.37),y=25+Math.floor(n/12)*54+18*Math.cos(n*17.2);
-      if(f>0){
-        ctx.save();ctx.translate(x,y);ctx.rotate(n*2.45);const radius=Math.sqrt(f)*(1+.36*Math.sin(n*78.5));ctx.scale(radius,radius);ctx.fillStyle=primary;ctx.strokeStyle='#26162655';ctx.lineWidth=.8;
-        for(let k=0;k<4;k++){
-          ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(-9,0);
-          for(let m=0;m<5;m++){ctx.lineTo(-16+m*2,-8-m*7);ctx.lineTo(-6+m,-6-m*7)}
-          ctx.lineTo(0,-44);ctx.lineTo(9,0);ctx.closePath();ctx.fill();ctx.stroke()
-        }
-        ctx.restore()
+      for(let i=0;i<pix.length;i++){
+        const t=pix[i],j=4*i,x=i%w,y=i/w|0
+        const edge=(x&&pix[i-1]!==t)||(y&&pix[i-w]!==t)
+        let v=25*noise[i]+5*Math.sin(.31*y+.012*x)+4*Math.sin(.07*x+.18*y)
+        v+=t?(grain[i]*49%29)-13-65*(1-boundary[i]):12*Math.sin(x*.034+Math.sin(y*.086)*2)+9*Math.cos(y*.061+x*.046)
+        if(edge)v-=46
+        else if(pix[i+1]!==t||pix[i+w]!==t)v+=26
+        d[j]=(t===1?220:t===2?64:80)+v;d[j+1]=(t===1?188:t===2?121:38)+v;d[j+2]=(t===1?142:t===2?131:55)+v;d[j+3]=255
       }
-      if(!solid){ctx.fillStyle='#f6d9ba66';ctx.beginPath();ctx.arc(x+9,y+13,1.4,0,Math.PI*2);ctx.fill()}
-    }
-    if(eut){ctx.fillStyle=l;for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(40+i*89,97+51*Math.sin(i*5),23,11,i,0,Math.PI*2);ctx.fill()}}
-    const key=canvas.nextElementSibling;key.dataset.caption=currentLang==='bn'?'দশার ধারণাচিত্র · পরিমাণ আনুপাতিক নয়':'Illustrative microstructure · not quantitative';
+      ctx.putImageData(im,0,0)
+      const btn=$('relief127')
+      if(btn && !btn.disabled){
+       btn.textContent=relief127?.on?(bn?'২ডি ছেদচিত্রে ফিরুন':'Return to section'):(bn?'৩ডি পৃষ্ঠ দেখুন':'Inspect surface in 3D')
+       if(relief127?.on){key.dataset.caption+=bn?' · ঘোরাতে টানুন। উঁচুনিচু ভাবটি প্রতীকী।':' · Drag to rotate. Relief is illustrative.';relief127.el.setAttribute('aria-label',key.dataset.caption)}
+      }
+      relief127?.update()
+    })
   }
   function initPhaseDiagram(){
     const composition=$('coursePhaseComposition'),temperature=$('coursePhaseTemperature');
@@ -205,13 +289,15 @@
     const x=xMap(C),y=yMap(T);
     marker.setAttribute('cx',x);marker.setAttribute('cy',y);
     guide.setAttribute('d',`M${x} ${y}V330`);
-    label.setAttribute('x',x>590?x-12:x+12);label.setAttribute('y',Math.max(43,y-12));label.setAttribute('text-anchor',x>590?'end':'start');
+    label.setAttribute('x',380);label.setAttribute('y',22);label.setAttribute('text-anchor','middle');
     label.textContent=currentLang==='bn'?`নির্বাচিত: ${C} wt% B, ${T} °C`:`Selected: ${C} wt% B, ${T} °C`;
     $('coursePhaseCompositionOut').textContent=`${C} wt% B`;
     $('coursePhaseTemperatureOut').textContent=`${T} °C`;
 
     let field='',explanation='',fractionText='',tieText='',showTie=false,ca=0,cb=100,phaseA='α',phaseB='β',fa=null,fb=null;
-    if(Math.abs(T-Te)<1e-9&&C>10&&C<90){
+    if((C===0&&T===950)||(C===100&&T===850)){
+      field=C===0?'α + L':'β + L';fa=.5;explanation=currentLang==='bn'?'বিশুদ্ধ উপাদানের গলনাঙ্কে তরল ও কঠিন একসঙ্গে থাকতে পারে। অনুপাত নির্দিষ্ট নয়।':'At the melting point of a pure component, the solid and liquid fractions are not fixed by temperature alone.'
+    }else if(Math.abs(T-Te)<1e-9&&C>10&&C<90){
       field='L + α + β';
       explanation=currentLang==='bn'?'ইউটেকটিক তাপমাত্রায় তরল, α ও β একসঙ্গে সাম্যাবস্থায় থাকতে পারে।':'At the eutectic temperature the remaining liquid at 40 wt% B can transform into α and β together.';
       fractionText=currentLang==='bn'?'তিনটি দশা থাকতে পারে। শুধু গঠন থেকে পরিমাণ নির্ণয় করা যায় না।':'Three phases can coexist. Composition alone cannot fix their amounts.';
@@ -229,8 +315,8 @@
       }
     }else if(C<Ce){
       const liquidus=950-8.75*C,solidus=950-35*C;
-      if(T>liquidus){field='L';explanation=currentLang==='bn'?'তাপমাত্রা তরলসীমার ওপরে থাকায় পুরো সংকর ধাতু তরল।':'The selected state is above the liquidus curve. The alloy is fully liquid.';}
-      else if(T<solidus){field='α';explanation=currentLang==='bn'?'কঠিনসীমার নিচে এখানে α দশা স্থিতিশীল।':'The selected state is below the solidus boundary, within the single-phase α solid-solution field.';}
+      if(T>=liquidus){field='L';explanation=currentLang==='bn'?'তাপমাত্রা তরলসীমার ওপরে থাকায় পুরো সংকর ধাতু তরল।':'The selected state is above the liquidus curve. The alloy is fully liquid.';}
+      else if(T<=solidus){field='α';explanation=currentLang==='bn'?'কঠিনসীমার নিচে এখানে α দশা স্থিতিশীল।':'The selected state is below the solidus boundary, within the single-phase α solid-solution field.';}
       else{
         field='α + L';showTie=true;phaseA='α';phaseB='L';ca=Math.max(0,(950-T)/35);cb=Math.min(40,(950-T)/8.75);
         if(cb<=ca){showTie=false;field='α + L';fractionText=currentLang==='bn'?'দশা অঞ্চলের সীমানার খুব কাছে':'Near a phase boundary';tieText='';}
@@ -239,8 +325,8 @@
       }
     }else if(C>Ce){
       const liquidus=Te+(C-Ce)*(250/60),solidus=Te+(C-90)*25;
-      if(T>liquidus){field='L';explanation=currentLang==='bn'?'তরলসীমার ওপরে সম্পূর্ণ সংকর ধাতু তরল থাকে।':'The selected state is above the liquidus curve. The alloy is fully liquid.';}
-      else if(C>90&&T<solidus){field='β';explanation=currentLang==='bn'?'কঠিনসীমার নিচে এখানে β দশা স্থিতিশীল।':'The selected composition is below the β solidus boundary, so a single β solid solution is stable.';}
+      if(T>=liquidus){field='L';explanation=currentLang==='bn'?'তরলসীমার ওপরে সম্পূর্ণ সংকর ধাতু তরল থাকে।':'The selected state is above the liquidus curve. The alloy is fully liquid.';}
+      else if(C>=90&&T<=solidus){field='β';explanation=currentLang==='bn'?'কঠিনসীমার নিচে এখানে β দশা স্থিতিশীল।':'The selected composition is below the β solidus boundary, so a single β solid solution is stable.';}
       else{
         field='β + L';showTie=true;phaseA='L';phaseB='β';ca=Math.max(40,Ce+(T-Te)*(60/250));cb=Math.min(100,90+(T-Te)/25);
         if(cb<=ca){showTie=false;fractionText=currentLang==='bn'?'দশা অঞ্চলের সীমানার খুব কাছে':'Near a phase boundary';tieText='';}

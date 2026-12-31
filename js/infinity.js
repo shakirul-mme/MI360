@@ -3,6 +3,9 @@
   const root = document.querySelector("#ih"),
     nav = document.querySelector("#ihNav"),
     id = root ? +root.dataset.module : 2;
+
+const pair125=(en,bd)=>'<span class="pair125"><span lang="en">'+en+'</span><span lang="bn">'+bd+'</span></span>'
+const dual125=s=>pair125(...s.split('|'))
   const paths = [
     "infinity",
     "anatomy",
@@ -166,7 +169,9 @@
           );
         });
       const slot=document.getElementById('stage103');
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(slot?.isConnected)explore103(33,Array(8).fill(""),0,0,null,"") }));
+      const open=()=>requestAnimationFrame(()=>{if(slot?.isConnected)explore103(33,Array(8).fill(""),0,0,null,"")});
+      const entrance=slot?.closest('.welcome-chip125')?.getAnimations?.().find(a=>a.animationName==='miWelcome125');
+      if(entrance)entrance.finished.then(open,open);else open();
       return;
     }
     if (!$("#ihWork"))
@@ -175,9 +180,9 @@
       '<div class="tag">Miscellaneous　 /　0' +
       id +
       "</div><h1>" +
-      L(names[id]) +
+      dual125(names[id]) +
       "</h1><p>" +
-      L(intros[id]) +
+      dual125(intros[id]) +
       "</p>";
     api.work = $("#ihWork");
     window.IHmodule(api);

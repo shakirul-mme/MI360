@@ -54,7 +54,7 @@ const reel=film.firstChild
 const copy=reel.firstChild.cloneNode(true)
 copy.innerHTML=copy.innerHTML.replace(/(sheen|sphere)([0-9]+)/g,'$1B$2')
 reel.append(copy);hero.append(film)
-new ResizeObserver(()=>film.style.setProperty('--fw',button.offsetWidth*.7+'px')).observe(button)
+film.style.setProperty('--fw','186px')
 let speed=1
 function accelerate(value){speed=value;reel.getAnimations().forEach(a=>a.updatePlaybackRate(value))}
 film.onpointerenter=e=>{if(e.pointerType!=='touch')accelerate(2)}

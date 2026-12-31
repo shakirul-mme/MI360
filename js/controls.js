@@ -88,7 +88,7 @@
   });
   window.addEventListener('resize',()=>{if(panel.classList.contains('open')&&!menu.offsetWidth)setMenu(false);});
   const portal=doc.querySelector('#portalSection');
-  function localize(el,bn) { if(el){el.dataset.original=el.innerHTML;el.dataset.translation=bn;} }
+  function localize(el,bn) { if(el?.querySelector(":scope > .rm-en + .rm-bn"))return; if(el){el.dataset.original=el.innerHTML;el.dataset.translation=bn;} }
   localize(doc.querySelector('a.skip-link'),'মূল লেখায় যান');
   doc.querySelectorAll('[data-mi-label]').forEach(el=>localize(el,el.dataset.miLabel));
   if(portal) {
@@ -147,6 +147,7 @@
    }
  }),{threshold:0});
  function track(el){
+   if(el?.matches('main h1:not(#heroTitle)'))return;
    if(!el||tracked.has(el)||!el.textContent.trim()||el.closest('svg,pre,code,textarea,select,[data-no-morph]')||el.querySelector('p,article,section,ul,form,h1,h2,h3,h4,h5,h6')||el.parentElement?.closest('h1,h2,h3,h4,h5,h6,[role=heading]'))return;
    tracked.add(el);io.observe(el)
  }

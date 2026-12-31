@@ -1,6 +1,12 @@
-(()=>{
+(function startHero(){
 const el=document.querySelector('.hero1101'),T=window.MI3D
 if(!el)return
+const entrance=el.getAnimations?.().find(a=>a.animationName==='miWelcome125')
+if(entrance?.playState==='running'){
+ const start=()=>requestAnimationFrame(startHero)
+ entrance.finished.then(start,start)
+ return
+}
 const name=el.dataset.model,pi=Math.PI,red=matchMedia('(prefers-reduced-motion:reduce)').matches
 function fallback(){if(name==='book'){el.classList.add('flat112');const update=()=>{el.innerHTML='<div class="open112">'+Array.from({length:8},(_,i)=>{const b=document.documentElement.lang==='bn',d=n=>b?'০১২৩৪৫৬৭৮৯'[n]:n;return '<button type="button">'+(b?'লেভেল ':'Level-')+d(1+(i>>1))+(b?' টার্ম ':' Term-')+d(1+i%2)+'</button>'}).join('')+'</div>';el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(document.querySelectorAll('.term-card').length===8)document.querySelectorAll('.term-card')[i].scrollIntoView({block:'center',behavior:red?'instant':'smooth'})})};update();window.addEventListener('mi360:language-change',update);return}const img=new Image();img.src='assets/hero1101/'+name+'.png';img.alt=el.ariaLabel||name;el.replaceChildren(img)}
 let renderer
@@ -57,8 +63,8 @@ function cell(){
  return [5.85,5.58,t=>{
  reveal+=(Number(spread)-reveal)*.1
  root.rotation.set(.38+pitch+hover*mouseY*.2,.58+yaw+t*.17,.04)
- root.scale.setScalar((.73+.27*ease(t*1.25))*(1+.055*hover))
- dots.forEach((o,i)=>{let k=red?1:ease((t-.026*i)*1.8);o.scale.setScalar(.01+k*(1+reveal*.18))})
+ root.scale.setScalar(1*(1+.055*hover))
+ dots.forEach((o,i)=>{let k=1;o.scale.setScalar(.01+k*(1+reveal*.18))})
  edges.forEach(o=>o.scale.x=o.scale.z=1-.68*reveal)
  }]
 }
@@ -106,7 +112,7 @@ function microscope(){
  turret.rotation.y+=(turn-turret.rotation.y)*.08
  platform.position.y+=((focus?-.21:-.54)+.13*hover-platform.position.y)*.09
  cone.material.opacity=.045+.11*hover+.028*Math.sin(t*2)
- root.scale.setScalar(.86+.14*ease(t)+hover*.045)
+ root.scale.setScalar(1+hover*.045)
  }]
 }
   function studio() {
@@ -215,13 +221,13 @@ function book(){
  return [7.9,5.52,t=>{
  if(t>0&&!epoch)epoch=performance.now()
  let now=red?6:epoch?(performance.now()-epoch)/1000:0
- opened=now>3.55
- let open=ease((now-1)/1.55)
+ opened=now>2.78
+ let open=ease((now-1)/1.12)
  root.position.x=-width/2*(1-open)
  root.rotation.set(-.135+pitch+mouseY*hover*.085,-.22*(1-open)+yaw+mouseX*hover*.14,.02*(1-open))
  root.scale.setScalar(1+.07*(1-open)+.025*hover)
  leaves.forEach((g,i)=>{
- let f=ease((now-1-i*.219)/1.24)
+ let f=ease((now-1-i*.16)/.91)
  g.rotation.y=-f*pi
  if(!i){g.position.z=.33-.61*f;return}
  g.position.z=.062+(5-i)*.012+f*(.024*i-.073)
@@ -289,7 +295,7 @@ let bookWidth=0,bookHeight=0
 function size(){
  const w=el.clientWidth,h=el.clientHeight
  if(!w||!h)return
- if(name==='book'){
+ {
   if(w===bookWidth&&h===bookHeight)return
   bookWidth=w;bookHeight=h
  }
@@ -297,10 +303,10 @@ function size(){
  Object.assign(cam,{left:-b*r,right:b*r,top:b,bottom:-b});cam.updateProjectionMatrix()
  renderer.setSize(w,h,false);dirty=true
  // Resizing resets the backing buffer. Repaint before the next display refresh.
- if(name==='book'&&canvas.classList.contains('ready112'))renderer.render(scene,cam)
+ if(canvas.classList.contains('ready112'))renderer.render(scene,cam)
 }
 new ResizeObserver(size).observe(el);size()
-if(name==='book' && el.clientWidth && el.clientHeight){
+if(el.clientWidth && el.clientHeight){
  render(red?4:0)
  renderer.render(scene,cam)
  canvas.classList.add('ready112')

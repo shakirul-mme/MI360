@@ -106,7 +106,38 @@ window.createBench114=host=>{
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
  function wake(){if(!raf&&stage&&active&&!diag&&!document.hidden)raf=requestAnimationFrame(draw)}
  function clear(){for(const g of transient){for(const [k,o] of pool)if(o.geometry===g){root.remove(o);o.dispose();pool.delete(k)}g.dispose()}transient=[]}
- let rollGeo,labels=[],clock=0,lastTime=0;function detach(){rollGeo=null;labels=[];active=false;observer?.disconnect();resize?.disconnect();cancelAnimationFrame(raf);raf=0;drag=null;stage=null;clear()
+ let alloy127
+ function cast127(v){
+  const w=241,h=131
+  if(!alloy127){
+   const geo=new T.PlaneGeometry(6.75,3.56,w-1,h-1)
+   geo.setAttribute('color',new T.BufferAttribute(new Float32Array(w*h*3),3))
+   const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.64,side:T.DoubleSide})
+   const mesh=new T.Mesh(geo,material)
+   mesh.receiveShadow=true;root.add(mesh)
+   alloy127={mesh,...grains127(w,h,14)}
+  }
+  const {mesh,rank,grain,noise,boundary}=alloy127
+  const {position:P,color:C}=mesh.geometry.attributes
+  const cool=cl((v-.6)*2.5)
+  for(let i=0;i<w*h;i++){
+   const x=i%w,y=floor(i/w),a=rank[i],f=cl((v-a)*120+.5),edge=1-cl(abs(v-a)*48)
+   const ripple=sin(x*.18+sin(y*.22)+u*14)+.55*cos(y*.36+u*20+x*.11)
+   const shade=(.38+.17*sin(9*grain[i])+.16*noise[i]+.19*cos(x*.15+y*.06))*(.42+.58*boundary[i])
+   const liquid=1+.07*ripple+.07*noise[i]+.4*edge
+   P.setZ(i,.35+(1-f)*.009*ripple+f*(.052+.045*(1-a)+.009*noise[i]-.047*(1-boundary[i])+.024*edge))
+   C.setXYZ(i,lerp(1.32*liquid,shade+.15*(1-cool),f),lerp(.19*liquid*liquid,shade*.95,f),lerp(.012*liquid,shade*(.81+.34*cool),f))
+  }
+  P.needsUpdate=C.needsUpdate=true;mesh.geometry.computeVertexNormals()
+  box(0,0,-.06,6.85,3.68,.74,mix(0xc75415,iron,v),'satin')
+  for(let i of [-1,1]){
+   box(0,i*1.88,0,7.15,.2,1,iron)
+   box(i*3.47,0,0,.2,3.6,1,iron)
+   box(0,i*1.89,.51,7.1,.035,.02,silver)
+   box(i*3.46,0,.51,.035,3.62,.02,silver)
+  }
+ }
+ let rollGeo,labels=[],clock=0,lastTime=0;function detach(){if(alloy127){const {mesh}=alloy127;root.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();alloy127=null}rollGeo=null;labels=[];active=false;observer?.disconnect();resize?.disconnect();cancelAnimationFrame(raf);raf=0;drag=null;stage=null;clear()
  for(let [k,o] of pool){root.remove(o);o.dispose()}pool.clear()
  for(let [k,g] of geos)if(k!=='base'){g.dispose();geos.delete(k)}
  cellCache.clear()}
@@ -114,7 +145,7 @@ window.createBench114=host=>{
  function attach(model,k,node,range,locale){
  canvas.style.filter='';m=model;key=k;slider=range;L=locale;original=node;first=true;diag=false;aim=hover=0
  renderer.shadowMap.enabled=!['471-2','323-2','415-1'].includes(key)
- home=key==='413-2'?[.79,-.4]:key==='323-2'||key==='421-0'||key==='421-2'||key==='411-0'?[.09,0]:key==='323-1'?[.15,-.21]:['471-0','471-1'].includes(key)?[.51,-.17]:key==='471-2'?[.08,0]:key==='121-2'?[.36,.53]:m.art==='cell'?[.45,-.55]:[.24,-.31];reset()
+ home=m.art==='front'?[.39,-.18]:key==='413-2'?[.79,-.4]:key==='323-2'||key==='421-0'||key==='421-2'||key==='411-0'?[.09,0]:key==='323-1'?[.15,-.21]:['471-0','471-1'].includes(key)?[.51,-.17]:key==='471-2'?[.08,0]:key==='121-2'?[.36,.53]:m.art==='cell'?[.45,-.55]:[.24,-.31];reset()
  stage=document.createElement('div');stage.className='stage114';stage.append(canvas);canvas.tabIndex=0;canvas.setAttribute('aria-label',L(m.name));canvas.setAttribute('role','img');canvas.style.touchAction=key==='471-2'?'none':'pan-y'
  caption=document.createElement('div');caption.className='cap114'
  bar=document.createElement('div');bar.className='bar114'
@@ -131,7 +162,7 @@ window.createBench114=host=>{
  for(const b of bar.querySelectorAll('[data-camera]'))b.hidden=diag
  }
  if(panel){
- let show=chartKeys.includes(m.art)
+ let show=m.art!=='front'&&chartKeys.includes(m.art)
  const plotButton=button(L('Graph|গ্রাফ'),'Graph|গ্রাফ',()=>{show=!show;toggle()})
  function toggle(){plot.classList.toggle('hide114',!show);panel.classList.toggle('solo114',!show);plotButton.setAttribute('aria-pressed',show)}
  toggle()
@@ -394,11 +425,14 @@ window.createBench114=host=>{
  grid(260,i=>{const s=i%2?1:-1,j=rand(i+32),q=tracer?2.6*t*(rand(i)+rand(i+9)+rand(i+94)-1.5):lerp(s*(.13+3*j),(rand(i+88)-.5)*6.2,t)+.16*t*sin(i+54*u)
  orb(min(3.32,max(-3.32,q)),(rand(i+22)-.5)*2.36+.1*sin(i+u*43),1.54*(rand(i+78)-.5),.075,tracer?gold:s<0?sky:gold)})
  break}
- case 'front':case 'case':{
+ case 'front':{
+ cast127(v)
+ note(v<.0001?'Liquid melt|গলিত ধাতু':v<.055?'Nucleation|স্ফটিকের সূচনা':v<.64?'Dendritic growth|শাখা বিস্তার':v<.998?'Grain impingement|দানাগুলোর মিলন':'Solid grains|কঠিন স্ফটিক দানা')
+ break}
+ case 'case':{
  box(-3.17,0,0,.29,2.8,1.7,iron)
  box(0,0,0,6,2.5,1.4,z==='case'?silver:hot,'satin')
- if(z==='front'){box(-3+3*v,0,0,6*v,2.54,1.52,teal,'satin');grid(45,i=>orb(-3+v*6*rand(i),2.3*(rand(i+12)-.5),.77,.061*v,silver))}
- else grid(245,i=>{let d=abs(rand(i)+rand(i+5)-1);orb(-3+6*v*d,(rand(i+22)-.5)*2.32,.74,.051*cl(v*20),black)})
+ grid(245,i=>{let d=abs(rand(i)+rand(i+5)-1);orb(-3+6*v*d,(rand(i+22)-.5)*2.32,.74,.051*cl(v*20),black)})
  break}
  case 'rod':case 'neck':{
  const pull=z==='neck',s=pull?u:(u-.5)*2,l=pull?2.52*(1+x*.01):2.43+.68*s
